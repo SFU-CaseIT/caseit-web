@@ -14,6 +14,7 @@ export const ScrollGradientSceneContext = createContext(true);
 
 type ScrollGradientProps = {
   hero: ReactNode;
+  heroDecoration?: ReactNode;
   transition: ReactNode;
   content: ReactNode;
   className?: string;
@@ -21,6 +22,7 @@ type ScrollGradientProps = {
 
 export default function ScrollGradient({
   hero,
+  heroDecoration,
   transition,
   content,
   className = "",
@@ -96,6 +98,8 @@ export default function ScrollGradient({
             />
           </div>
         </div>
+
+        {heroDecoration}
 
         {/* The hero occupies the first 105vh; the transition releases at its end. */}
         <div className="relative h-[105vh]">

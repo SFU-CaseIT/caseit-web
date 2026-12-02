@@ -4,8 +4,9 @@ import StatisticsReveal from "@/components/animations/StatisticsReveal";
 import Typerwriter from "@/components/animations/Typerwriter";
 import FadeIn from "@/components/animations/FadeIn";
 import WordFadeIn from "@/components/animations/WordFadeIn";
+import NetworkDecoration from "@/components/NetworkDecoration";
 
-const words = ["Unparalleled", "Rigorous", "Engaged"] as const;
+const words = [ "CaseIT", "Unparalleled", "Rigorous", "Engaged"] as const;
 
 export const metadata: Metadata = {
   title: "Home",
@@ -25,6 +26,36 @@ export default function Home() {
     <main>
       <ScrollGradient
         className="-mt-20 md:-mt-24"
+        heroDecoration={
+          <NetworkDecoration
+            graphics={[
+              {
+                crop: { x: 45, y: 50, width: 55, height: 50 },
+                left: "0%",
+                top: "-5vh",
+                width: "100vw",
+                rotation: 150,
+                flipX: false,
+                flipY: false,
+                opacity: 0.85,
+                loading: "lazy",
+                mobile: { left: "10%", top: "6rem", width: "70vw" },
+              },
+              {
+                crop: { x: 35, y: 0, width: 65, height: 45 },
+                left: "55%",
+                top: "50vh",
+                width: "100vw",
+                rotation: -30,
+                flipX: false,
+                flipY: false,
+                opacity: 0.85,
+                loading: "lazy",
+                mobile: { left: "10%", top: "6rem", width: "70vw" },
+              },
+            ]}
+          />
+        }
         hero={
           <div className="site-container max-w-5xl">
             <Typerwriter words={words} />
