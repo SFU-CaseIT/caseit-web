@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import CaseIT_Logo from "@/public/svgs/caseit/CaseIT_Logo";
-import Dropdown from "@/components/layout/Dropdown";
+import Dropdown, { MenuArrowIcon } from "@/components/layout/Dropdown";
 
 const competitionLinks = [
-  { label: "CaseIT 2027", href: "/2026" },
   { label: "About CaseIT", href: "/about" },
+  { label: "CaseIT 2027", href: "/2026" },
 ];
 
 const getInvolvedLinks = [
@@ -17,33 +17,10 @@ const getInvolvedLinks = [
   { label: "Join the team", href: "/join" },
 ];
 
-function ExternalLinkIcon() {
-  return (
-    <svg aria-hidden="true" className="h-3 w-3" fill="none" viewBox="0 0 12 12">
-      <path
-        d="M3 9 9 3M4 3h5v5"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="1.4"
-      />
-    </svg>
-  );
-}
-
-function PivotLink() {
-  return (
-    <a
-      className="flex items-center gap-2 py-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
-      href="https://pivot.caseit.org/"
-      rel="noreferrer"
-      target="_blank"
-    >
-      PIVOT
-      <ExternalLinkIcon />
-    </a>
-  );
-}
+const pivotLinks = [
+  { label: "About PIVOT", href: "/about#pivot" },
+  { label: "PIVOT Site", href: "https://pivot.caseit.org/", external: true },
+];
 
 export default function Header() {
   const pathname = usePathname();
@@ -117,12 +94,13 @@ export default function Header() {
           <Dropdown label="Competition" links={competitionLinks} />
           <Dropdown label="Get Involved" links={getInvolvedLinks} />
           <Link
-            className="py-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+            className="nav-dropdown-item group/nav-item flex items-center gap-2 py-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
             href="/contact"
           >
             Contact
+            <MenuArrowIcon />
           </Link>
-          <PivotLink />
+          <Dropdown label="PIVOT" links={pivotLinks} />
         </div>
 
         <details className="group relative lg:hidden">
@@ -146,10 +124,14 @@ export default function Header() {
             <div className="flex flex-col gap-3">
               <Dropdown label="Competition" links={competitionLinks} />
               <Dropdown label="Get Involved" links={getInvolvedLinks} />
-              <Link className="py-2" href="/contact">
+              <Link
+                className="nav-dropdown-item group/nav-item flex items-center gap-2 py-2"
+                href="/contact"
+              >
                 Contact
+                <MenuArrowIcon />
               </Link>
-              <PivotLink />
+              <Dropdown label="PIVOT" links={pivotLinks} />
             </div>
           </div>
         </details>

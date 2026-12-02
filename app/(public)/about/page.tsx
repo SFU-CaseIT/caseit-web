@@ -72,7 +72,10 @@ export default function About() {
         </div>{" "}
       </section>
       {/* ---PIVOT SECTION---  */}
-      <section className=" bg-pivotBlue md:bg-transparent md:relative">
+      <section
+        className=" bg-pivotBlue md:bg-transparent md:relative scroll-mt-24"
+        id="pivot"
+      >
         {/* DESKTOP BG IMAGE */}
         <Image
           src="/imgs/about/pivot/pivot.png"

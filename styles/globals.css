@@ -190,10 +190,16 @@ body {
   transition-delay: 120ms;
 }
 
-.nav-dropdown-arrow {
-  transition: transform 180ms ease;
+.nav-dropdown-item-arrow {
+  opacity: 0;
+  transform: translateX(-0.25rem);
+  transition:
+    opacity 180ms ease-out,
+    transform 180ms ease-out;
 }
 
-.nav-dropdown-root.nav-dropdown-open > button .nav-dropdown-arrow {
-  transform: rotate(180deg);
+.nav-dropdown-item:hover .nav-dropdown-item-arrow,
+.nav-dropdown-item:focus-visible .nav-dropdown-item-arrow {
+  opacity: 1;
+  transform: translateX(0);
 }

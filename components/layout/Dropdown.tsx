@@ -5,7 +5,7 @@ import { useId, useState } from "react";
 
 type DropdownProps = {
   label: string;
-  links: { label: string; href: string }[];
+  links: { label: string; href: string; external?: boolean }[];
 };
 
 function ChevronIcon() {
@@ -18,6 +18,25 @@ function ChevronIcon() {
     >
       <path
         d="m2 4.5 4 4 4-4"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
+export function MenuArrowIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="nav-dropdown-item-arrow h-3 w-3 -translate-x-1 opacity-0 transition-[opacity,transform] duration-200 group-hover/nav-item:translate-x-0 group-hover/nav-item:opacity-100 group-focus-visible/nav-item:translate-x-0 group-focus-visible/nav-item:opacity-100"
+      fill="none"
+      viewBox="0 0 12 12"
+    >
+      <path
+        d="M2 6h8m0 0L7 3m3 3L7 9"
         stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -60,12 +79,25 @@ export default function Dropdown({ label, links }: DropdownProps) {
       >
         {links.map((link) => (
           <li key={link.href}>
-            <Link
-              className="block px-3 py-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-current"
-              href={link.href}
-            >
-              {link.label}
-            </Link>
+            {link.external ? (
+              <a
+                className="nav-dropdown-item group/nav-item flex items-center gap-2 px-3 py-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-current"
+                href={link.href}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {link.label}
+                <MenuArrowIcon />
+              </a>
+            ) : (
+              <Link
+                className="nav-dropdown-item group/nav-item flex items-center gap-2 px-3 py-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-current"
+                href={link.href}
+              >
+                {link.label}
+                <MenuArrowIcon />
+              </Link>
+            )}
           </li>
         ))}
       </ul>
