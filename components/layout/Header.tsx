@@ -33,8 +33,10 @@ export default function Header() {
 
     const updateHeader = () => {
       const currentY = Math.max(0, window.scrollY);
-      const headerCenter = currentY + (headerRef.current?.offsetHeight ?? 0) / 2;
+      const headerHeight = headerRef.current?.offsetHeight ?? 0;
+      const headerCenter = currentY + headerHeight / 2;
       const landingGradient = document.querySelector<HTMLElement>("[data-landing-gradient]");
+      const themeZones = document.querySelectorAll<HTMLElement>("[data-header-theme]");
       const footer = document.querySelector("footer");
       const footerTop = footer ? footer.getBoundingClientRect().top + currentY : Infinity;
       const rootFontSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
@@ -48,7 +50,22 @@ export default function Header() {
           (landingGradient.offsetHeight - window.innerHeight) * 0.4
         : window.innerHeight * 1.1;
       const darkStart = landingGradient ? footerTop : footerDarkStart;
-      setLightBackground(headerCenter >= lightStart && headerCenter < darkStart);
+      const activeThemeZone = Array.from(themeZones)
+        .filter((element) => {
+          const bounds = element.getBoundingClientRect();
+          return bounds.top <= headerHeight / 2 && bounds.bottom > headerHeight / 2;
+        })
+        .sort(
+          (a, b) =>
+            a.getBoundingClientRect().height - b.getBoundingClientRect().height,
+        )[0];
+      const theme = activeThemeZone?.dataset.headerTheme;
+      setLightBackground(
+        theme === "light" ||
+          (theme === undefined &&
+            headerCenter >= lightStart &&
+            headerCenter < darkStart),
+      );
 
       if (currentY <= 8) {
         setHidden(false);

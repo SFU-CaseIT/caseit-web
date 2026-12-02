@@ -4,6 +4,7 @@ import { IconImg } from "@/components/img";
 import * as text from "@/components/text";
 import { ImgButton, PivotButton } from "@/components/buttons";
 import { ImgRibbonLeft } from "@/components/imgRibbons";
+import GlobalMap from "@/components/GlobalMap";
 import * as about from "@/content/about_content";
 
 export const metadata: Metadata = {
@@ -62,13 +63,7 @@ export default function About() {
         </div>
         {/* MAP  */}
         <div className="flex flex-col justify-center w-full ">
-          <Image
-            src="/imgs/about/map.png"
-            alt="map of schools"
-            width={1536}
-            height={892}
-            className="md:max-w-[80vw] max-w-[90vw] h-auto mx-auto"
-          />
+          <GlobalMap className="mx-auto h-auto w-full max-w-[90vw] md:max-w-[80vw]" />
         </div>{" "}
       </section>
       {/* ---PIVOT SECTION---  */}

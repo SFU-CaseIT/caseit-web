@@ -5,6 +5,8 @@ import Typerwriter from "@/components/animations/Typerwriter";
 import FadeIn from "@/components/animations/FadeIn";
 import WordFadeIn from "@/components/animations/WordFadeIn";
 import NetworkDecoration from "@/components/NetworkDecoration";
+import GlobalMap from "@/components/GlobalMap";
+import SponsorPreview from "@/components/home/SponsorPreview";
 
 const words = [ "CaseIT", "Unparalleled", "Rigorous", "Engaged"] as const;
 
@@ -39,7 +41,6 @@ export default function Home() {
                 flipY: false,
                 opacity: 0.85,
                 loading: "lazy",
-                mobile: { left: "10%", top: "6rem", width: "70vw" },
               },
               {
                 crop: { x: 35, y: 0, width: 65, height: 45 },
@@ -51,7 +52,6 @@ export default function Home() {
                 flipY: false,
                 opacity: 0.85,
                 loading: "lazy",
-                mobile: { left: "10%", top: "6rem", width: "70vw" },
               },
             ]}
           />
@@ -76,7 +76,12 @@ export default function Home() {
           <section
             aria-label="CaseIT at a glance"
             className="mt-30 w-full pb-12 text-black md:pb-24"
-            style={{ minHeight: "calc(100svh + 10rem)" }}
+            data-header-theme="light"
+            style={{
+              minHeight: "calc(100svh + 10rem)",
+              backgroundImage:
+                "linear-gradient(to bottom, transparent 0, white 40rem)",
+            }}
           >
             <div className="site-container flex min-h-[calc(50svh+7rem)] max-w-[90rem] flex-col items-center justify-end pt-12 md:min-h-[calc(50svh+2rem)] md:pt-24">
               <FadeIn inView>
@@ -93,6 +98,8 @@ export default function Home() {
             >
               <WordFadeIn inView text="CaseIT 2027 will take place February 14 to 19, 2027." />
             </p>
+            <GlobalMap className="mx-auto mt-12 h-auto w-full max-w-[90vw] md:mt-16 md:max-w-[60vw]" />
+            <SponsorPreview />
           </section>
         }
       />

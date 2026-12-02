@@ -54,11 +54,13 @@ html {
 }
 
 :root {
+  --caseit-red: #be3b35;
+  --caseit-rose: #d8c7c7;
   --caseit-gradient: linear-gradient(
     180deg,
     #000000 0%,
-    #be3b35 37.5%,
-    #d8c7c7 77.5%,
+    var(--caseit-red) 37.5%,
+    var(--caseit-rose) 77.5%,
     #d8c7c700 100%
   );
 }
@@ -202,4 +204,53 @@ body {
 .nav-dropdown-item:focus-visible .nav-dropdown-item-arrow {
   opacity: 1;
   transform: translateX(0);
+}
+
+.sponsor-package:hover,
+.sponsor-package:focus-visible {
+  border-color: transparent;
+}
+
+.sponsor-package {
+  position: relative;
+}
+
+.sponsor-package::before {
+  position: absolute;
+  inset: 0;
+  border: 1px solid white;
+  content: "";
+  pointer-events: none;
+}
+
+.sponsor-package:hover::before,
+.sponsor-package:focus-visible::before {
+  border: 0;
+  padding: 4px;
+  background: linear-gradient(90deg, var(--caseit-red), var(--caseit-rose));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.sponsor-card:hover,
+.sponsor-card:focus-visible {
+  border-color: rgba(255, 255, 255, 0.9);
+  background: #171717;
+}
+
+.sponsor-card:hover .sponsor-card-label,
+.sponsor-card:focus-visible .sponsor-card-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.sponsor-card:hover .sponsor-card-arrow,
+.sponsor-card:focus-visible .sponsor-card-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
 }
