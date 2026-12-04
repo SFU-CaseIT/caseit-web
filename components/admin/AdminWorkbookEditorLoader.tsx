@@ -13,7 +13,7 @@ const AdminWorkbookEditor = dynamic(() => import("./AdminWorkbookEditor"), {
   ),
 });
 
-export default function AdminWorkbookEditorLoader() {
+export default function AdminWorkbookEditorLoader({ viewOnly }: { viewOnly: boolean }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -34,5 +34,5 @@ export default function AdminWorkbookEditorLoader() {
     );
   }
 
-  return <AdminWorkbookEditor />;
+  return <AdminWorkbookEditor viewOnly={viewOnly} />;
 }

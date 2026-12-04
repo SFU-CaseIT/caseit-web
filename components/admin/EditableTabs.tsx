@@ -5,11 +5,12 @@ import { createPortal } from "react-dom";
 
 type Item = { id: string; name: string };
 
-export default function EditableTabs({ items, selectedId, label, disabled, maxLength, onSelect, onRename, onMove, onEditingChange, trailingAction, workbookDropTargets, highlightedDropTarget, onExternalDrag, onExternalDrop }: {
+export default function EditableTabs({ items, selectedId, label, disabled, readOnly = false, maxLength, onSelect, onRename, onMove, onEditingChange, trailingAction, workbookDropTargets, highlightedDropTarget, onExternalDrag, onExternalDrop }: {
   items: Item[];
   selectedId: string | null;
   label: string;
   disabled: boolean;
+  readOnly?: boolean;
   maxLength: number;
   onSelect: (id: string) => void;
   onRename: (id: string, name: string) => string | null;
@@ -60,12 +61,14 @@ export default function EditableTabs({ items, selectedId, label, disabled, maxLe
   }
 
   function beginEdit(item: Item) {
+    if (readOnly) return;
     setValue(item.name);
     setEditing(item.id);
     onEditingChange(true);
   }
 
   function startDrag(id: string, pointer: number, x: number, y: number, element: HTMLElement) {
+    if (readOnly) return;
     const bounds = element.getBoundingClientRect();
     drag.current = {
       id, pointer, x, y, offsetX: x - bounds.left, offsetY: y - bounds.top,
@@ -125,14 +128,14 @@ export default function EditableTabs({ items, selectedId, label, disabled, maxLe
               <button
                 aria-controls={`${label === "Workbooks" ? "workbook-panel" : "sheet-panel"}-${item.id}`}
                 aria-selected={selectedId === item.id}
-                className={`min-h-11 cursor-grab select-none border-b-2 px-3 py-2 text-sm font-semibold transition-colors hover:bg-white/10 active:cursor-grabbing focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${selectedId === item.id ? "border-white text-white" : "border-transparent text-white/80"}`}
+                className={`min-h-11 select-none border-b-2 px-3 py-2 text-sm font-semibold transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${readOnly ? "cursor-pointer" : "cursor-grab active:cursor-grabbing"} ${selectedId === item.id ? "border-white text-white" : "border-transparent text-white/80"}`}
                 disabled={disabled || editing !== null}
                 id={`${label === "Workbooks" ? "workbook-tab" : "sheet-tab"}-${item.id}`}
                 onClick={() => {
                   if (suppressClick.current) { suppressClick.current = false; return; }
                   onSelect(item.id);
                 }}
-                onDoubleClick={() => beginEdit(item)}
+                onDoubleClick={() => { if (!readOnly) beginEdit(item); }}
                 onPointerDown={(event) => {
                   if (event.pointerType === "touch" || event.button !== 0) return;
                   suppressClick.current = false;
@@ -186,16 +189,16 @@ export default function EditableTabs({ items, selectedId, label, disabled, maxLe
                 onTouchCancel={() => endDrag(0, 0, true)}
                 onContextMenu={(event) => event.preventDefault()}
                 onKeyDown={(event) => {
-                  if (event.key === "F2") {
+                  if (!readOnly && event.key === "F2") {
                     event.preventDefault();
                     beginEdit(item);
-                  } else if (event.altKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+                  } else if (!readOnly && event.altKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
                     event.preventDefault();
                     onMove(item.id, Math.max(0, Math.min(items.length - 1, index + (event.key === "ArrowLeft" ? -1 : 1))));
                   }
                 }}
                 role="tab"
-                title="Double-click or press F2 to rename; drag or use Alt+arrow keys to move"
+                title={readOnly ? undefined : "Double-click or press F2 to rename; drag or use Alt+arrow keys to move"}
                 type="button"
               >
                 {item.name}

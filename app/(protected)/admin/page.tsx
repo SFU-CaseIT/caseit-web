@@ -30,7 +30,7 @@ async function requireAdminAccess() {
   const roleStartedAt = performance.now();
   const { data: admin, error: adminError } = await supabase
     .from("admins")
-    .select("user_id")
+    .select("user_id, view_only")
     .eq("user_id", userId)
     .maybeSingle();
   const roleMs = performance.now() - roleStartedAt;
@@ -44,10 +44,12 @@ async function requireAdminAccess() {
   if (adminError || !admin?.user_id) {
     redirect("/admin/login?error=You+do+not+have+admin+access.");
   }
+
+  return { viewOnly: admin.view_only };
 }
 
 export default async function AdminDashboard() {
-  await requireAdminAccess();
+  const { viewOnly } = await requireAdminAccess();
   return (
     <main className="mx-auto min-h-[60vh] max-w-6xl px-4 pb-10 pt-20 sm:px-6 sm:pt-24 lg:px-8 lg:pt-24">
       <WorkbookListProvider>
@@ -58,6 +60,11 @@ export default async function AdminDashboard() {
               <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">Logistics</h1>
             </div>
             <div className="flex flex-wrap items-center gap-4">
+              {viewOnly && (
+                <span className="rounded-full border border-white/30 bg-white/10 px-3 py-1 text-sm font-semibold">
+                  View only
+                </span>
+              )}
               <div id="workbook-sync-action" />
               <AdminPushNotifications />
               <form action={signOut}>
@@ -66,7 +73,7 @@ export default async function AdminDashboard() {
               <InstallAppButton />
             </div>
           </header>
-          <AdminWorkbookEditorLoader />
+          <AdminWorkbookEditorLoader viewOnly={viewOnly} />
         </FadeIn>
       </WorkbookListProvider>
     </main>

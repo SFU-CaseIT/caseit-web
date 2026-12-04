@@ -180,7 +180,7 @@ function uniqueSheetName(name: string, usedNames: Set<string>, fallback: string)
   return result;
 }
 
-export default function AdminWorkbookEditor() {
+export default function AdminWorkbookEditor({ viewOnly }: { viewOnly: boolean }) {
   const {
     setSavedWorkbooks, setLiveWorkbooks, setWorkbookListError, setWorkbookSheetReader,
   } = useWorkbookList();
@@ -262,7 +262,7 @@ export default function AdminWorkbookEditor() {
   }
 
   function addWorkbook() {
-    if (controlsDisabled || loadingList || workbooks.length >= 500) return;
+    if (viewOnly || controlsDisabled || loadingList || workbooks.length >= 500) return;
     setDeleteOpen(false);
     const workbook = { id: crypto.randomUUID(), name: "New workbook" };
     setWorkbooks((current) => [...current, workbook]);
@@ -273,6 +273,7 @@ export default function AdminWorkbookEditor() {
   }
 
   function deleteWorkbook() {
+    if (viewOnly) return;
     if (!selectedId) return;
     if (moves.length) {
       setListError("Save or undo sheet moves before deleting a workbook.");
@@ -297,6 +298,7 @@ export default function AdminWorkbookEditor() {
   }
 
   async function saveAll() {
+    if (viewOnly) return;
     setSavingAll(true);
     setListError("");
     setListStatus("");
@@ -331,6 +333,7 @@ export default function AdminWorkbookEditor() {
   }
 
   function undoAll() {
+    if (viewOnly) return;
     if (!window.confirm("Discard all unsaved changes across every workbook?")) return;
     startUndoAll(() => {
       setWorkbooks(baseline);
@@ -387,7 +390,7 @@ export default function AdminWorkbookEditor() {
   }, []);
 
   function moveSheet(source: string, sheet: string, destination: string) {
-    if (controlsDisabled || source === destination || !workbooks.some((workbook) => workbook.id === destination)) return;
+    if (viewOnly || controlsDisabled || source === destination || !workbooks.some((workbook) => workbook.id === destination)) return;
     if (!orderWorkbookSaves(visitedIds, [...moves, { source, destination }])) {
       setListError("Save or undo the current sheet moves before moving sheets in both directions.");
       return;
@@ -428,22 +431,29 @@ export default function AdminWorkbookEditor() {
         syncTarget,
       )}
       <div className="flex flex-col gap-5 border-b border-white/20 p-5 sm:p-6">
+        {viewOnly && (
+          <p className="text-sm text-white/80" role="status">
+            Your account can view and export workbooks, but cannot make changes.
+          </p>
+        )}
         <div className="flex flex-wrap gap-2">
-          <button className="admin-button min-h-11 rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || !selectedState?.ready} onClick={() => selectedId && editorRefs.current[selectedId]?.importFile()} type="button">Import</button>
-          <button className="admin-button min-h-11 rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || !anyDirty} onClick={undoAll} type="button">{undoingAll ? <LoadingSpinner label="Undoing changes..." light /> : "Undo changes"}</button>
-          <button className="admin-button admin-button-primary min-h-11 rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || !anyDirty} onClick={() => void saveAll()} type="button">{savingAll ? <LoadingSpinner label="Saving..." /> : "Save changes"}</button>
+          {!viewOnly && <button className="admin-button min-h-11 rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || !selectedState?.ready} onClick={() => selectedId && editorRefs.current[selectedId]?.importFile()} type="button">Import</button>}
+          {!viewOnly && <button className="admin-button min-h-11 rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || !anyDirty} onClick={undoAll} type="button">{undoingAll ? <LoadingSpinner label="Undoing changes..." light /> : "Undo changes"}</button>}
+          {!viewOnly && <button className="admin-button admin-button-primary min-h-11 rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || !anyDirty} onClick={() => void saveAll()} type="button">{savingAll ? <LoadingSpinner label="Saving..." /> : "Save changes"}</button>}
           <button className="admin-button min-h-11 rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || !selectedState?.ready || !selectedState.hasSheet} onClick={() => selectedId && editorRefs.current[selectedId]?.exportFile()} type="button">Export .xlsx</button>
-          <div className="relative" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setDeleteOpen(false); }} onKeyDown={(event) => { if (event.key === "Escape") setDeleteOpen(false); }}>
-            <button aria-expanded={deleteOpen} aria-controls="delete-options" className="admin-button min-h-11 rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || !selectedId || !selectedState?.ready} onClick={() => setDeleteOpen((open) => !open)} type="button">Delete</button>
-            {deleteOpen && (
-              <FadeIn className="absolute right-0 z-20 mt-1 min-w-40">
-              <div id="delete-options" className="rounded-md border border-white/20 bg-neutral-900 p-1 text-white shadow-lg">
-                <button className="block min-h-11 w-full rounded px-3 text-left text-sm hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={controlsDisabled || !selectedState?.hasSheet} onClick={() => { if (selectedId) editorRefs.current[selectedId]?.deleteSheet(); setDeleteOpen(false); }} type="button">Delete sheet</button>
-                <button className="block min-h-11 w-full rounded px-3 text-left text-sm hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={controlsDisabled || !selectedId || !selectedState?.ready} onClick={() => { deleteWorkbook(); setDeleteOpen(false); }} type="button">Delete workbook</button>
-              </div>
-              </FadeIn>
-            )}
-          </div>
+          {!viewOnly && (
+            <div className="relative" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setDeleteOpen(false); }} onKeyDown={(event) => { if (event.key === "Escape") setDeleteOpen(false); }}>
+              <button aria-expanded={deleteOpen} aria-controls="delete-options" className="admin-button min-h-11 rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || !selectedId || !selectedState?.ready} onClick={() => setDeleteOpen((open) => !open)} type="button">Delete</button>
+              {deleteOpen && (
+                <FadeIn className="absolute right-0 z-20 mt-1 min-w-40">
+                  <div id="delete-options" className="rounded-md border border-white/20 bg-neutral-900 p-1 text-white shadow-lg">
+                    <button className="block min-h-11 w-full rounded px-3 text-left text-sm hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={controlsDisabled || !selectedState?.hasSheet} onClick={() => { if (selectedId) editorRefs.current[selectedId]?.deleteSheet(); setDeleteOpen(false); }} type="button">Delete sheet</button>
+                    <button className="block min-h-11 w-full rounded px-3 text-left text-sm hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={controlsDisabled || !selectedId || !selectedState?.ready} onClick={() => { deleteWorkbook(); setDeleteOpen(false); }} type="button">Delete workbook</button>
+                  </div>
+                </FadeIn>
+              )}
+            </div>
+          )}
         </div>
       </div>
       {statusMessage && (
@@ -458,10 +468,10 @@ export default function AdminWorkbookEditor() {
       ) : (
         <>
           <div className="min-w-0 border-b border-white/20 px-4 pt-3">
-            <EditableTabs items={workbooks} label="Workbooks" selectedId={selectedId} disabled={controlsDisabled}
+            <EditableTabs items={workbooks} label="Workbooks" selectedId={selectedId} disabled={controlsDisabled} readOnly={viewOnly}
               workbookDropTargets highlightedDropTarget={dropTarget}
               maxLength={120} onSelect={selectWorkbook} onEditingChange={setEditingList}
-              trailingAction={<button aria-label="Add workbook" className="min-h-11 shrink-0 rounded-md px-3 text-xl font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={controlsDisabled || workbooks.length >= 500} onClick={addWorkbook} title="Add workbook" type="button">+</button>}
+              trailingAction={viewOnly ? undefined : <button aria-label="Add workbook" className="min-h-11 shrink-0 rounded-md px-3 text-xl font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={controlsDisabled || workbooks.length >= 500} onClick={addWorkbook} title="Add workbook" type="button">+</button>}
               onRename={(id, name) => {
                 if (!name) return "Workbook names cannot be empty.";
                 setWorkbooks((current) => current.map((item) => item.id === id ? { ...item, name } : item));
@@ -469,7 +479,7 @@ export default function AdminWorkbookEditor() {
               }}
               onMove={(id, to) => setWorkbooks((current) => moveItem(current, current.findIndex((item) => item.id === id), to))} />
           </div>
-          {!selectedId && <p className="p-6 text-sm text-white/80">{workbooks.length ? "Select a workbook to view its sheets." : "Add a workbook to get started."}</p>}
+          {!selectedId && <p className="p-6 text-sm text-white/80">{workbooks.length ? "Select a workbook to view its sheets." : viewOnly ? "No workbooks are available." : "Add a workbook to get started."}</p>}
           {[...workbooks, ...deleted].map((workbook) => (
             <div
               aria-labelledby={`workbook-tab-${workbook.id}`}
@@ -483,7 +493,7 @@ export default function AdminWorkbookEditor() {
                   workbookId={workbook.id} globalBusy={savingAll || Boolean(pendingMove)}
                   isNew={!baseline.some((item) => item.id === workbook.id)}
                   selected={selectedId === workbook.id} onBusyChange={setBusy} onStateChange={reportState}
-                  onSheetDrop={moveSheet} onSheetDrag={setDropTarget} />
+                  onSheetDrop={moveSheet} onSheetDrag={setDropTarget} viewOnly={viewOnly} />
               )}
             </div>
           ))}
@@ -502,7 +512,8 @@ const WorkbookEditor = forwardRef<EditorHandle, {
   isNew: boolean;
   onSheetDrop: (source: string, sheet: string, destination: string) => void;
   onSheetDrag: (destination: string | null) => void;
-}>(function WorkbookEditor({ workbookId, selected, onBusyChange, onStateChange, globalBusy, isNew, onSheetDrop, onSheetDrag }, ref) {
+  viewOnly: boolean;
+}>(function WorkbookEditor({ workbookId, selected, onBusyChange, onStateChange, globalBusy, isNew, onSheetDrop, onSheetDrag, viewOnly }, ref) {
   const { notifyWorkbookSheetsChanged } = useWorkbookList();
   const [workbookData, setWorkbookData] = useState<AdminWorkbookData>({ sheets: [] });
   const [activeSheetIndex, setActiveSheetIndex] = useState(0);
@@ -651,9 +662,9 @@ const WorkbookEditor = forwardRef<EditorHandle, {
         resizable: true,
         minWidth: 160,
         width: "minmax(160px, 1fr)",
-        editable: !isSaving && !isLoading && !isRefetching && !isUndoing && !isImporting && !isExporting && !globalBusy,
+        editable: !viewOnly && !isSaving && !isLoading && !isRefetching && !isUndoing && !isImporting && !isExporting && !globalBusy,
       })) ?? [],
-    [activeSheet, isLoading, isRefetching, isSaving, isUndoing, isImporting, isExporting, globalBusy],
+    [activeSheet, isLoading, isRefetching, isSaving, isUndoing, isImporting, isExporting, globalBusy, viewOnly],
   );
 
   const renderers = useMemo<Renderers<GridRow, unknown>>(() => ({
@@ -678,6 +689,7 @@ const WorkbookEditor = forwardRef<EditorHandle, {
   }), [activeSheet?.appearance]);
 
   function updateWorkbook(nextData: AdminWorkbookData, message = "Unsaved changes") {
+    if (viewOnly) return;
     setWorkbookData(nextData);
     setHasUnsavedChanges(true);
     setStatus(message);
@@ -697,12 +709,13 @@ const WorkbookEditor = forwardRef<EditorHandle, {
   }
 
   function handleDeleteSheet() {
-    if (!activeSheet || isLoading || isRefetching || isSaving) return;
+    if (viewOnly || !activeSheet || isLoading || isRefetching || isSaving) return;
 
     removeSheet(activeSheet.id);
   }
 
   function removeSheet(id: string) {
+    if (viewOnly) return;
     const sheets = workbookData.sheets.filter((sheet) => sheet.id !== id);
     setWorkbookData({ sheets });
     setActiveSheetIndex((index) => {
@@ -715,6 +728,7 @@ const WorkbookEditor = forwardRef<EditorHandle, {
   }
 
   function addSheet(sheet: AdminSheetData): string | null {
+    if (viewOnly) return "This account has view-only access.";
     if (workbookData.sheets.length >= 100) return "A workbook can contain at most 100 sheets.";
     const existing = new Set(workbookData.sheets.map((item) => item.name.toLowerCase()));
     const name = uniqueSheetName(sheet.name, existing, `Sheet${workbookData.sheets.length + 1}`);
@@ -723,6 +737,7 @@ const WorkbookEditor = forwardRef<EditorHandle, {
   }
 
   function handleRowsChange(rows: GridRow[]) {
+    if (viewOnly) return;
     if (!activeSheet) return;
     dirtySheetIdsRef.current.add(activeSheet.id);
     const sheets = workbookData.sheets.map((sheet, index) =>
@@ -732,6 +747,7 @@ const WorkbookEditor = forwardRef<EditorHandle, {
   }
 
   async function handleImport(event: React.ChangeEvent<HTMLInputElement>) {
+    if (viewOnly) return;
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
@@ -774,6 +790,7 @@ const WorkbookEditor = forwardRef<EditorHandle, {
   }
 
   async function handleSave() {
+    if (viewOnly) return false;
     setIsSaving(true);
     setStatus("");
 
@@ -865,7 +882,7 @@ const WorkbookEditor = forwardRef<EditorHandle, {
             ref={fileInputRef}
             accept=".xlsx,.xls,.csv"
             className="sr-only"
-            disabled={isLoading || isRefetching || isSaving || isUndoing || isImporting || isExporting || hasLoadError}
+            disabled={viewOnly || isLoading || isRefetching || isSaving || isUndoing || isImporting || isExporting || hasLoadError}
             onChange={handleImport}
             type="file"
           />
@@ -884,7 +901,7 @@ const WorkbookEditor = forwardRef<EditorHandle, {
       )}
 
       {!isLoading && workbookData.sheets.length > 0 && (
-        <EditableTabs items={workbookData.sheets} label="Workbook sheets" selectedId={activeSheet?.id ?? null}
+        <EditableTabs items={workbookData.sheets} label="Workbook sheets" selectedId={activeSheet?.id ?? null} readOnly={viewOnly}
           disabled={globalBusy || isSaving || isRefetching || isImporting || isExporting || isUndoing} maxLength={31}
           onExternalDrag={onSheetDrag} onExternalDrop={(sheet, destination) => onSheetDrop(workbookId, sheet, destination)}
           onEditingChange={setIsRenaming}

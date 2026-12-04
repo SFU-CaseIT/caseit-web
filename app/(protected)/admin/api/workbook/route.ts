@@ -20,7 +20,11 @@ async function authorize() {
   if (claimsError || !userId) {
     return { response: NextResponse.json({ error: "Your session has expired. Sign in again." }, { status: 401 }) };
   }
-  const { data: admin, error } = await supabase.from("admins").select("user_id").eq("user_id", userId).maybeSingle();
+  const { data: admin, error } = await supabase
+    .from("admins")
+    .select("user_id, view_only")
+    .eq("user_id", userId)
+    .maybeSingle();
   if (error) {
     console.error("Could not verify admin access to the workbook.", error);
     return { response: NextResponse.json({ error: "Could not verify admin access." }, { status: 500 }) };
@@ -28,7 +32,7 @@ async function authorize() {
   if (!admin) {
     return { response: NextResponse.json({ error: "You do not have permission to access this workbook." }, { status: 403 }) };
   }
-  return { userId };
+  return { userId, viewOnly: admin.view_only };
 }
 
 async function readManifest(workbookId: string): Promise<SheetManifest | null> {
@@ -97,6 +101,12 @@ export async function POST(request: NextRequest) {
   }
   if (!body || typeof body !== "object" || !("action" in body)) {
     return NextResponse.json({ error: "Invalid workbook request." }, { status: 400 });
+  }
+  if (auth.viewOnly && body.action !== "download") {
+    return NextResponse.json(
+      { error: "This account has view-only access." },
+      { status: 403 },
+    );
   }
   if (body.action === "save-list") {
     const validList = (value: unknown): value is { id: string; name: string }[] =>
@@ -197,6 +207,12 @@ export async function POST(request: NextRequest) {
 export async function PUT(request: NextRequest) {
   const auth = await authorize();
   if (auth.response) return auth.response;
+  if (auth.viewOnly) {
+    return NextResponse.json(
+      { error: "This account has view-only access." },
+      { status: 403 },
+    );
+  }
 
   let body: unknown;
   try {

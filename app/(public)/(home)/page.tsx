@@ -40,7 +40,7 @@ export default function Home() {
                 flipX: false,
                 flipY: false,
                 opacity: 0.85,
-                loading: "lazy",
+                loading: "eager",
               },
               {
                 crop: { x: 35, y: 0, width: 65, height: 45 },
@@ -51,7 +51,7 @@ export default function Home() {
                 flipX: false,
                 flipY: false,
                 opacity: 0.85,
-                loading: "lazy",
+                loading: "eager",
               },
             ]}
           />
