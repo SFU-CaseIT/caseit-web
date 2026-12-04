@@ -254,3 +254,26 @@ body {
   opacity: 1;
   transform: translate(0, 0);
 }
+
+.caseit-story-link::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 0.125rem;
+  background: black;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms ease;
+}
+
+.caseit-story-link:hover::after,
+.caseit-story-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.caseit-story-link:hover .caseit-story-link-arrow,
+.caseit-story-link:focus-visible .caseit-story-link-arrow {
+  transform: translateX(0.25rem);
+}

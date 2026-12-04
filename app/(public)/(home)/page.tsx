@@ -7,6 +7,7 @@ import WordFadeIn from "@/components/animations/WordFadeIn";
 import NetworkDecoration from "@/components/NetworkDecoration";
 import GlobalMap from "@/components/GlobalMap";
 import SponsorPreview from "@/components/home/SponsorPreview";
+import CaseITStoryPreview from "@/components/home/CaseITStoryPreview";
 
 const words = [ "CaseIT", "Unparalleled", "Rigorous", "Engaged"] as const;
 
@@ -75,7 +76,7 @@ export default function Home() {
         content={
           <section
             aria-label="CaseIT at a glance"
-            className="mt-30 w-full pb-12 text-black md:pb-24"
+            className="mt-30 w-full text-black"
             data-header-theme="light"
             style={{
               minHeight: "calc(100svh + 10rem)",
@@ -100,6 +101,7 @@ export default function Home() {
             </p>
             <GlobalMap className="mx-auto mt-12 h-auto w-full max-w-[90vw] md:mt-16 md:max-w-[60vw]" />
             <SponsorPreview />
+            <CaseITStoryPreview />
           </section>
         }
       />

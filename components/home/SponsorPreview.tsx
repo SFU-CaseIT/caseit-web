@@ -22,13 +22,13 @@ export default function SponsorPreview() {
   return (
     <section
       aria-labelledby="sponsor-preview-title"
-      className="relative mt-24 min-h-[44rem] w-full overflow-hidden bg-black py-16 text-white md:mt-32 md:py-20"
+      className="relative mt-24 min-h-[65.8125rem] w-full overflow-hidden bg-[#111111] py-16 text-white md:mt-32 md:pb-0 md:pt-[7.5rem]"
       data-header-theme="dark"
     >
       <NetworkDecoration
         graphics={[
           {
-            crop: { x: 0, y: 0, width: 40, height: 55 },
+            crop: { x: 0, y: 0, width: 40, height: 75 },
             left: "75%",
             top: "-20vh",
             width: "100vw",
@@ -39,23 +39,24 @@ export default function SponsorPreview() {
         ]}
       />
 
-      <div className="site-container relative z-10">
-        <div className="max-w-[50rem]">
+      <div className="relative z-10 mx-auto w-[calc(100%-3rem)] max-w-[65.25rem]">
+        <div className="max-w-[46rem]">
           <h2
-            className="font-din text-3xl font-medium md:text-4xl"
+            className="font-din text-5xl font-medium leading-tight"
             id="sponsor-preview-title"
           >
             Sponsor
           </h2>
-          <p className="mt-6 max-w-[42rem] font-dinText text-base leading-relaxed">
+          <p className="mt-12 font-dinText text-xl leading-[1.4]">
             Traditional recruiting casts a wide net across unverified resumes.
           </p>
-          <p className="mt-2 max-w-[42rem] font-dinText text-base leading-relaxed">
-            Partnering with CaseIT connects you directly to talented
-            undergraduate business and technology students.
+          <p className="mt-4 font-dinText text-xl leading-[1.4]">
+            Partnering with CaseIT connects you directly to 64 vetted
+            undergraduate MIS talents through exclusive resume book access,
+            dedicated networking sessions, and direct recruitment channels.
           </p>
           <button
-            className="sponsor-package mt-8 inline-flex min-h-[4.625rem] w-full max-w-[23.75rem] items-center gap-4 border border-transparent px-5 py-2 text-left font-dinText text-xl text-white focus-visible:outline-none"
+            className="sponsor-package mt-10 inline-flex min-h-[4.625rem] w-full max-w-[23.4375rem] items-center gap-4 border border-transparent px-5 py-2 text-left font-dinText text-xl text-white focus-visible:outline-none"
             type="button"
           >
             <PackageIcon />
@@ -63,13 +64,15 @@ export default function SponsorPreview() {
           </button>
         </div>
 
-        <div className="mt-16">
-          <h3 className="font-din text-2xl font-medium">Our trusted partners</h3>
-          <div className="mt-8 grid max-w-[52rem] grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+        <div className="mt-[6.5rem]">
+          <h3 className="font-din text-3xl font-medium leading-none">
+            Our trusted partners
+          </h3>
+          <div className="mt-10 grid max-w-[65.25rem] grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-4 md:gap-x-[3.5rem]">
             {sponsorSlots.map((slot) => (
               <button
                 aria-label={`Sponsor placeholder ${slot + 1}`}
-                className="sponsor-card relative min-h-20 rounded-xl border border-transparent bg-[#252525] px-4 text-left transition-[background-color,border-color] duration-200 focus-visible:outline-none"
+                className="sponsor-card relative min-h-[5.875rem] rounded-xl border border-transparent bg-[#252525] px-4 text-left transition-[background-color,border-color] duration-200 focus-visible:outline-none"
                 key={slot}
                 type="button"
               >
