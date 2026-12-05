@@ -25,6 +25,7 @@ const pivotLinks = [
 export default function Header() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
+  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
   const [hidden, setHidden] = useState(false);
   const [lightBackground, setLightBackground] = useState(false);
 
@@ -88,6 +89,17 @@ export default function Header() {
     };
   }, [pathname]);
 
+  useEffect(() => {
+    function closeMobileMenu(event: PointerEvent) {
+      const target = event.target;
+      if (target instanceof Node && !mobileMenuRef.current?.contains(target)) {
+        mobileMenuRef.current?.removeAttribute("open");
+      }
+    }
+    document.addEventListener("pointerdown", closeMobileMenu);
+    return () => document.removeEventListener("pointerdown", closeMobileMenu);
+  }, []);
+
   return (
     <header
       ref={headerRef}
@@ -120,7 +132,7 @@ export default function Header() {
           <Dropdown label="PIVOT" links={pivotLinks} />
         </div>
 
-        <details className="group relative lg:hidden">
+        <details ref={mobileMenuRef} className="group relative lg:hidden">
           <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current [&::-webkit-details-marker]:hidden">
             <span className="sr-only">Open navigation menu</span>
             <svg

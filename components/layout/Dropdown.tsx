@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { useDismissOnOutsideClick } from "@/components/useDismissOnOutsideClick";
 
 type DropdownProps = {
   label: string;
@@ -49,9 +50,12 @@ export function MenuArrowIcon() {
 export default function Dropdown({ label, links }: DropdownProps) {
   const [isOpen, setIsOpen] = useState(false);
   const menuId = useId();
+  const container = useRef<HTMLDivElement>(null);
+  useDismissOnOutsideClick(container, isOpen, () => setIsOpen(false));
 
   return (
     <div
+      ref={container}
       className={`nav-dropdown-root relative${isOpen ? " nav-dropdown-open" : ""}`}
       onBlur={(event) => {
         const nextTarget = event.relatedTarget;
@@ -74,14 +78,14 @@ export default function Dropdown({ label, links }: DropdownProps) {
         <ChevronIcon />
       </button>
       <ul
-        className="nav-dropdown absolute left-1/2 top-full z-10 flex min-w-max -translate-x-1/2 flex-col items-center gap-0 pt-1 text-center text-xl font-normal leading-none tracking-[0em]"
+        className="nav-dropdown absolute left-0 top-full z-10 flex min-w-max flex-col items-start gap-0 pt-1 text-left text-xl font-normal leading-none tracking-[0em]"
         id={menuId}
       >
         {links.map((link) => (
           <li key={link.href}>
             {link.external ? (
               <a
-                className="nav-dropdown-item group/nav-item flex items-center gap-2 px-3 py-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-current"
+                className="nav-dropdown-item group/nav-item flex items-center gap-2 py-2 pl-0 pr-3 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-current"
                 href={link.href}
                 rel="noreferrer"
                 target="_blank"
@@ -91,7 +95,7 @@ export default function Dropdown({ label, links }: DropdownProps) {
               </a>
             ) : (
               <Link
-                className="nav-dropdown-item group/nav-item flex items-center gap-2 px-3 py-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-current"
+                className="nav-dropdown-item group/nav-item flex items-center gap-2 py-2 pl-0 pr-3 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-current"
                 href={link.href}
               >
                 {link.label}

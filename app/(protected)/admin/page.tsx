@@ -45,11 +45,11 @@ async function requireAdminAccess() {
     redirect("/admin/login?error=You+do+not+have+admin+access.");
   }
 
-  return { viewOnly: admin.view_only };
+  return { userId, viewOnly: admin.view_only };
 }
 
 export default async function AdminDashboard() {
-  const { viewOnly } = await requireAdminAccess();
+  const { userId, viewOnly } = await requireAdminAccess();
   return (
     <main className="mx-auto min-h-[60vh] max-w-6xl px-4 pb-10 pt-20 sm:px-6 sm:pt-24 lg:px-8 lg:pt-24">
       <WorkbookListProvider>
@@ -66,6 +66,7 @@ export default async function AdminDashboard() {
                 </span>
               )}
               <div id="workbook-sync-action" />
+              {viewOnly && <div id="workbook-selection-action" />}
               <AdminPushNotifications />
               <form action={signOut}>
                 <SignOutSubmitButton />
@@ -73,7 +74,7 @@ export default async function AdminDashboard() {
               <InstallAppButton />
             </div>
           </header>
-          <AdminWorkbookEditorLoader viewOnly={viewOnly} />
+          <AdminWorkbookEditorLoader userId={userId} viewOnly={viewOnly} />
         </FadeIn>
       </WorkbookListProvider>
     </main>

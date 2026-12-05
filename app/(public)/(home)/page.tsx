@@ -82,6 +82,8 @@ export default function Home() {
               minHeight: "calc(100svh + 10rem)",
               backgroundImage:
                 "linear-gradient(to bottom, transparent 0, white 40rem)",
+              backgroundRepeat: "no-repeat",
+              backgroundSize: "100% 40rem",
             }}
           >
             <div className="site-container flex min-h-[calc(50svh+7rem)] max-w-[90rem] flex-col items-center justify-end pt-12 md:min-h-[calc(50svh+2rem)] md:pt-24">

@@ -7,8 +7,10 @@ import "react-data-grid/lib/styles.css";
 import type * as XLSX from "xlsx";
 import { LoadingSpinner } from "@/components/animations/LoadingSpinner";
 import FadeIn from "@/components/animations/FadeIn";
+import ViewOnlyWorkbookSelector from "@/components/admin/ViewOnlyWorkbookSelector";
 import EditableTabs from "@/components/admin/EditableTabs";
 import { useWorkbookList } from "@/components/admin/WorkbookListContext";
+import { useDismissOnOutsideClick } from "@/components/useDismissOnOutsideClick";
 import { readXlsxAppearance } from "@/lib/admin/xlsxAppearance";
 import {
   cacheSnapshot,
@@ -25,6 +27,7 @@ import {
   type AdminSheetData,
   type CellValue,
   type CellAppearance,
+  type SheetManifest,
   type WorkbookInfo,
 } from "@/lib/admin/adminDataService";
 
@@ -113,6 +116,23 @@ function cloneWorkbook(data: AdminWorkbookData): AdminWorkbookData {
   };
 }
 
+function filterSheetManifest(manifest: SheetManifest, visibleSheetIds?: string[]): SheetManifest {
+  if (visibleSheetIds === undefined) return manifest;
+  const visible = new Set(visibleSheetIds);
+  return { ...manifest, sheets: manifest.sheets.filter((sheet) => visible.has(sheet.id)) };
+}
+
+function filterWorkbookSnapshot(snapshot: WorkbookSnapshot, visibleSheetIds?: string[]): WorkbookSnapshot {
+  if (visibleSheetIds === undefined) return snapshot;
+  const visible = new Set(visibleSheetIds);
+  return {
+    manifest: filterSheetManifest(snapshot.manifest, visibleSheetIds),
+    workbook: {
+      sheets: snapshot.workbook.sheets.filter((sheet) => visible.has(sheet.id)),
+    },
+  };
+}
+
 function workbookToData(
   xlsx: typeof import("xlsx"),
   workbook: XLSX.WorkBook,
@@ -180,7 +200,53 @@ function uniqueSheetName(name: string, usedNames: Set<string>, fallback: string)
   return result;
 }
 
-export default function AdminWorkbookEditor({ viewOnly }: { viewOnly: boolean }) {
+type SheetSelections = Record<string, string[]>;
+type StoredWorkbookPreference = {
+  workbookIds: string[];
+  sheetSelections?: SheetSelections;
+};
+
+function readWorkbookPreference(key: string, workbooks: WorkbookInfo[]) {
+  const raw = window.localStorage.getItem(key);
+  if (raw === null) return { configured: false, workbookIds: [], sheetSelections: {} };
+  const value: unknown = JSON.parse(raw);
+  if (typeof value !== "object" || value === null || !("workbookIds" in value)
+    || !Array.isArray(value.workbookIds)
+    || !value.workbookIds.every((id: unknown) => typeof id === "string")) {
+    throw new Error("The saved workbook selection is invalid.");
+  }
+  const sheetSelections: SheetSelections = {};
+  if ("sheetSelections" in value && value.sheetSelections !== undefined) {
+    if (typeof value.sheetSelections !== "object" || value.sheetSelections === null
+      || Array.isArray(value.sheetSelections)
+      || !Object.values(value.sheetSelections).every((ids) =>
+        Array.isArray(ids) && ids.every((id: unknown) => typeof id === "string"))) {
+      throw new Error("The saved sheet selection is invalid.");
+    }
+    Object.entries(value.sheetSelections).forEach(([workbookId, ids]) => {
+      sheetSelections[workbookId] = [...new Set(ids as string[])];
+    });
+  }
+  const available = new Set(workbooks.map((workbook) => workbook.id));
+  const workbookIds = [...new Set(value.workbookIds)].filter((id) => available.has(id));
+  const availableSheetSelections = Object.fromEntries(
+    Object.entries(sheetSelections).filter(([workbookId]) => available.has(workbookId)),
+  );
+  return { configured: true, workbookIds, sheetSelections: availableSheetSelections };
+}
+
+function writeWorkbookPreference(key: string, workbookIds: string[], sheetSelections: SheetSelections) {
+  const preference: StoredWorkbookPreference = { workbookIds, sheetSelections };
+  window.localStorage.setItem(key, JSON.stringify(preference));
+}
+
+export default function AdminWorkbookEditor({
+  userId,
+  viewOnly,
+}: {
+  userId: string;
+  viewOnly: boolean;
+}) {
   const {
     setSavedWorkbooks, setLiveWorkbooks, setWorkbookListError, setWorkbookSheetReader,
   } = useWorkbookList();
@@ -198,6 +264,10 @@ export default function AdminWorkbookEditor({ viewOnly }: { viewOnly: boolean })
     if (!target) throw new Error("Workbook sync action target is missing.");
     return target;
   });
+  const [selectionTarget] = useState(() => {
+    const target = document.getElementById("workbook-selection-action");
+    return viewOnly ? target : null;
+  });
   const [editingList, setEditingList] = useState(false);
   const [undoingAll, startUndoAll] = useTransition();
   const [editorStates, setEditorStates] = useState<Record<string, EditorState>>({});
@@ -207,14 +277,34 @@ export default function AdminWorkbookEditor({ viewOnly }: { viewOnly: boolean })
   const [moves, setMoves] = useState<SheetMove[]>([]);
   const [pendingMove, setPendingMove] = useState<{ source: string; destination: string; sheet: string } | null>(null);
   const [dropTarget, setDropTarget] = useState<string | null>(null);
+  const deleteMenu = useRef<HTMLDivElement>(null);
+  const workbookSelectionMenu = useRef<HTMLDivElement>(null);
+  const [loadedWorkbookIds, setLoadedWorkbookIds] = useState<string[]>([]);
+  const [draftWorkbookIds, setDraftWorkbookIds] = useState<string[]>([]);
+  const [loadedSheetSelections, setLoadedSheetSelections] = useState<SheetSelections>({});
+  const [draftSheetSelections, setDraftSheetSelections] = useState<SheetSelections>({});
+  const [workbookPreferenceReady, setWorkbookPreferenceReady] = useState(!viewOnly);
+  const [workbookPreferenceConfigured, setWorkbookPreferenceConfigured] = useState(false);
+  const [workbookPreferencesOpen, setWorkbookPreferencesOpen] = useState(false);
+  const [workbookPreferenceMessage, setWorkbookPreferenceMessage] = useState("");
   const editorRefs = useRef<Record<string, EditorHandle | null>>({});
+  const workbookPreferenceKey = `caseit:view-only-workbooks:v1:${userId}`;
   const readWorkbookSheets = useCallback((id: string) => editorRefs.current[id]?.getSheets(), []);
+  const visibleWorkbooks = viewOnly
+    ? workbooks.filter((workbook) => loadedWorkbookIds.includes(workbook.id))
+    : workbooks;
   const listDirty = JSON.stringify(workbooks) !== JSON.stringify(baseline);
   const anyDirty = listDirty || deleted.length > 0 || Object.values(editorStates).some((state) => state.dirty);
   const selectedState = selectedId ? editorStates[selectedId] : undefined;
   const controlsDisabled = busy || savingAll || undoingAll || refetchingList || editingList || Boolean(pendingMove) || Boolean(selectedState?.busy);
   const statusMessage = listError || selectedState?.status || listStatus;
   const statusIsError = Boolean(listError) || /^(Could not|The workbook changed|The saved|You do not|Your session)/.test(statusMessage);
+  useDismissOnOutsideClick(deleteMenu, deleteOpen, () => setDeleteOpen(false));
+  useDismissOnOutsideClick(
+    workbookSelectionMenu,
+    workbookPreferencesOpen && workbookPreferenceConfigured && loadedWorkbookIds.length > 0,
+    () => setWorkbookPreferencesOpen(false),
+  );
 
   useEffect(() => {
     const controller = new AbortController();
@@ -228,6 +318,27 @@ export default function AdminWorkbookEditor({ viewOnly }: { viewOnly: boolean })
           setWorkbooks(result);
           setSavedWorkbooks(result);
           setWorkbookListError("");
+          if (viewOnly) {
+            try {
+              const preference = readWorkbookPreference(workbookPreferenceKey, result);
+              setLoadedWorkbookIds(preference.workbookIds);
+              setDraftWorkbookIds(preference.workbookIds);
+              setLoadedSheetSelections(preference.sheetSelections);
+              setDraftSheetSelections(preference.sheetSelections);
+              setWorkbookPreferenceConfigured(preference.configured);
+              setWorkbookPreferencesOpen(!preference.configured || preference.workbookIds.length === 0);
+            } catch (error) {
+              console.error("Could not load the saved workbook selection.", error);
+              setWorkbookPreferenceMessage("The saved workbook selection could not be read. Choose your workbooks again.");
+              setLoadedWorkbookIds([]);
+              setDraftWorkbookIds([]);
+              setLoadedSheetSelections({});
+              setDraftSheetSelections({});
+              setWorkbookPreferencesOpen(true);
+            } finally {
+              setWorkbookPreferenceReady(true);
+            }
+          }
         }
       } catch (error) {
         if (controller.signal.aborted) return;
@@ -243,7 +354,7 @@ export default function AdminWorkbookEditor({ viewOnly }: { viewOnly: boolean })
       controller.abort();
       window.removeEventListener("caseit-admin-signout", cancelLoad);
     };
-  }, [setSavedWorkbooks, setWorkbookListError]);
+  }, [setSavedWorkbooks, setWorkbookListError, viewOnly, workbookPreferenceKey]);
 
   useEffect(() => {
     if (!loadingList) setLiveWorkbooks(workbooks);
@@ -363,9 +474,36 @@ export default function AdminWorkbookEditor({ viewOnly }: { viewOnly: boolean })
       setWorkbooks(latest);
       setSavedWorkbooks(latest);
       setWorkbookListError("");
-      setVisitedIds((ids) => ids.filter((id) => latest.some((item) => item.id === id)));
-      setEditorStates((states) => Object.fromEntries(Object.entries(states).filter(([id]) => latest.some((item) => item.id === id))));
-      if (selectedId && latest.some((item) => item.id === selectedId)) {
+      if (viewOnly) {
+        const availableIds = new Set(latest.map((workbook) => workbook.id));
+        const reconciled = loadedWorkbookIds.filter((id) => availableIds.has(id));
+        const reconciledSheets = Object.fromEntries(
+          Object.entries(loadedSheetSelections).filter(([workbookId]) => reconciled.includes(workbookId)),
+        );
+        setLoadedWorkbookIds(reconciled);
+        setDraftWorkbookIds(reconciled);
+        setLoadedSheetSelections(reconciledSheets);
+        setDraftSheetSelections(reconciledSheets);
+        try {
+          if (workbookPreferenceConfigured) {
+            writeWorkbookPreference(workbookPreferenceKey, reconciled, reconciledSheets);
+          }
+        } catch (error) {
+          console.error("Could not reconcile the saved workbook selection.", error);
+          setWorkbookPreferenceMessage("The workbook list was updated, but this device's selection could not be saved.");
+        }
+        setVisitedIds((ids) => ids.filter((id) => reconciled.includes(id)));
+        setEditorStates((states) => Object.fromEntries(
+          Object.entries(states).filter(([id]) => reconciled.includes(id)),
+        ));
+      } else {
+        setVisitedIds((ids) => ids.filter((id) => latest.some((item) => item.id === id)));
+        setEditorStates((states) => Object.fromEntries(Object.entries(states).filter(([id]) => latest.some((item) => item.id === id))));
+      }
+      const visibleIds = new Set(viewOnly
+        ? loadedWorkbookIds.filter((id) => latest.some((item) => item.id === id))
+        : latest.map((item) => item.id));
+      if (selectedId && visibleIds.has(selectedId)) {
         editorRefs.current[selectedId]?.refetch();
       } else {
         setSelectedId(null);
@@ -424,12 +562,125 @@ export default function AdminWorkbookEditor({ viewOnly }: { viewOnly: boolean })
     setPendingMove(null);
   }, [pendingMove, editorStates]);
 
+  function openWorkbookPreferences() {
+    setDraftWorkbookIds(loadedWorkbookIds);
+    setDraftSheetSelections(loadedSheetSelections);
+    setWorkbookPreferenceMessage("");
+    setWorkbookPreferencesOpen(true);
+  }
+
+  function saveWorkbookPreferences() {
+    try {
+      const availableIds = new Set(workbooks.map((workbook) => workbook.id));
+      const nextIds = draftWorkbookIds.filter((id) => availableIds.has(id));
+      const nextSheetSelections = Object.fromEntries(
+        Object.entries(draftSheetSelections).filter(([workbookId]) => nextIds.includes(workbookId)),
+      );
+      writeWorkbookPreference(workbookPreferenceKey, nextIds, nextSheetSelections);
+      setLoadedWorkbookIds(nextIds);
+      setDraftWorkbookIds(nextIds);
+      setLoadedSheetSelections(nextSheetSelections);
+      setDraftSheetSelections(nextSheetSelections);
+      setWorkbookPreferenceConfigured(true);
+      setWorkbookPreferencesOpen(false);
+      setWorkbookPreferenceMessage("");
+      setVisitedIds((ids) => ids.filter((id) => nextIds.includes(id)));
+      setEditorStates((states) => Object.fromEntries(
+        Object.entries(states).filter(([id]) => nextIds.includes(id)),
+      ));
+      setSelectedId((id) => id && nextIds.includes(id) ? id : null);
+      if (nextIds.length === 0) setWorkbookPreferencesOpen(true);
+    } catch (error) {
+      console.error("Could not save the workbook selection.", error);
+      setWorkbookPreferenceMessage("Could not save this device's workbook selection. Check browser storage access and try again.");
+    }
+  }
+
   return (
     <section className="mt-8 overflow-hidden rounded-2xl border border-white/20 bg-black/20" aria-label="CaseIT workbook editor">
       {createPortal(
         <button className="admin-button admin-button-primary inline-flex min-h-11 items-center justify-center rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || anyDirty || loadingList} onClick={() => void refetchAll()} type="button">{refetchingList ? <LoadingSpinner label="Syncing..." /> : "Sync"}</button>,
         syncTarget,
       )}
+      {viewOnly && selectionTarget && createPortal(
+        <div
+          ref={workbookSelectionMenu}
+          className="relative"
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && workbookPreferenceConfigured && loadedWorkbookIds.length > 0) {
+              setWorkbookPreferencesOpen(false);
+            }
+          }}
+        >
+          <button
+            aria-expanded={workbookPreferencesOpen}
+            aria-controls={workbookPreferenceConfigured && loadedWorkbookIds.length > 0
+              ? "loaded-workbook-dropdown"
+              : "loaded-workbook-preferences"}
+            className="admin-button inline-flex min-h-11 items-center justify-center rounded-md px-4 py-2 text-sm font-semibold"
+            disabled={controlsDisabled || !workbookPreferenceReady}
+            onClick={() => {
+              if (workbookPreferencesOpen && workbookPreferenceConfigured && loadedWorkbookIds.length > 0) {
+                setWorkbookPreferencesOpen(false);
+              } else {
+                openWorkbookPreferences();
+              }
+            }}
+            type="button"
+          >
+            Loaded workbooks
+          </button>
+          {workbookPreferenceReady && workbookPreferencesOpen
+            && workbookPreferenceConfigured && loadedWorkbookIds.length > 0 && (
+            <div className="absolute left-0 z-40 mt-2 w-56 max-w-[calc(100vw-2rem)] text-left">
+              <FadeIn>
+                <ViewOnlyWorkbookSelector
+                  canCancel={false}
+                  compact
+                  message={workbookPreferenceMessage}
+                  onCancel={() => setWorkbookPreferencesOpen(false)}
+                  onSave={saveWorkbookPreferences}
+                  onSheetSelectionChange={(workbookId, sheetIds) => setDraftSheetSelections((selections) => {
+                    const next = { ...selections };
+                    if (sheetIds === undefined) delete next[workbookId];
+                    else next[workbookId] = sheetIds;
+                    return next;
+                  })}
+                  onWorkbookToggle={(workbookId, selected) => setDraftWorkbookIds((ids) => selected
+                    ? ids.includes(workbookId) ? ids : [...ids, workbookId]
+                    : ids.filter((id) => id !== workbookId))}
+                  selectedWorkbookIds={draftWorkbookIds}
+                  sheetSelections={draftSheetSelections}
+                  workbooks={workbooks}
+                />
+              </FadeIn>
+            </div>
+          )}
+        </div>,
+        selectionTarget,
+      )}
+      {viewOnly && workbookPreferenceReady && workbookPreferencesOpen
+        && (!workbookPreferenceConfigured || loadedWorkbookIds.length === 0) ? (
+        <ViewOnlyWorkbookSelector
+          canCancel={false}
+          message={workbookPreferenceMessage}
+          onCancel={() => setWorkbookPreferencesOpen(false)}
+          onSave={saveWorkbookPreferences}
+          onSheetSelectionChange={(workbookId, sheetIds) => setDraftSheetSelections((selections) => {
+            const next = { ...selections };
+            if (sheetIds === undefined) delete next[workbookId];
+            else next[workbookId] = sheetIds;
+            return next;
+          })}
+          onWorkbookToggle={(workbookId, selected) => setDraftWorkbookIds((ids) => selected
+            ? ids.includes(workbookId) ? ids : [...ids, workbookId]
+            : ids.filter((id) => id !== workbookId))}
+          selectedWorkbookIds={draftWorkbookIds}
+          sheetSelections={draftSheetSelections}
+          workbooks={workbooks}
+        />
+      ) : (
+        <>
       <div className="flex flex-col gap-5 border-b border-white/20 p-5 sm:p-6">
         {viewOnly && (
           <p className="text-sm text-white/80" role="status">
@@ -442,7 +693,7 @@ export default function AdminWorkbookEditor({ viewOnly }: { viewOnly: boolean })
           {!viewOnly && <button className="admin-button admin-button-primary min-h-11 rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || !anyDirty} onClick={() => void saveAll()} type="button">{savingAll ? <LoadingSpinner label="Saving..." /> : "Save changes"}</button>}
           <button className="admin-button min-h-11 rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || !selectedState?.ready || !selectedState.hasSheet} onClick={() => selectedId && editorRefs.current[selectedId]?.exportFile()} type="button">Export .xlsx</button>
           {!viewOnly && (
-            <div className="relative" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setDeleteOpen(false); }} onKeyDown={(event) => { if (event.key === "Escape") setDeleteOpen(false); }}>
+            <div ref={deleteMenu} className="relative" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setDeleteOpen(false); }} onKeyDown={(event) => { if (event.key === "Escape") setDeleteOpen(false); }}>
               <button aria-expanded={deleteOpen} aria-controls="delete-options" className="admin-button min-h-11 rounded-md px-4 py-2 text-sm font-semibold" disabled={controlsDisabled || !selectedId || !selectedState?.ready} onClick={() => setDeleteOpen((open) => !open)} type="button">Delete</button>
               {deleteOpen && (
                 <FadeIn className="absolute right-0 z-20 mt-1 min-w-40">
@@ -468,7 +719,7 @@ export default function AdminWorkbookEditor({ viewOnly }: { viewOnly: boolean })
       ) : (
         <>
           <div className="min-w-0 border-b border-white/20 px-4 pt-3">
-            <EditableTabs items={workbooks} label="Workbooks" selectedId={selectedId} disabled={controlsDisabled} readOnly={viewOnly}
+            <EditableTabs items={visibleWorkbooks} label="Workbooks" selectedId={selectedId} disabled={controlsDisabled} readOnly={viewOnly}
               workbookDropTargets highlightedDropTarget={dropTarget}
               maxLength={120} onSelect={selectWorkbook} onEditingChange={setEditingList}
               trailingAction={viewOnly ? undefined : <button aria-label="Add workbook" className="min-h-11 shrink-0 rounded-md px-3 text-xl font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white disabled:opacity-50" disabled={controlsDisabled || workbooks.length >= 500} onClick={addWorkbook} title="Add workbook" type="button">+</button>}
@@ -479,8 +730,14 @@ export default function AdminWorkbookEditor({ viewOnly }: { viewOnly: boolean })
               }}
               onMove={(id, to) => setWorkbooks((current) => moveItem(current, current.findIndex((item) => item.id === id), to))} />
           </div>
-          {!selectedId && <p className="p-6 text-sm text-white/80">{workbooks.length ? "Select a workbook to view its sheets." : viewOnly ? "No workbooks are available." : "Add a workbook to get started."}</p>}
-          {[...workbooks, ...deleted].map((workbook) => (
+          {!selectedId && <p className="p-6 text-sm text-white/80">
+            {visibleWorkbooks.length
+              ? "Select a workbook to view its sheets."
+              : viewOnly
+                ? workbooks.length ? "No workbooks are selected for this device." : "No workbooks are available."
+                : "Add a workbook to get started."}
+          </p>}
+          {[...visibleWorkbooks, ...deleted].map((workbook) => (
             <div
               aria-labelledby={`workbook-tab-${workbook.id}`}
               hidden={selectedId !== workbook.id}
@@ -492,11 +749,16 @@ export default function AdminWorkbookEditor({ viewOnly }: { viewOnly: boolean })
                 <WorkbookEditor ref={(handle) => { editorRefs.current[workbook.id] = handle; }}
                   workbookId={workbook.id} globalBusy={savingAll || Boolean(pendingMove)}
                   isNew={!baseline.some((item) => item.id === workbook.id)}
+                  key={`${workbook.id}:${viewOnly ? JSON.stringify(loadedSheetSelections[workbook.id]) : "all"}`}
                   selected={selectedId === workbook.id} onBusyChange={setBusy} onStateChange={reportState}
-                  onSheetDrop={moveSheet} onSheetDrag={setDropTarget} viewOnly={viewOnly} />
+                  onSheetDrop={moveSheet} onSheetDrag={setDropTarget}
+                  visibleSheetIds={viewOnly ? loadedSheetSelections[workbook.id] : undefined}
+                  viewOnly={viewOnly} />
               )}
             </div>
           ))}
+        </>
+      )}
         </>
       )}
     </section>
@@ -512,8 +774,9 @@ const WorkbookEditor = forwardRef<EditorHandle, {
   isNew: boolean;
   onSheetDrop: (source: string, sheet: string, destination: string) => void;
   onSheetDrag: (destination: string | null) => void;
+  visibleSheetIds?: string[];
   viewOnly: boolean;
-}>(function WorkbookEditor({ workbookId, selected, onBusyChange, onStateChange, globalBusy, isNew, onSheetDrop, onSheetDrag, viewOnly }, ref) {
+}>(function WorkbookEditor({ workbookId, selected, onBusyChange, onStateChange, globalBusy, isNew, onSheetDrop, onSheetDrag, visibleSheetIds, viewOnly }, ref) {
   const { notifyWorkbookSheetsChanged } = useWorkbookList();
   const [workbookData, setWorkbookData] = useState<AdminWorkbookData>({ sheets: [] });
   const [activeSheetIndex, setActiveSheetIndex] = useState(0);
@@ -567,8 +830,14 @@ const WorkbookEditor = forwardRef<EditorHandle, {
         setIsLoading(false);
         return;
       }
-      const cached = await readCachedSnapshot(workbookId);
-      if (cached) {
+      const cached = filterWorkbookSnapshot(
+        (await readCachedSnapshot(workbookId)) ?? {
+          manifest: { revision: "", sheets: [] },
+          workbook: { sheets: [] },
+        },
+        visibleSheetIds,
+      );
+      if (cached.manifest.revision) {
         if (mounted && !controller.signal.aborted) {
           savedSnapshotRef.current = cached;
           setWorkbookData(cached.workbook);
@@ -582,7 +851,12 @@ const WorkbookEditor = forwardRef<EditorHandle, {
 
       try {
         const manifest = await fetchManifest(workbookId, controller.signal);
-        const snapshot = await loadSnapshot(workbookId, manifest, null, controller.signal);
+        const snapshot = await loadSnapshot(
+          workbookId,
+          filterSheetManifest(manifest, visibleSheetIds),
+          null,
+          controller.signal,
+        );
 
         if (mounted && !controller.signal.aborted) {
           savedSnapshotRef.current = snapshot;
@@ -590,7 +864,7 @@ const WorkbookEditor = forwardRef<EditorHandle, {
           lastSavedWorkbookRef.current = cloneWorkbook(snapshot.workbook);
           setHasLoadError(false);
           setHasRemoteUpdate(false);
-          await cacheSnapshot(workbookId, snapshot);
+          if (visibleSheetIds === undefined) await cacheSnapshot(workbookId, snapshot);
         }
       } catch (error) {
         if (controller.signal.aborted) return;
@@ -611,7 +885,7 @@ const WorkbookEditor = forwardRef<EditorHandle, {
       loadControllerRef.current = null;
       window.removeEventListener("caseit-admin-signout", cancelLoad);
     };
-  }, [workbookId]);
+  }, [workbookId, visibleSheetIds]);
 
   useEffect(() => {
     if (selected) onBusyChange(isSaving || isImporting || isExporting || isUndoing || isRefetching || isRenaming);
@@ -809,7 +1083,7 @@ const WorkbookEditor = forwardRef<EditorHandle, {
       dirtySheetIdsRef.current.clear();
       setStatus("Workbook saved");
       setHasRemoteUpdate(false);
-      await cacheSnapshot(workbookId, snapshot);
+      if (visibleSheetIds === undefined) await cacheSnapshot(workbookId, snapshot);
       return true;
     } catch (error) {
       console.error("Could not save the admin workbook.", error);
@@ -828,7 +1102,12 @@ const WorkbookEditor = forwardRef<EditorHandle, {
 
     try {
       const manifest = await fetchManifest(workbookId, signal);
-      const snapshot = await loadSnapshot(workbookId, manifest, savedSnapshotRef.current, signal);
+      const snapshot = await loadSnapshot(
+        workbookId,
+        filterSheetManifest(manifest, visibleSheetIds),
+        savedSnapshotRef.current,
+        signal,
+      );
       savedSnapshotRef.current = snapshot;
       setWorkbookData(snapshot.workbook);
       lastSavedWorkbookRef.current = cloneWorkbook(snapshot.workbook);
@@ -837,7 +1116,7 @@ const WorkbookEditor = forwardRef<EditorHandle, {
       setHasRemoteUpdate(false);
       setHasLoadError(false);
       setStatus("Workbook synced");
-      await cacheSnapshot(workbookId, snapshot);
+      if (visibleSheetIds === undefined) await cacheSnapshot(workbookId, snapshot);
     } catch (error) {
       if (signal?.aborted) return;
       console.error("Could not re-fetch the admin workbook.", error);
