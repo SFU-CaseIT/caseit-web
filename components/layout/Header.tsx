@@ -8,7 +8,7 @@ import Dropdown, { MenuArrowIcon } from "@/components/layout/Dropdown";
 
 const competitionLinks = [
   { label: "About CaseIT", href: "/about" },
-  { label: "CaseIT 2027", href: "/2026" },
+  { label: "CaseIT 2027", href: "/event" },
 ];
 
 const getInvolvedLinks = [
@@ -18,7 +18,6 @@ const getInvolvedLinks = [
 ];
 
 const pivotLinks = [
-  { label: "About PIVOT", href: "/about#pivot" },
   { label: "PIVOT Site", href: "https://pivot.caseit.org/", external: true },
 ];
 

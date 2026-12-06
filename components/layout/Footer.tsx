@@ -8,7 +8,7 @@ const footerGroups = [
     title: "Competition",
     links: [
       { label: "Home", href: "/" },
-      { label: "CaseIT 2027", href: "/2026" },
+      { label: "CaseIT 2027", href: "/event" },
       { label: "About CaseIT", href: "/about" },
     ],
   },

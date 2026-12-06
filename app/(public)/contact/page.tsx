@@ -1,8 +1,4 @@
-import { Metadata } from "next";
-import Link from "next/link";
-import { DesktopFAQ, MobileFAQ } from "@/components/faq";
-import { contactText } from "@/content/contact_content";
-import { BgImgCenter } from "@/components/img";
+import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,62 +8,17 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <div className="pb-[10vh]">
-      {/* ---MAIN BANNER---  */}
-      <section>
-        <BgImgCenter>
-          <div className="text-header1">{contactText.header1}</div>
-          {/* Question box */}
-          <div className="py-[3vh]">
-            <div className="bg-white text-center max-w-[80vw] md:max-w-[45vw] border rounded-xl pt-4 border-redDark">
-              <div className="text-header2 text-red">
-                {contactText.header3Red}
-              </div>
-              <p className="pb-[2vh] px-[5vw]">{contactText.paragraph}</p>
-              <hr className="border-redDark" />
-              <div className="py-4 font-bold text-paragraph md:text-[18px]">
-                <Link href="mailto:caseit@sfu.ca">{contactText.email}</Link>
-              </div>
-            </div>
-          </div>
-        </BgImgCenter>
+    <main className="relative -mt-20 min-h-[44rem] px-4 pb-20 pt-52 text-white md:-mt-24 md:px-8 md:pb-28 md:pt-64">
+      <section className="mx-auto w-full max-w-[58rem]">
+        <h1 className="font-din text-[2rem] font-medium leading-[1.25] md:text-[2.5rem]">
+          Get in Touch with Our Team
+        </h1>
+        <p className="mt-4 max-w-[34rem] text-[1rem] leading-[1.4] md:text-[1.125rem]">
+          Have questions about competing, sponsoring, or attending CaseIT?
+          <br />
+          Send us a message and the team will get back to you within 48 hours.
+        </p>
       </section>
-
-      {/* DESKTOP  */}
-      <section className="hidden md:flex items-center justify-start flex-col ">
-        <div className=" min-w-[80vw]">
-          <div className="text-header2 justify-start ">
-            {" "}
-            {contactText.header2}
-          </div>
-
-          {contactText.faqs.map((faq, index) => (
-            <DesktopFAQ
-              key={index}
-              question={faq.question}
-              answer={faq.answer}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* MOBILE  */}
-      <section className=" flex md:hidden items-center justify-start flex-col ">
-        <div className=" max-w-[80vw]">
-          <div className="text-header3 justify-start mb-5">
-            {" "}
-            {contactText.header2}
-          </div>
-
-          {contactText.faqs.map((faq, index) => (
-            <MobileFAQ
-              key={index}
-              question={faq.question}
-              answer={faq.answer}
-            />
-          ))}
-        </div>
-      </section>
-    </div>
+    </main>
   );
 }
