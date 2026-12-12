@@ -3,7 +3,7 @@ import { updateSession } from "@/lib/supabase/middleware";
 
 // MIDDLEWARE FOR HANDLING AUTH
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   return updateSession(request);
 }
 

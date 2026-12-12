@@ -115,6 +115,12 @@ body {
     width: min(calc(100% - clamp(3rem, 10.4vw, 12rem)), 120rem);
     margin-inline: auto;
   }
+  .page-hero-title {
+    font-size: clamp(1.5rem, 3.125vw, 3rem);
+  }
+  .page-hero-description {
+    font-size: 1.5rem;
+  }
   .pause {
     animation-play-state: paused;
   }

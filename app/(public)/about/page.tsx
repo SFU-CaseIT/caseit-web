@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import NetworkDecoration from "@/components/NetworkDecoration";
+import FadeIn from "@/components/animations/FadeIn";
 
 export const metadata: Metadata = {
   title: "About",
@@ -34,25 +35,27 @@ export default function About() {
 
       <div className="relative z-10 mx-auto w-[calc(100%-3rem)] max-w-[68rem]">
         <div className="ml-auto w-full max-w-[34rem] md:mr-[9rem]">
-          <h1 className="font-din text-[2.5rem] font-medium leading-tight md:text-[2.75rem]">
-            About
-          </h1>
+          <FadeIn>
+            <h1 className="page-hero-title font-din font-medium leading-tight">
+              About
+            </h1>
 
-          <div className="mt-[1.125rem] space-y-[1.25rem] text-[1.0625rem] leading-[1.35]">
-            <p>
-              CaseIT is the world&apos;s premier international undergraduate
-              management information systems (MIS) case competition.
-            </p>
-            <p>
-              The brightest business students from across the globe converge
-              in Vancouver, BC, to put their skills to the test in this
-              week-long event.
-            </p>
-            <p>
-              With opportunities to network, explore, and learn, we promise
-              that your CaseIT experience is one that you will never forget.
-            </p>
-          </div>
+            <div className="page-hero-description mt-[1.125rem] space-y-[1.25rem] leading-[1.35]">
+              <p>
+                CaseIT is the world&apos;s premier international undergraduate
+                management information systems (MIS) case competition.
+              </p>
+              <p>
+                The brightest business students from across the globe converge
+                in Vancouver, BC, to put their skills to the test in this
+                week-long event.
+              </p>
+              <p>
+                With opportunities to network, explore, and learn, we promise
+                that your CaseIT experience is one that you will never forget.
+              </p>
+            </div>
+          </FadeIn>
         </div>
       </div>
     </main>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import FadeIn from "@/components/animations/FadeIn";
 
 export const metadata: Metadata = {
   title: "Event",
@@ -42,12 +43,14 @@ export default function Event() {
   return (
     <main className="relative -mt-20 min-h-[44rem] px-4 pb-16 pt-44 text-white md:-mt-24 md:px-8 md:pb-24 md:pt-52">
       <section className="mx-auto w-full max-w-[58rem]">
-        <h1 className="font-din text-[2rem] font-medium md:text-[2.5rem]">CaseIT 2027</h1>
-        <p className="mt-2 max-w-[28rem] text-[1rem] leading-relaxed md:text-[1.125rem]">
-          Everything you need for competition week.
-          <br />
-          February 15-19, 2027.
-        </p>
+        <FadeIn>
+          <h1 className="page-hero-title font-din font-medium">CaseIT 2027</h1>
+          <p className="page-hero-description mt-2 max-w-[28rem] leading-relaxed">
+            Everything you need for competition week.
+            <br />
+            February 15-19, 2027.
+          </p>
+        </FadeIn>
 
         <div className="mt-12 grid gap-4 md:grid-cols-3">
           {details.map((detail) => (
