@@ -57,7 +57,7 @@ const footerGroups = [
 export default function Footer() {
   return (
     <footer className="bg-transparent py-10 text-white md:py-12">
-      <div className="site-container">
+      <div className="site-container relative z-10">
         <div className="mb-12 flex flex-wrap items-center gap-x-5 gap-y-6 md:mb-14 md:gap-x-6">
           <Link aria-label="CaseIT home" className="block w-36 shrink-0" href="/">
             <CaseIT_Logo className="h-auto w-full text-white" />

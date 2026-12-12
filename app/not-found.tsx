@@ -11,11 +11,11 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <PublicLayout>
-      <main className="flex min-h-[60vh] flex-col items-center justify-center px-6 py-16 text-center text-white">
+      <main className="short-global-background flex min-h-[60vh] flex-col items-center justify-center px-6 py-16 text-center text-white">
         <div className="rounded-xl bg-black/75 px-6 py-8">
           <FadeIn>
             <h1 className="page-hero-title font-bold">Page not found</h1>
-            <p className="page-hero-description mt-4">
+            <p className="page-hero-description">
               Sorry, we couldn’t find the page you’re looking for.
             </p>
           </FadeIn>

@@ -68,11 +68,11 @@ export default function SponsorPreview() {
           <h3 className="font-din text-3xl font-medium leading-none">
             Our trusted partners
           </h3>
-          <div className="mt-10 grid max-w-[65.25rem] grid-cols-2 gap-x-8 gap-y-8 md:grid-cols-4 md:gap-x-[3.5rem]">
+          <div className="mt-10 grid aspect-[4.4] max-w-[65.25rem] grid-cols-4 grid-rows-2 gap-[clamp(0.75rem,2.84vw,1.875rem)]">
             {sponsorSlots.map((slot) => (
               <button
                 aria-label={`Sponsor placeholder ${slot + 1}`}
-                className="sponsor-card relative min-h-[5.875rem] rounded-xl border border-transparent bg-[#252525] px-4 text-left transition-[background-color,border-color] duration-200 focus-visible:outline-none"
+                className="sponsor-card relative aspect-[2.3] self-center rounded-xl border border-transparent bg-[#252525] px-4 text-left transition-[background-color,border-color] duration-200 focus-visible:outline-none"
                 key={slot}
                 type="button"
               >

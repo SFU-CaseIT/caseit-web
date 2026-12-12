@@ -23,7 +23,7 @@ export default async function AdminLoginPage({ searchParams }: AdminLoginPagePro
   const params = await searchParams;
 
   return (
-    <main className="mx-auto flex min-h-[60vh] max-w-xl translate-y-[30px] items-center px-6 py-15 md:translate-y-[35px] lg:translate-y-[40px]">
+    <main className="short-global-background mx-auto flex min-h-[60vh] max-w-xl translate-y-[30px] items-center px-6 py-15 md:translate-y-[35px] lg:translate-y-[40px]">
       <FadeIn className="w-full">
         <form
           action={signIn}

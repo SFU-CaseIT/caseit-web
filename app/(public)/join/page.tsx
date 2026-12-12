@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 
 export default function JoinPlaceholder() {
   return (
-    <main className="relative -mt-20 min-h-[44rem] px-4 pb-20 pt-52 text-white md:-mt-24 md:px-8 md:pb-28 md:pt-64">
+    <main className="short-global-background relative -mt-20 min-h-[44rem] px-4 pb-20 pt-52 text-white md:-mt-24 md:px-8 md:pb-28 md:pt-64">
       <section className="mx-auto w-full max-w-[58rem]">
         <FadeIn>
           <h1 className="page-hero-title max-w-[42rem] font-din font-medium leading-[1.25]">
             Show Your Skills Early and Lead Beyond the Classroom
           </h1>
-          <p className="page-hero-description mt-5 max-w-[34rem] leading-[1.4]">
+          <p className="page-hero-description max-w-[34rem] leading-[1.4]">
             CaseIT is completely planned and run by Simon Fraser University
             undergraduates and faculty. Show your skills early and tackle
             challenges far beyond regular classes by managing budgets, leading

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function SponsorPlaceholder() {
   return (
-    <main className="relative -mt-20 min-h-[46rem] overflow-hidden px-4 pb-20 pt-48 text-white md:-mt-24 md:px-8 md:pb-28 md:pt-64">
+    <main className="short-global-background relative -mt-20 min-h-[46rem] overflow-hidden px-4 pb-20 pt-48 text-white md:-mt-24 md:px-8 md:pb-28 md:pt-64">
       <NetworkDecoration
         graphics={[
           {
@@ -43,7 +43,7 @@ export default function SponsorPlaceholder() {
             <br />
             Technology Undergraduates
           </h1>
-          <p className="page-hero-description mx-auto mt-5 max-w-[40rem] leading-[1.4] text-white/85">
+          <p className="page-hero-description mx-auto max-w-[40rem] leading-[1.4] text-white/85">
             Partner with CaseIT 2027 to unlock direct recruiting access, including
             exclusive reading breaks, networking sessions, and judging panels, to
             64 top-tier MIS students from 16 leading international business
