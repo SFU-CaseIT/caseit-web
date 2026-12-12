@@ -47,7 +47,7 @@ export default function Header() {
       const footerDarkStart = document.body.getBoundingClientRect().bottom + currentY - footerGradientHeight * 0.42;
       const lightStart = landingGradient
         ? landingGradient.getBoundingClientRect().top + currentY +
-          (landingGradient.offsetHeight - window.innerHeight) * 0.4
+          (landingGradient.offsetHeight - window.innerHeight) * 0.6
         : window.innerHeight * 1.1;
       const darkStart = landingGradient ? footerTop : footerDarkStart;
       const activeThemeZone = Array.from(themeZones)
