@@ -1,6 +1,10 @@
 import NetworkDecoration from "@/components/NetworkDecoration";
+import { LogoGrid } from "@/components/ui/SponsorCard";
 
-const sponsorSlots = Array.from({ length: 8 }, (_, index) => index);
+const partners = Array.from({ length: 8 }, () => ({
+  logoSrc: "/images/sponsor/placeholder-logo-microsoft.png",
+  logoAlt: "Microsoft",
+}));
 
 function PackageIcon() {
   return (
@@ -56,9 +60,19 @@ export default function SponsorPreview() {
             dedicated networking sessions, and direct recruitment channels.
           </p>
           <button
-            className="sponsor-package mt-10 inline-flex min-h-[4.625rem] w-full max-w-[23.4375rem] items-center gap-4 border border-transparent px-5 py-2 text-left font-dinText text-xl text-white focus-visible:outline-none"
+            className="sponsor-package mt-10 inline-flex w-fit max-w-full items-center gap-[15px] border border-transparent px-5 py-4 text-left font-dinText text-xl text-white focus-visible:outline-none"
             type="button"
           >
+            <svg aria-hidden="true" className="sponsor-package-draw">
+              <defs>
+                <linearGradient id="sponsor-package-gradient" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0" style={{ stopColor: "var(--caseit-red)" }} />
+                  <stop offset="1" style={{ stopColor: "var(--caseit-rose)" }} />
+                </linearGradient>
+              </defs>
+              {/* A rect's path starts at its top-left corner and runs clockwise. */}
+              <rect height="100%" pathLength="1" width="100%" x="0" y="0" />
+            </svg>
             <PackageIcon />
             Request sponsorship package
           </button>
@@ -68,28 +82,8 @@ export default function SponsorPreview() {
           <h3 className="font-din text-3xl font-medium leading-none">
             Our trusted partners
           </h3>
-          <div className="mt-10 grid aspect-[4.4] max-w-[65.25rem] grid-cols-4 grid-rows-2 gap-[clamp(0.75rem,2.84vw,1.875rem)]">
-            {sponsorSlots.map((slot) => (
-              <button
-                aria-label={`Sponsor placeholder ${slot + 1}`}
-                className="sponsor-card relative aspect-[2.3] self-center rounded-xl border border-transparent bg-[#252525] px-4 text-left transition-[background-color,border-color] duration-200 focus-visible:outline-none"
-                key={slot}
-                type="button"
-              >
-                <span className="sponsor-card-label text-lg font-medium text-white/35 transition-colors">
-                  Sponsor
-                </span>
-                <svg
-                  aria-hidden="true"
-                  className="sponsor-card-arrow absolute right-4 top-4 h-4 w-4 -translate-x-1 translate-y-1 text-white opacity-0 transition-[opacity,transform] duration-200"
-                  fill="none"
-                  viewBox="0 0 16 16"
-                >
-                  <path d="M3 13 13 3m-7 0h7v7" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.4" />
-                </svg>
-              </button>
-            ))}
-          </div>
+          {/* Figma 435:876: 8 inverse (#3a3a3a) Sponsor cards, placeholder Microsoft logos. */}
+          <LogoGrid className="mt-10 max-w-[65.25rem]" color="inverse" columns={4} sponsors={partners} />
         </div>
       </div>
     </section>

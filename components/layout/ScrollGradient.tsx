@@ -31,6 +31,7 @@ export default function ScrollGradient({
   const backgroundRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const [messageActive, setMessageActive] = useState(false);
+  const [heroHidden, setHeroHidden] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -41,8 +42,8 @@ export default function ScrollGradient({
     gsap.registerPlugin(ScrollTrigger);
 
     let messageSceneActive = false;
+    let heroSceneHidden = false;
     const context = gsap.context(() => {
-      gsap.set(headline, { autoAlpha: 1, y: 0 });
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: section,
@@ -50,7 +51,16 @@ export default function ScrollGradient({
           end: "bottom bottom",
           scrub: true,
           onUpdate: (self) => {
-            const isMessageActive = self.progress >= 0.35;
+            // One swap point, like newgenre.studio: past it the hero fades out on a
+            // fixed timer (not scrubbed) and the sentence reveals at the same moment.
+            // 0.1 of progress = 30vh of scroll.
+            const swapped = self.progress >= 0.1;
+            const isHeroHidden = swapped;
+            if (isHeroHidden !== heroSceneHidden) {
+              heroSceneHidden = isHeroHidden;
+              setHeroHidden(isHeroHidden);
+            }
+            const isMessageActive = swapped;
             if (isMessageActive !== messageSceneActive) {
               messageSceneActive = isMessageActive;
               setMessageActive(isMessageActive);
@@ -59,17 +69,11 @@ export default function ScrollGradient({
         },
       });
 
-      timeline
-        .to(
-          background,
-          { backgroundPositionY: "100%", duration: 1, ease: "none" },
-          0,
-        )
-        .to(
-          headline,
-          { autoAlpha: 0, y: -16, duration: 0.1, ease: "none" },
-          0.25,
-        );
+      timeline.to(
+        background,
+        { backgroundPositionY: "100%", duration: 1, ease: "none" },
+        0,
+      );
     }, section);
 
     return () => {
@@ -78,7 +82,7 @@ export default function ScrollGradient({
   }, []);
 
   return (
-      <div className={`relative isolate ${className}`}>
+      <div className={`relative ${className}`}>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 overflow-clip"
@@ -105,7 +109,10 @@ export default function ScrollGradient({
         <div className="relative h-[105vh]">
           <div className="pointer-events-none absolute inset-x-0 top-0 h-[155vh]">
             <div className="sticky top-[50svh] -translate-y-1/2 text-center text-white">
-              <div ref={heroRef} className="pointer-events-auto w-full px-6">
+              <div
+                ref={heroRef}
+                className={`w-full px-6 transition-opacity duration-[600ms] ease-[cubic-bezier(0,0,0.2,1)] ${heroHidden ? "pointer-events-none opacity-0" : "pointer-events-auto opacity-100"}`}
+              >
                 {hero}
               </div>
             </div>

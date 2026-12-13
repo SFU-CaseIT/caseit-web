@@ -101,7 +101,7 @@ export default function Home() {
             >
               <WordFadeIn inView text="CaseIT 2027 will take place February 14 to 19, 2027." />
             </p>
-            <GlobalMap className="mx-auto mt-12 h-auto w-full max-w-[90vw] md:mt-16 md:max-w-[60vw]" />
+            <GlobalMap className="mx-auto mt-12 h-auto w-full max-w-[90vw] md:mt-16 md:max-w-[70vw]" />
             <SponsorPreview />
             <CaseITStoryPreview />
           </section>

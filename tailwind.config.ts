@@ -16,6 +16,8 @@ const config: Config = {
         sans: ["var(--font-din)", "sans-serif"],
         din: ["var(--font-din)", "sans-serif"],
         dinText: ["var(--font-din-text)", "sans-serif"],
+        dinPan: ['"ff-din-paneuropean"', "sans-serif"],
+        dinPanCond: ['"ff-din-paneuropean-cond"', "sans-serif"],
       },
       fontSize: { /* ... unchanged ... */ },
 

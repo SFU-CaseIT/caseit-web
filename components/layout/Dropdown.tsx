@@ -32,7 +32,7 @@ export function MenuArrowIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="nav-dropdown-item-arrow h-3 w-3 -translate-x-1 opacity-0 transition-[opacity,transform] duration-200 group-hover/nav-item:translate-x-0 group-hover/nav-item:opacity-100 group-focus-visible/nav-item:translate-x-0 group-focus-visible/nav-item:opacity-100"
+      className="nav-dropdown-item-arrow size-[1em] shrink-0 -translate-x-1 opacity-0 transition-[opacity,transform,translate]! duration-[90ms]! ease-[cubic-bezier(0,0,0.2,1)]! group-hover/nav-item:translate-x-0 group-hover/nav-item:opacity-100 group-focus-visible/nav-item:translate-x-0 group-focus-visible/nav-item:opacity-100"
       fill="none"
       viewBox="0 0 12 12"
     >
@@ -41,7 +41,7 @@ export function MenuArrowIcon() {
         stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth="1.5"
+        strokeWidth="0.85"
       />
     </svg>
   );

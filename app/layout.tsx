@@ -60,6 +60,9 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="icon" href="/imgs/favicon-32x32.png" sizes="32x32" />
+        {/* Adobe Fonts kit: ff-din-paneuropean + ff-din-paneuropean-cond (400/700) */}
+        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://use.typekit.net/okq3mle.css" />
         <Script id="capture-install-prompt" strategy="beforeInteractive">
           {`window.addEventListener("beforeinstallprompt", function (event) {
             event.preventDefault();

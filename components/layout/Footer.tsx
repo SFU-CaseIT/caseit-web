@@ -39,7 +39,7 @@ const footerGroups = [
   {
     title: "Other",
     links: [
-      { label: "About PIVOT", href: "/about#pivot" },
+      { label: "About PIVOT", href: "/about/pivot" },
       {
         label: "Privacy Policy",
         href: "https://www.sfu.ca/contact/terms-conditions/privacy.html",
@@ -56,7 +56,7 @@ const footerGroups = [
 
 export default function Footer() {
   return (
-    <footer className="bg-transparent py-10 text-white md:py-12">
+    <footer className="bg-transparent font-dinPan py-10 text-white md:py-12">
       <div className="site-container relative z-10">
         <div className="mb-12 flex flex-wrap items-center gap-x-5 gap-y-6 md:mb-14 md:gap-x-6">
           <Link aria-label="CaseIT home" className="block w-36 shrink-0" href="/">
@@ -119,17 +119,6 @@ export default function Footer() {
             </section>
           ))}
         </nav>
-        <p className="mt-10 border-t border-white/20 pt-4 text-xs text-white/70">
-          DIN and DIN Cond Medium fonts by{" "}
-          <a
-            className="underline underline-offset-2 transition-opacity hover:opacity-70"
-            href="https://www.onlinewebfonts.com/"
-            rel="noreferrer"
-            target="_blank"
-          >
-            OnlineWebFonts
-          </a>
-        </p>
       </div>
     </footer>
   );

@@ -122,7 +122,7 @@ export default function Header() {
           <Dropdown label="Competition" links={competitionLinks} />
           <Dropdown label="Get Involved" links={getInvolvedLinks} />
           <Link
-            className="nav-dropdown-item group/nav-item flex items-center gap-2 py-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+            className="nav-dropdown-item group/nav-item relative flex items-center gap-2 py-2 transition-opacity hover:opacity-70 [&>svg]:absolute [&>svg]:left-full [&>svg]:ml-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
             href="/contact"
           >
             Contact

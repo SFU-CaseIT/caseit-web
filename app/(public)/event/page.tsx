@@ -1,134 +1,71 @@
 import type { Metadata } from "next";
-import FadeIn from "@/components/animations/FadeIn";
+import EventHero from "@/components/event/EventHero";
+import FieldGuide from "@/components/event/FieldGuide";
+import Schedule, { type ScheduleDay } from "@/components/event/Schedule";
+import SponsorTiers from "@/components/event/SponsorTiers";
+import WelcomeSection from "@/components/event/WelcomeSection";
+import StickyGradientBackground from "@/components/layout/StickyGradientBackground";
 
 export const metadata: Metadata = {
   title: "Event",
 };
 
-type EventDetail = {
-  title: string;
-  text: string;
-  extra?: string;
-  icon: React.ReactNode;
-};
+const EVENT_DESCRIPTION =
+  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus mollis augue sed egestas malesuada. Pellentesque imperdiet finibus nisl bibendum venenatis. Nullam vitae iaculis elit. Nulla ut quam libero.";
+
+/** Placeholder schedule copied from Figma (six identical "Schedule" instances, 541:820). */
+const scheduleDays: ScheduleDay[] = Array.from({ length: 6 }, () => ({
+  day: "Monday, 14",
+  events: [
+    { title: "ReadyforIT", dressCode: "[Dress code]", description: EVENT_DESCRIPTION },
+    { title: "Kickoff & orientation", dressCode: "[Dress code]", description: EVENT_DESCRIPTION },
+  ],
+}));
 
 export default function Event() {
-  const details: EventDetail[] = [
-    {
-      title: "Dates",
-      text: "February 15-19",
-      icon: (
-        <svg aria-hidden="true" className="h-full w-full" fill="none" viewBox="0 0 48 48">
-          <path d="M10 13h28v25H10z" fill="#dc1847" />
-          <path d="M10 19h28M17 9v8M31 9v8" stroke="#f4a3ba" strokeLinecap="round" strokeWidth="2.5" />
-          <path d="M10 13h28v25H10z" stroke="currentColor" strokeWidth="2" />
-        </svg>
-      ),
-    },
-    {
-      title: "Location",
-      text: "Vancouver, BC",
-      icon: (
-        <svg aria-hidden="true" className="h-full w-full" viewBox="0 0 48 48">
-          <circle cx="24" cy="24" r="19" fill="#dc1847" />
-          <circle cx="24" cy="24" r="8" fill="#181313" />
-        </svg>
-      ),
-    },
-    {
-      title: "Duration",
-      text: "23rd",
-      icon: (
-        <svg aria-hidden="true" className="h-full w-full" viewBox="0 0 48 48">
-          <path d="m24 7 19 34H5L24 7Z" fill="#dc1847" stroke="#ff5578" strokeWidth="1.5" />
-        </svg>
-      ),
-    },
-  ];
-
   return (
-    <main className="short-global-background relative -mt-20 min-h-[44rem] px-4 pb-16 pt-44 md:-mt-24 md:px-8 md:pb-24 md:pt-52">
-      <section className="site-container text-white">
-        <FadeIn>
-          <h1 className="page-hero-title font-din font-medium">CaseIT 2027</h1>
-          <p className="page-hero-description max-w-[28rem] leading-relaxed">
-            Everything you need for competition week.
-            <br />
-            February 15-19, 2027.
-          </p>
-        </FadeIn>
+    <main className="short-global-background relative -mt-20 md:-mt-24">
+      {/* Opening sections sit on the pinned, scroll-scrubbed gradient (as on Home). */}
+      <StickyGradientBackground className="pt-44 md:pt-[18.1875rem]">
+        <EventHero />
 
-        <div className="mt-12 grid aspect-[6.5] grid-cols-3 gap-4">
-          {details.map((detail) => (
-            <FadeIn key={detail.title}>
-              <article className="flex aspect-[2] items-center justify-center gap-[clamp(1rem,2vw,2rem)] rounded-none bg-neutral-950/95 px-[clamp(1rem,2.5vw,2.5rem)] py-6">
-                <div className="size-[clamp(3.5rem,5vw,5rem)] shrink-0 text-white">
-                  {detail.icon}
-                </div>
-                <div className="text-left">
-                  <h2 className="page-hero-title m-0 font-din font-medium leading-none">
-                    {detail.title}
-                  </h2>
-                  <p className="page-hero-description mt-2 leading-none text-white/85">
-                    {detail.text}
-                  </p>
-                  {detail.extra && (
-                    <p className="page-hero-description mt-2 leading-none text-white/65">
-                      {detail.extra}
-                    </p>
-                  )}
-                </div>
-              </article>
-            </FadeIn>
-          ))}
+        <div className="mt-[clamp(10rem,46vw,37.1875rem)]">
+          <WelcomeSection />
+        </div>
+      </StickyGradientBackground>
+
+      <section aria-labelledby="schedule-title" className="mt-16 md:mt-[7.3125rem]" data-header-theme="light">
+        <h2
+          className="site-container font-din text-[2.25rem] font-medium leading-none text-[#111111] md:text-[2.75rem]"
+          id="schedule-title"
+        >
+          Schedule
+        </h2>
+        <div className="mt-6 md:mt-[1.8125rem]">
+          <Schedule days={scheduleDays} />
         </div>
       </section>
 
       <section
-        aria-label="CaseIT 2027 welcome messages"
-        className="relative left-1/2 mt-[clamp(20rem,42vh,32rem)] aspect-[1.4] w-screen -translate-x-1/2 bg-greyDark py-[clamp(3rem,7vw,8rem)] text-black"
+        aria-labelledby="spirit-title"
+        className="mt-20 min-h-[20rem] bg-[#f3f0f0] py-12 md:mt-[16.1875rem] md:min-h-[37.75rem] md:py-16"
         data-header-theme="light"
       >
-        <div className="site-container grid aspect-[1.6] grid-rows-2 content-center gap-[clamp(0.75rem,2vw,2rem)]">
-          <article className="grid aspect-[3.2] w-full grid-cols-[0.82fr_1.8fr] items-center gap-[clamp(1.5rem,4vw,4rem)] bg-white p-[clamp(1.5rem,4vw,4rem)]">
-            <div
-              aria-label="Placeholder chair portrait"
-              className="aspect-square w-full rounded-full bg-neutral-300"
-              role="img"
-            />
-            <div>
-              <h2 className="page-hero-title font-din font-medium leading-tight">
-                Welcome from the chair
-              </h2>
-              <p className="page-hero-description leading-[1.35] text-black/75">
-                &ldquo;Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Nullam felis libero, malesuada sed imperdiet et, vulputate in
-                metus. Etiam eu nunc euismod, fermentum turpis eget.&rdquo;
-              </p>
-              <p className="mt-4 text-base font-medium text-black/60">
-                Ananya Singh
-              </p>
-            </div>
-          </article>
-
-          <article className="grid aspect-[3.2] w-full grid-cols-[0.82fr_1.8fr] items-center gap-[clamp(1.5rem,4vw,4rem)] bg-white p-[clamp(1.5rem,4vw,4rem)]">
-            <div
-              aria-label="Placeholder organizing committee image"
-              className="aspect-[1.6] w-full bg-neutral-400"
-              role="img"
-            />
-            <div>
-              <h2 className="page-hero-title font-din font-medium leading-tight">
-                Welcome from Team Hosts
-              </h2>
-              <p className="page-hero-description leading-[1.35] text-black/75">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-                Pellentesque mollis augue sed est egestas malesuada.
-              </p>
-            </div>
-          </article>
-        </div>
+        <h2
+          className="site-container font-din text-[2rem] font-medium leading-none text-[#111111] md:text-[2.5rem]"
+          id="spirit-title"
+        >
+          What is SpirIT?
+        </h2>
       </section>
+
+      <div className="mt-20 md:mt-[15.25rem]">
+        <FieldGuide />
+      </div>
+
+      <div className="mt-24 pb-[clamp(12rem,69.2vw,55.375rem)] md:mt-[30rem]">
+        <SponsorTiers />
+      </div>
     </main>
   );
 }

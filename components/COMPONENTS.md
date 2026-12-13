@@ -16,6 +16,7 @@ This is an inventory of the reusable React components currently defined under
 | [`animations/FadeIn.tsx`](./animations/FadeIn.tsx) | `FadeIn` | Animated entrance wrapper. |
 | [`animations/LoadingSpinner.tsx`](./animations/LoadingSpinner.tsx) | `LoadingSpinner` | Accessible, reusable loading indicator with a status label. |
 | [`animations/Typerwriter.tsx`](./animations/Typerwriter.tsx) | `Typerwriter` | Accessible landing headline with a reduced-motion fallback. |
+| [`media/RevealImage.tsx`](./media/RevealImage.tsx) | `RevealImage` | Image (or grey placeholder) whose brand-gradient cover slides away on first view, with optional parallax. |
 | [`faq.tsx`](./faq.tsx) | `DesktopFAQ`, `MobileFAQ` | Expandable desktop FAQ and static mobile FAQ presentation. |
 | [`footer.tsx`](./footer.tsx) | `Footer` | Site footer, navigation links, social links, and acknowledgements. |
 | [`img.tsx`](./img.tsx) | `BgImgCenter`, `BgImgLeft`, `ImgLeft`, `ImgRight`, `IconImg` | Background image sections, paired image layouts, and icon/text layout. |
