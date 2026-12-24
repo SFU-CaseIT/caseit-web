@@ -274,6 +274,17 @@ footer::before {
   transform: translateY(0);
 }
 
+@media (width < 64rem) {
+  .nav-dropdown {
+    position: static;
+    display: none;
+  }
+
+  .nav-dropdown-root.nav-dropdown-open > .nav-dropdown {
+    display: flex;
+  }
+}
+
 .nav-dropdown li {
   opacity: 0;
   transform: translateY(-0.35rem);
@@ -297,20 +308,6 @@ footer::before {
 
 .nav-dropdown li:nth-child(3) {
   transition-delay: 120ms;
-}
-
-.nav-dropdown-item-arrow {
-  opacity: 0;
-  transform: translateX(-0.25rem);
-  transition:
-    opacity 180ms ease-out,
-    transform 180ms ease-out;
-}
-
-.nav-dropdown-item:hover .nav-dropdown-item-arrow,
-.nav-dropdown-item:focus-visible .nav-dropdown-item-arrow {
-  opacity: 1;
-  transform: translateX(0);
 }
 
 .sponsor-package:hover,
@@ -343,7 +340,7 @@ footer::before {
 .sponsor-package-draw rect {
   fill: none;
   stroke: url(#sponsor-package-gradient);
-  stroke-width: 8px; /* 4px visible, matching the previous gradient border */
+  stroke-width: 4px; /* 2px visible after clipping */
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
   vector-effect: non-scaling-stroke;

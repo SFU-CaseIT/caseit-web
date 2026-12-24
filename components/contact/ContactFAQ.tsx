@@ -35,7 +35,7 @@ export default function ContactFAQ() {
             key={faq.question}
           >
             <div className="flex min-w-0 max-w-[45rem] flex-col justify-center gap-[9px] py-5 pr-5 md:py-[1.5625rem]">
-              <h3 className="font-din text-lg font-medium leading-[1.2]">
+              <h3 className="font-din text-xl font-medium leading-[1.2] md:text-2xl">
                 {faq.question}
               </h3>
               <Text className="leading-[1.3]">{faq.answer}</Text>

@@ -10,7 +10,7 @@ export type SponsorLogo = {
 };
 
 type SponsorCardProps = {
-  logo: SponsorLogo;
+  logo?: SponsorLogo;
   /** "light" = white card (Figma "Default"), "dark" = #3A3A3A card (Figma "Inverse"). */
   tone?: "light" | "dark";
   /** Card aspect ratio (width / height). */
@@ -41,11 +41,13 @@ export default function SponsorCard({
   interactive = true,
   children,
 }: SponsorCardProps) {
-  const logoContent = children ?? (
+  const logoContent = children ?? (logo ? (
     <span className="relative block w-[72%]" style={{ aspectRatio: `${logo.width} / ${logo.height}` }}>
       <Image alt={logo.name} className="object-contain" fill sizes={sizes} src={logo.src} />
     </span>
-  );
+  ) : (
+    <span className="px-4 text-center font-dinText text-sm text-[#595959]">Sponsor details coming soon.</span>
+  ));
 
   if (!interactive) {
     const staticTone = tone === "dark" ? "bg-[#3A3A3A]" : "bg-white";
@@ -83,7 +85,7 @@ export default function SponsorCard({
     </>
   );
 
-  if (logo.href) {
+  if (logo?.href) {
     return (
       <a className={classes} href={logo.href} rel="noreferrer" style={{ aspectRatio }} target="_blank">
         {content}

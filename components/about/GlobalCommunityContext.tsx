@@ -13,7 +13,7 @@ const GlobalCommunityContext = createContext<GlobalCommunityState | null>(null);
 
 /** Shares the 2027 / All toggle between GlobalCommunityFilter and CaseitGlobe. */
 export function GlobalCommunityProvider({ children }: { children: ReactNode }) {
-  const [filter, setFilter] = useState<GlobalCommunityFilterValue>("2027");
+  const [filter, setFilter] = useState<GlobalCommunityFilterValue>("all");
   return (
     <GlobalCommunityContext.Provider value={{ filter, setFilter }}>
       {children}

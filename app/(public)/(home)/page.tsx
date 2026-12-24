@@ -6,7 +6,6 @@ import FadeIn from "@/components/animations/FadeIn";
 import WordFadeIn from "@/components/animations/WordFadeIn";
 import NetworkDecoration from "@/components/NetworkDecoration";
 import GlobalMap from "@/components/GlobalMap";
-import SponsorPreview from "@/components/home/SponsorPreview";
 import CaseITStoryPreview from "@/components/home/CaseITStoryPreview";
 
 const words = [ "CaseIT", "Unparalleled", "Rigorous", "Engaged"] as const;
@@ -76,7 +75,7 @@ export default function Home() {
         content={
           <section
             aria-label="CaseIT at a glance"
-            className="mt-30 w-full text-black"
+            className="mt-48 w-full text-black md:mt-64"
             data-header-theme="light"
             style={{
               minHeight: "calc(100svh + 10rem)",
@@ -101,8 +100,7 @@ export default function Home() {
             >
               <WordFadeIn inView text="CaseIT 2027 will take place February 14 to 19, 2027." />
             </p>
-            <GlobalMap className="mx-auto mt-12 h-auto w-full max-w-[90vw] md:mt-16 md:max-w-[70vw]" />
-            <SponsorPreview />
+            <GlobalMap className="mx-auto mt-12 h-auto w-full max-w-[82vw] md:mt-16 md:max-w-[60vw]" />
             <CaseITStoryPreview />
           </section>
         }

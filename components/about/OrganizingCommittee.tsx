@@ -23,7 +23,7 @@ const teams: { name: string; description: string; photo: Photo }[] = [
   {
     name: "Management",
     description:
-      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus mollis augue sed egestas malesuada. Pellentesque imperdiet finibus nisl bibendum venenatis. Nullam vitae iaculis elit. Nulla ut quam libero.",
+      "Management leads the organizing committee and sets the direction for CaseIT. The team coordinates portfolios and keeps planning on track across the competition.",
     photo: {
       src: "/imgs/about/oc/oc-management.jpg",
       alt: "The CaseIT 2027 Management team",

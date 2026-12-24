@@ -34,6 +34,38 @@ export default function ScrollGradient({
   const [heroHidden, setHeroHidden] = useState(false);
 
   useEffect(() => {
+    const headline = heroRef.current;
+    if (!heroHidden || !headline) {
+      setMessageActive(false);
+      return;
+    }
+
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      Number.parseFloat(window.getComputedStyle(headline).opacity) === 0
+    ) {
+      setMessageActive(true);
+      return;
+    }
+
+    const revealMessage = (event: TransitionEvent) => {
+      if (event.target === headline && event.propertyName === "opacity") {
+        setMessageActive(true);
+      }
+    };
+    headline.addEventListener("transitionend", revealMessage);
+    const fallback = window.setTimeout(() => {
+      if (Number.parseFloat(window.getComputedStyle(headline).opacity) === 0) {
+        setMessageActive(true);
+      }
+    }, 700);
+    return () => {
+      headline.removeEventListener("transitionend", revealMessage);
+      window.clearTimeout(fallback);
+    };
+  }, [heroHidden]);
+
+  useEffect(() => {
     const section = sectionRef.current;
     const background = backgroundRef.current;
     const headline = heroRef.current;
@@ -41,7 +73,6 @@ export default function ScrollGradient({
 
     gsap.registerPlugin(ScrollTrigger);
 
-    let messageSceneActive = false;
     let heroSceneHidden = false;
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
@@ -51,19 +82,11 @@ export default function ScrollGradient({
           end: "bottom bottom",
           scrub: true,
           onUpdate: (self) => {
-            // One swap point, like newgenre.studio: past it the hero fades out on a
-            // fixed timer (not scrubbed) and the sentence reveals at the same moment.
-            // 0.1 of progress = 30vh of scroll.
             const swapped = self.progress >= 0.1;
-            const isHeroHidden = swapped;
-            if (isHeroHidden !== heroSceneHidden) {
-              heroSceneHidden = isHeroHidden;
-              setHeroHidden(isHeroHidden);
-            }
-            const isMessageActive = swapped;
-            if (isMessageActive !== messageSceneActive) {
-              messageSceneActive = isMessageActive;
-              setMessageActive(isMessageActive);
+            if (swapped !== heroSceneHidden) {
+              heroSceneHidden = swapped;
+              if (!swapped) setMessageActive(false);
+              setHeroHidden(swapped);
             }
           },
         },
@@ -111,7 +134,7 @@ export default function ScrollGradient({
             <div className="sticky top-[50svh] -translate-y-1/2 text-center text-white">
               <div
                 ref={heroRef}
-                className={`w-full px-6 transition-opacity duration-[600ms] ease-[cubic-bezier(0,0,0.2,1)] ${heroHidden ? "pointer-events-none opacity-0" : "pointer-events-auto opacity-100"}`}
+                className={`w-full px-6 transition-opacity duration-[600ms] ease-[cubic-bezier(0,0,0.2,1)] motion-reduce:duration-0 ${heroHidden ? "pointer-events-none opacity-0" : "pointer-events-auto opacity-100"}`}
               >
                 {hero}
               </div>

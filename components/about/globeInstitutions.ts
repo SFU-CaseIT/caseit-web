@@ -4,8 +4,7 @@
  * Each entry is one dot on the globe, placed at the school's main campus.
  * Coordinates are approximate (two to three decimals is plenty at globe scale).
  *
- * TODO(content): INSTITUTIONS_2027 is still a placeholder (the "All" list). Replace it
- * with this year's competing universities, e.g. by filtering INSTITUTIONS_ALL by name.
+ * The 2027 list is empty until this year's competing universities are confirmed.
  */
 
 export type GlobeInstitution = {
@@ -70,5 +69,5 @@ export const INSTITUTIONS_ALL: GlobeInstitution[] = [
   { name: "Royal Melbourne Institute of Technology", lat: -37.808, lng: 144.963 },
 ];
 
-/** "2027" filter. TODO(content): placeholder, shows every institution until the 2027 list is in. */
-export const INSTITUTIONS_2027: GlobeInstitution[] = INSTITUTIONS_ALL;
+/** "2027" filter: populate with confirmed competitors when available. */
+export const INSTITUTIONS_2027: GlobeInstitution[] = [];

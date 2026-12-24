@@ -19,8 +19,7 @@ export const metadata: Metadata = {
 export default function JoinPage() {
   return (
     <main className="short-global-background relative -mt-20 pb-40 md:-mt-24 md:pb-[25rem]">
-      {/* Opening sections sit on the pinned, scroll-scrubbed gradient (as on Home). */}
-      <StickyGradientBackground className="pt-52 md:pt-[18.1875rem]">
+      <StickyGradientBackground className="min-h-svh pb-[50svh] pt-52 md:pt-[18.1875rem]" extendedStaticGradient>
         <section className={`${joinContainer} text-white`}>
           <FadeIn>
             <h1 className="max-w-[51.625rem] font-din text-[clamp(1.75rem,3.75vw,3rem)] font-medium leading-[1.5]">
@@ -35,11 +34,10 @@ export default function JoinPage() {
             </p>
           </FadeIn>
         </section>
-
-        <div className="mt-64 md:mt-[35rem]">
-          <PortfoliosSection />
-        </div>
       </StickyGradientBackground>
+      <div className="mt-20 md:mt-24">
+        <PortfoliosSection />
+      </div>
       <div className="mt-28 md:mt-[11.8125rem]">
         <TestimonialsSection />
       </div>

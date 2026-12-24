@@ -18,11 +18,9 @@ export default function Compete() {
     <main className="short-global-background relative -mt-20 pb-[22rem] text-[#111111] md:-mt-24 md:pb-[50.5rem]">
       {/* Bottom padding: the footer gradient (footer::before) starts 18rem above <footer>;
           25.5rem puts its top 120px under the last section, as in Figma (CTA ends 3422, gradient 3542). */}
-      {/* Opening sections sit on the pinned, scroll-scrubbed gradient (as on Home). */}
-      <StickyGradientBackground>
-        {/* Hero (Figma 296:1427): copy sits at x=93, y=291 inside a 1005px gradient band. */}
-        <section className="min-h-[36rem] px-6 pb-16 pt-44 text-white md:min-h-[62.8125rem] md:px-[clamp(1.5rem,7.27vw,5.8125rem)] md:pt-[18.1875rem]">
-          <FadeIn>
+      <StickyGradientBackground className="min-h-svh pb-[50svh]" extendedStaticGradient>
+        <section className="pt-44 text-white md:pt-[18.1875rem]">
+          <FadeIn className="site-container max-w-[68.25rem]">
             <h1 className="max-w-[51.625rem] font-din text-[clamp(2.25rem,4.375vw,3.5rem)] font-medium leading-[1.286]">
               Prove Your Business Case Strategy Against the Best in the World
             </h1>
@@ -32,12 +30,10 @@ export default function Compete() {
             </p>
           </FadeIn>
         </section>
-
-        {/* Vertical rhythm from Figma: 172 → 199 → 243 → 243 px between blocks. */}
-        <div className="mt-16 md:mt-[10.75rem]">
-          <CompetingInvolves />
-        </div>
       </StickyGradientBackground>
+      <div className="mt-20 md:mt-24">
+        <CompetingInvolves />
+      </div>
       <div className="mt-28 md:mt-[12.4375rem]">
         <ProcessSteps />
       </div>

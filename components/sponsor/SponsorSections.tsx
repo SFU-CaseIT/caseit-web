@@ -1,7 +1,6 @@
 import Image from "next/image";
 import FadeIn from "@/components/animations/FadeIn";
 import NetworkDecoration from "@/components/NetworkDecoration";
-import RevealImage from "@/components/media/RevealImage";
 import DrawBorderLink from "./DrawBorderLink";
 
 const sectionTitle =
@@ -51,18 +50,24 @@ const benefits = [
   {
     title: "Vetted Technical & Business Problem-Solving Talent",
     text: "Connect directly with elite international student talent without going through traditional recruiting channels. Our competitors have already demonstrated technical poise under high-pressure case conditions.",
+    image: "/imgs/sponsorOverview/SponsOverview1.png",
+    alt: "Students presenting to an audience at CaseIT",
   },
   {
     title: "Brand Visibility & Equity",
     text: "Gain high-level visibility by positioning your corporate brand, products, and leadership opportunities directly before executive judges, faculty advisors, corporate decision-makers, and elite MIS student leaders.",
+    image: "/imgs/sponsorOverview/SponsOverview2.png",
+    alt: "Participants greeting each other at CaseIT",
   },
   {
     title: "Talent Evaluation",
     text: "Put your senior leadership on evaluation panels. Watch candidates present strategic solutions in real time and evaluate their problem-solving instincts firsthand. ",
+    image: "/imgs/sponsorOverview/SponsOverview3.png",
+    alt: "An audience listening at a CaseIT event",
   },
 ];
 
-/** Three benefit rows: heading, then image (grey placeholder) beside text. */
+/** Three benefit rows with event photos beside the text. */
 export function SponsorBenefits() {
   return (
     <section
@@ -76,7 +81,14 @@ export function SponsorBenefits() {
             <h2 className={sectionTitle}>{benefit.title}</h2>
           </FadeIn>
           <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-[435fr_456fr] md:gap-10">
-            <RevealImage alt={`${benefit.title} photo placeholder`} aspectRatio="435 / 333" />
+            <Image
+              alt={benefit.alt}
+              className="aspect-[435/333] w-full object-cover"
+              height={333}
+              sizes="(min-width: 768px) 28rem, 90vw"
+              src={benefit.image}
+              width={435}
+            />
             <p className="font-dinText text-xl leading-[1.29] md:text-2xl">{benefit.text}</p>
           </div>
         </article>

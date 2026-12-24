@@ -6,22 +6,11 @@ import { useState } from "react";
 import FadeIn from "@/components/animations/FadeIn";
 import SponsorCard, { type SponsorLogo } from "./SponsorCard";
 
-// Placeholder logo from the Figma file. Swap in real sponsor logos here.
-const placeholder: SponsorLogo = {
-  name: "Microsoft",
-  src: "/images/sponsor/placeholder-logo-microsoft.png",
-  width: 836,
-  height: 211,
-};
-
-const LOREM_LONG =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin eget pulvinar sapien. Praesent consequat massa mi, in dictum dolor facilisis nec. Phasellus ligula odio, dictum sit amet faucibus non, blandit vel elit.";
-const LOREM_SHORT =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin eget pulvinar sapien.";
+const PENDING_DESCRIPTION = "Sponsorship details coming soon.";
 
 /** One sponsor in a tier: its logo and the year it sponsored (shown as "<year> Sponsor"). */
 type TierSponsor = {
-  logo: SponsorLogo;
+  logo?: SponsorLogo;
   year: number;
 };
 
@@ -33,68 +22,47 @@ type Tier = {
   sponsors: TierSponsor[];
 };
 
-// TODO(sponsor data): replace the placeholder logos and years below with real sponsors.
-// Each entry is { logo, year }. `logo` is a SponsorLogo ({ name, src, width, height }):
-// put the image in /public/images/sponsor/ and use its pixel width/height; `name` is
-// the alt text. The caption under each card reads "<year> Sponsor".
-
 /** Title sponsor: the red arrow button cycles through these in order, then wraps. */
 const titleTier: Tier = {
   name: "Title sponsor",
-  description: LOREM_LONG,
+  description: PENDING_DESCRIPTION,
   color: "#111111",
-  sponsors: [
-    { logo: placeholder, year: 2027 },
-    { logo: placeholder, year: 2026 },
-    { logo: placeholder, year: 2025 },
-  ],
+  sponsors: [{ year: 2027 }, { year: 2026 }, { year: 2025 }],
 };
 
 const pairedTiers: Tier[] = [
   {
     name: "Platinum sponsor",
-    description: LOREM_SHORT,
+    description: PENDING_DESCRIPTION,
     color: "#DEEEFE",
-    sponsors: [
-      { logo: placeholder, year: 2027 },
-      { logo: placeholder, year: 2027 },
-    ],
+    sponsors: [],
   },
   {
     name: "Gold sponsor",
-    description: LOREM_SHORT,
+    description: PENDING_DESCRIPTION,
     color: "#E7DFC4",
-    sponsors: [
-      { logo: placeholder, year: 2027 },
-      { logo: placeholder, year: 2027 },
-    ],
+    sponsors: [],
   },
   {
     name: "Silver sponsor",
-    description: LOREM_SHORT,
+    description: PENDING_DESCRIPTION,
     color: "#D9D9D9",
-    sponsors: [
-      { logo: placeholder, year: 2027 },
-      { logo: placeholder, year: 2027 },
-    ],
+    sponsors: [],
   },
   {
     name: "Bronze sponsor",
-    description: LOREM_SHORT,
+    description: PENDING_DESCRIPTION,
     color: "#E7D4C4",
-    sponsors: [
-      { logo: placeholder, year: 2027 },
-      { logo: placeholder, year: 2027 },
-    ],
+    sponsors: [],
   },
 ];
 
 /** In-kind cards have no year caption in the design; `year` is kept for consistency. */
 const inKindTier: Tier = {
   name: "In-kind sponsor",
-  description: LOREM_LONG,
+  description: PENDING_DESCRIPTION,
   color: "#F3F0F0",
-  sponsors: Array.from({ length: 6 }, () => ({ logo: placeholder, year: 2027 })),
+  sponsors: [],
 };
 
 const EASE_OUT = [0, 0, 0.2, 1] as const;
@@ -108,49 +76,76 @@ const SWITCH_DURATION = 0.45;
  */
 function TitleSponsorSwitcher({ sponsors }: { sponsors: TierSponsor[] }) {
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
   const reduceMotion = useReducedMotion();
   const current = sponsors[index];
   const transition = reduceMotion ? { duration: 0 } : { duration: SWITCH_DURATION, ease: EASE_OUT };
-  const offset = reduceMotion ? "0%" : "18%";
+  const offset = reduceMotion ? 0 : 18;
+
+  const navigate = (step: number) => {
+    setDirection(step);
+    setIndex((i) => (i + step + sponsors.length) % sponsors.length);
+  };
 
   return (
     <div className="w-full max-w-[19.125rem] self-center md:mr-[5.25rem] md:mt-[2.5625rem] md:shrink-0 md:self-start">
       <div className="relative">
         <SponsorCard aspectRatio="306 / 147" className="overflow-hidden" interactive={false} logo={current.logo}>
-          <AnimatePresence initial={false}>
+          <AnimatePresence custom={direction} initial={false}>
             <motion.span
-              animate={{ opacity: 1, x: "0%" }}
+              animate="visible"
               className="absolute inset-0 flex items-center justify-center"
-              exit={{ opacity: 0, x: `-${offset}` }}
-              initial={{ opacity: 0, x: offset }}
+              exit="exit"
+              initial="enter"
               key={index}
               transition={transition}
+              variants={{
+                enter: (step: number) => ({ opacity: 0, x: `${step * offset}%` }),
+                visible: { opacity: 1, x: "0%" },
+                exit: (step: number) => ({ opacity: 0, x: `${-step * offset}%` }),
+              }}
+              custom={direction}
             >
-              <span
-                className="relative block w-[72%]"
-                style={{ aspectRatio: `${current.logo.width} / ${current.logo.height}` }}
-              >
-                <Image
-                  alt={current.logo.name}
-                  className="object-contain"
-                  fill
-                  sizes="(min-width: 768px) 14rem, 60vw"
-                  src={current.logo.src}
-                />
-              </span>
+              {current.logo ? (
+                <span
+                  className="relative block w-[72%]"
+                  style={{ aspectRatio: `${current.logo.width} / ${current.logo.height}` }}
+                >
+                  <Image
+                    alt={current.logo.name}
+                    className="object-contain"
+                    fill
+                    sizes="(min-width: 768px) 14rem, 60vw"
+                    src={current.logo.src}
+                  />
+                </span>
+              ) : (
+                <span className="px-4 text-center font-dinText text-sm text-[#595959]">Sponsor details coming soon.</span>
+              )}
             </motion.span>
           </AnimatePresence>
         </SponsorCard>
+        {index > 0 && (
+          <button
+            aria-label="Show previous title sponsor"
+            className="absolute left-0 top-1/2 flex size-[1.875rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--caseit-red)] text-white before:absolute before:-inset-2 before:content-[''] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            onClick={() => navigate(-1)}
+            type="button"
+          >
+            <svg aria-hidden="true" className="size-4" fill="none" viewBox="0 0 24 24">
+              <path d="m15 5-7 7 7 7" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+            </svg>
+          </button>
+        )}
         {sponsors.length > 1 && (
-          // Red arrow badge on the card's right edge, as drawn in Figma.
           <button
             aria-label="Show next title sponsor"
             className="absolute right-0 top-1/2 flex h-[1.875rem] w-[1.875rem] -translate-y-1/2 translate-x-1/2 items-center justify-center rounded-full bg-[var(--caseit-red)] text-white transition-[filter] duration-200 ease-[cubic-bezier(0,0,0.2,1)] before:absolute before:-inset-2 before:content-[''] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            onClick={() => setIndex((i) => (i + 1) % sponsors.length)}
+            onClick={() => navigate(1)}
             type="button"
           >
-            <svg aria-hidden="true" className="h-[0.9375rem] w-2" fill="none" viewBox="0 0 8 15">
-              <path d="M1 1l6 6.5L1 14" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" />
+            <svg aria-hidden="true" className="size-4" fill="none" viewBox="0 0 24 24">
+              <path d="m9 5 7 7-7 7" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
             </svg>
           </button>
         )}
@@ -166,7 +161,7 @@ function TitleSponsorSwitcher({ sponsors }: { sponsors: TierSponsor[] }) {
             key={index}
             transition={transition}
           >
-            {current.year} Sponsor
+            {current.logo ? `${current.year} Sponsor` : `${current.year} sponsor details coming soon`}
           </motion.span>
         </AnimatePresence>
       </p>
@@ -247,6 +242,9 @@ export default function SponsorshipTiers() {
                 <TierHeading tier={tier} />
               </div>
               <ul className="mt-8 grid max-w-[26.75rem] grid-cols-2 gap-x-[clamp(1rem,3.7vw,2.97rem)] md:ml-2 md:mt-11">
+                {tier.sponsors.length === 0 && (
+                  <li><SponsorCard className="w-full" interactive={false} /></li>
+                )}
                 {tier.sponsors.map((sponsor, index) => (
                   <li className="flex flex-col items-center" key={`${tier.name}-${index}`}>
                     <SponsorCard className="w-full" interactive={false} logo={sponsor.logo} />
@@ -265,6 +263,9 @@ export default function SponsorshipTiers() {
               <TierHeading tier={inKindTier} />
             </div>
             <ul className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:mr-[0.6875rem] md:mt-[2.625rem] md:max-w-[29.5625rem] md:shrink-0">
+              {inKindTier.sponsors.length === 0 && (
+                <li><SponsorCard aspectRatio="150 / 69.5" interactive={false} /></li>
+              )}
               {inKindTier.sponsors.map((sponsor, index) => (
                 <li key={`in-kind-${index}`}>
                   <SponsorCard

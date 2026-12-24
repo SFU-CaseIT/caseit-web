@@ -1,36 +1,35 @@
-import RevealImage from "@/components/media/RevealImage";
+import Image from "next/image";
 
-type Category = "competition" | "coffee" | "discover";
-
-const categories: Record<Category, { label: string; color: string }> = {
-  competition: { label: "Competition Locations", color: "#be3b35" },
-  coffee: { label: "Coffee & Quick Eats", color: "#346bda" },
-  discover: { label: "DiscoverIT & Attractions", color: "#346bda" },
-};
-
-type Place = { name: string; category: Category; image?: string };
-
-/** Placeholder entries, as in Figma (499:3543). */
-const places: Place[] = [
-  { name: "Location Name", category: "discover" },
-  { name: "Location Name", category: "discover" },
-  { name: "Location Name", category: "discover" },
-  { name: "Location Name", category: "discover" },
+const places = [
+  {
+    name: "Granville Island",
+    description: "Explore the public market, shops, and waterfront.",
+    image: "/imgs/discoverit/Tour1.png",
+    query: "Granville Island Vancouver BC",
+  },
+  {
+    name: "Capilano Suspension Bridge Park",
+    description: "Discover forest trails and a suspension bridge on the North Shore.",
+    image: "/imgs/discoverit/Tour2.png",
+    query: "Capilano Suspension Bridge Park North Vancouver BC",
+  },
+  {
+    name: "Stanley Park",
+    description: "Walk or cycle along the waterfront seawall.",
+    image: null,
+    query: "Stanley Park Vancouver BC",
+  },
+  {
+    name: "Canada Place",
+    description: "Take in the harbour views from Vancouver's waterfront.",
+    image: null,
+    query: "Canada Place Vancouver BC",
+  },
 ];
 
 /** Same Google My Maps embed the DiscoverIT page uses (OverviewMap). */
 const MAP_EMBED =
   "https://www.google.com/maps/d/embed?mid=1b6xiebGCg5bnW6dZBfN-u9xAZFV-QNY&ehbc=2E312F&noprof=1";
-
-function CategoryTag({ category }: { category: Category }) {
-  const { label, color } = categories[category];
-  return (
-    <span className="flex items-center gap-3 font-dinText text-sm leading-[1.3] text-[#111111]">
-      <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: color }} />
-      {label}
-    </span>
-  );
-}
 
 /** Figma "Vancouver Field Guide" (438:2117 → 499:3563) with the map 499:941. */
 export default function FieldGuide() {
@@ -45,48 +44,53 @@ export default function FieldGuide() {
           Vancouver Field Guide
         </h2>
         <p className="mt-4 font-din text-2xl font-medium leading-none text-[#111111]">
-          Everything you need to explore the city.
+          A few places to explore around Greater Vancouver.
         </p>
-        <ul className="mt-6 flex max-w-[23rem] flex-wrap gap-x-7 gap-y-3" aria-label="Map legend">
-          {(Object.keys(categories) as Category[]).map((key) => (
-            <li key={key}>
-              <CategoryTag category={key} />
-            </li>
-          ))}
-        </ul>
-
+        <p className="mt-4 font-dinText text-base leading-[1.4] text-[#111111]">
+          Select a place to open it in Google Maps. The embedded map is a separate guide.
+        </p>
         <ul
-          className="mt-7 flex max-h-[28.125rem] flex-col gap-[1.0625rem] overflow-y-auto pr-[4.75rem] [scrollbar-color:#d9d9d9_transparent] [scrollbar-width:thin] max-lg:pr-2 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#d9d9d9] [&::-webkit-scrollbar]:w-1"
+          className="mt-7 flex max-h-[28.125rem] flex-col gap-4 overflow-y-auto pr-2"
           aria-label="Places"
         >
-          {places.map((place, index) => (
-            <li
-              className="flex items-start gap-4 rounded border border-[#d9d9d9] bg-white px-3 py-4"
-              key={`${place.name}-${index}`}
-            >
-              <RevealImage
-                alt={place.name}
-                aspectRatio="86 / 81"
-                className="shrink-0"
-                src={place.image}
-                width="5.375rem"
-              />
-              <div className="flex flex-col gap-2.5">
-                <h3 className="font-din text-2xl font-medium leading-none text-[#111111]">{place.name}</h3>
-                <CategoryTag category={place.category} />
-              </div>
+          {places.map((place) => (
+            <li key={place.name}>
+              <a
+                className="flex min-h-11 items-start gap-4 rounded border border-[#d9d9d9] bg-white px-3 py-4 hover:border-redDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-redDark"
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.query)}`}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <span className="relative block aspect-[86/81] w-[5.375rem] shrink-0 overflow-hidden rounded bg-[#f3f0f0]">
+                  {place.image ? (
+                    <Image alt="" className="object-cover" fill sizes="86px" src={place.image} />
+                  ) : (
+                    <span aria-hidden="true" className="flex h-full items-center justify-center font-din text-3xl text-redDark">●</span>
+                  )}
+                </span>
+                <span className="flex flex-col gap-2">
+                  <span className="font-din text-2xl font-medium leading-none text-[#111111]">{place.name}</span>
+                  <span className="font-dinText text-base leading-[1.3] text-[#111111]">{place.description}</span>
+                  <span className="font-dinText text-sm underline underline-offset-2">Open in Google Maps</span>
+                </span>
+              </a>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="relative h-[24rem] bg-[#d9d9d9] sm:h-[32rem] lg:h-[40.5625rem]">
-        <iframe
-          className="absolute inset-0 size-full border-0"
-          loading="lazy"
-          src={MAP_EMBED}
-          title="Map of Vancouver competition locations, coffee spots and attractions"
-        />
+      <div className="mx-6 lg:mx-0">
+        <div className="relative h-[24rem] overflow-hidden rounded-lg border border-[#d9d9d9] bg-[#f3f0f0] sm:h-[32rem] lg:h-[40.5625rem]">
+          <iframe
+            className="absolute inset-0 size-full border-0"
+            loading="lazy"
+            src={MAP_EMBED}
+            title="CaseIT Vancouver guide map"
+          />
+        </div>
+        <a className="mt-3 inline-block min-h-11 py-2 font-dinText text-base underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" href={MAP_EMBED} rel="noreferrer" target="_blank">
+          Open the guide map in Google Maps
+        </a>
       </div>
     </section>
   );

@@ -13,6 +13,8 @@ type StickyGradientBackgroundProps = {
   end?: string;
   /** Classes for the content box (e.g. the page's top padding, so the gradient starts at the page top). */
   className?: string;
+  /** Keep a longer dark gradient behind white hero text when motion is reduced. */
+  extendedStaticGradient?: boolean;
 };
 
 /**
@@ -28,6 +30,7 @@ export default function StickyGradientBackground({
   start = "top top",
   end = "bottom bottom",
   className = "",
+  extendedStaticGradient = false,
 }: StickyGradientBackgroundProps) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const backgroundRef = useRef<HTMLDivElement>(null);
@@ -77,7 +80,9 @@ export default function StickyGradientBackground({
       >
         <div
           ref={backgroundRef}
-          className="sticky top-0 h-svh bg-[length:100%_300%] bg-[position:50%_0%] motion-reduce:static motion-reduce:h-full motion-reduce:bg-[length:100%_100%]"
+          className={`sticky top-0 h-svh bg-[length:100%_300%] bg-[position:50%_0%] motion-reduce:static motion-reduce:h-full ${
+            extendedStaticGradient ? "motion-reduce:bg-[length:100%_300%]" : "motion-reduce:bg-[length:100%_100%]"
+          }`}
           style={{ backgroundImage: gradient }}
         />
       </div>

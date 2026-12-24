@@ -56,6 +56,14 @@ export function PortfoliosSection() {
       <PageLink className="mt-8" href="/event">
         Meet the 2027 team
       </PageLink>
+      <Image
+        alt="The CaseIT 2027 organizing committee"
+        className="mt-10 aspect-[4/3] w-full rounded-xl object-cover sm:aspect-video"
+        height={1600}
+        sizes="(min-width: 1136px) 1072px, 100vw"
+        src="/imgs/about/oc/oc-all.jpg"
+        width={2400}
+      />
     </section>
   );
 }
@@ -115,19 +123,16 @@ export function PositionsSection() {
       <h2 className={sectionTitle} id="join-positions">
         Positions
       </h2>
-      <ul className="mt-6 flex flex-wrap gap-5 md:mt-[1.9375rem]">
-        {positions.map((position) => (
+      <ul className="mt-6 grid gap-5 md:mt-[1.9375rem] md:grid-cols-2">
+        {positions.map((position, index) => (
           <li
-            className="flex w-full items-start gap-6 rounded-2xl bg-[#f3f0f0] p-6 leading-[1.29] md:w-auto"
+            className={`flex flex-col items-start gap-2 rounded-2xl bg-[#f3f0f0] p-6 leading-[1.29] sm:flex-row sm:gap-6 ${index === positions.length - 1 && positions.length % 2 !== 0 ? "md:col-span-2" : ""}`}
             key={position.title}
           >
-            <h3 className="w-[6.5rem] shrink-0 whitespace-nowrap font-din text-2xl font-medium md:w-auto">
+            <h3 className="shrink-0 font-din text-2xl font-medium sm:w-28">
               {position.title}
             </h3>
-            <Text
-              className="min-w-0 flex-1 leading-[1.3] md:w-[var(--desc-w)] md:flex-none"
-              style={{ "--desc-w": `${position.descriptionWidth}px` } as React.CSSProperties}
-            >
+            <Text className="min-w-0 flex-1 leading-[1.3]">
               {position.description}
             </Text>
           </li>

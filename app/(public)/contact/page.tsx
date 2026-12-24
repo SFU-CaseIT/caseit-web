@@ -31,7 +31,7 @@ export default function Contact() {
         </section>
 
         {/* Quick Info + Send a Message — Figma 442:2610 / 442:2597 */}
-        <div className="site-container mt-40 grid gap-6 md:mt-[41rem] lg:grid-cols-[452fr_637fr] lg:gap-[2.5625rem]">
+        <div className="site-container mt-24 grid gap-6 md:mt-48 lg:grid-cols-[452fr_637fr] lg:gap-[2.5625rem]">
           <QuickInfoCard />
           <ContactForm />
         </div>

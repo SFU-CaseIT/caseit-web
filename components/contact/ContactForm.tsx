@@ -30,7 +30,7 @@ export default function ContactForm() {
   return (
     <section
       aria-labelledby={`${id}-title`}
-      className="rounded-2xl bg-[#141414] px-6 pb-6 pt-6 text-white md:px-[2.125rem] md:pb-[1.3125rem] md:pt-[1.5625rem]"
+      className="flex h-full flex-col rounded-2xl bg-[#141414] px-6 pb-6 pt-6 text-white md:px-[2.125rem] md:pb-[1.3125rem] md:pt-[1.5625rem]"
     >
       <h2
         className="text-center font-din text-[1.75rem] font-medium leading-[1.2]"
@@ -39,7 +39,7 @@ export default function ContactForm() {
         Send a Message
       </h2>
 
-      <form className="mt-6 md:mt-[1.375rem]" onSubmit={handleSubmit}>
+      <form className="mt-6 flex flex-1 flex-col md:mt-[1.375rem]" onSubmit={handleSubmit}>
         <div className="grid gap-5 sm:grid-cols-2 sm:gap-x-[0.625rem]">
           <div className="flex flex-col gap-2">
             <label className={labelClass} htmlFor={`${id}-name`}>
@@ -71,12 +71,12 @@ export default function ContactForm() {
           </div>
         </div>
 
-        <div className="mt-5 flex flex-col gap-2 md:mt-[1.1875rem]">
+        <div className="mt-5 flex flex-1 flex-col gap-2 md:mt-[1.1875rem]">
           <label className={labelClass} htmlFor={`${id}-message`}>
             Message
           </label>
           <textarea
-            className={`${fieldClass} h-[6.125rem] resize-none`}
+            className={`${fieldClass} min-h-36 flex-1 resize-y`}
             id={`${id}-message`}
             name="message"
             placeholder="Message"

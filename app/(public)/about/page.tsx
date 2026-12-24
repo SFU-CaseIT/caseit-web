@@ -2,7 +2,6 @@ import { Metadata } from "next";
 import NetworkDecoration from "@/components/NetworkDecoration";
 import FadeIn from "@/components/animations/FadeIn";
 import AboutIntro from "@/components/about/AboutIntro";
-import AboutSponsors from "@/components/about/AboutSponsors";
 import AboutTimeline from "@/components/about/AboutTimeline";
 import CaseitGlobe from "@/components/about/CaseitGlobe";
 import { GlobalCommunityProvider } from "@/components/about/GlobalCommunityContext";
@@ -88,6 +87,9 @@ export default function About() {
               <span className="absolute left-3 top-[0.5625rem] inline-flex size-20 items-center justify-center rounded-full bg-redDark font-din text-2xl font-medium text-white">
                 {year}
               </span>
+              <p className="absolute inset-x-6 bottom-8 font-dinText text-lg text-[#595959]">
+                Winner details and group photo coming soon.
+              </p>
             </li>
           ))}
         </ul>
@@ -99,8 +101,8 @@ export default function About() {
         data-header-theme="dark"
       >
         <GlobalCommunityProvider>
-        <div className={`${column} relative py-16 md:aspect-[1280/1054] md:w-full md:max-w-none md:py-0`}>
-          <FadeIn className="relative z-20 md:absolute md:left-[8.83%] md:top-[9.3%]" inView>
+        <div className={`${column} relative py-16 xl:aspect-[1280/1054] xl:w-full xl:max-w-[80rem] xl:py-0`}>
+          <FadeIn className="relative z-20 xl:absolute xl:left-[8.83%] xl:top-[9.3%]" inView>
             <div className="max-w-[23rem]">
               <h2
                 className="font-din text-[2.5rem] font-medium leading-[1.3]"
@@ -116,7 +118,7 @@ export default function About() {
             </div>
           </FadeIn>
 
-          <div className="pointer-events-none relative mx-auto mt-12 w-[min(80vw,30.25rem)] md:absolute md:left-1/2 md:top-[32.9%] md:mt-0 md:w-[37.8%] md:-translate-x-1/2">
+          <div className="pointer-events-none relative mx-auto mt-20 w-[min(80vw,30rem)] xl:absolute xl:left-1/2 xl:top-[39%] xl:mt-0 xl:w-[37.8%] xl:max-w-[30rem] xl:-translate-x-1/2">
             <CaseitGlobe
               label={
                 <span className="block whitespace-nowrap rounded-lg bg-[var(--caseit-red)] px-5 py-2 font-din text-xl font-medium leading-[1.3] text-white">
@@ -168,18 +170,6 @@ export default function About() {
         <HireOurTeam />
       </section>
 
-      <section
-        aria-labelledby="sponsors-title"
-        className="relative z-10 mx-auto mt-24 w-[calc(100%-3rem)] max-w-[64.0625rem] text-black md:mt-[23rem]"
-        data-header-theme="light"
-      >
-        <FadeIn inView>
-          <h2 className={`${sectionTitle} text-center`} id="sponsors-title">
-            Sponsors
-          </h2>
-        </FadeIn>
-        <AboutSponsors />
-      </section>
     </main>
   );
 }

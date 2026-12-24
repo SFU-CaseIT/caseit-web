@@ -60,6 +60,7 @@ export default function SponsorPage() {
             </FadeIn>
             <DrawBorderLink
               className="mt-12 min-h-[4.6875rem] w-full max-w-[23.5rem] px-5 md:mt-[4.8125rem]"
+              drawColor="#111111"
               gradientId="sponsor-package-hero-gradient"
               href="mailto:caseit@sfu.ca?subject=CaseIT%202027%20sponsorship%20package%20request"
               icon={<PackageIcon />}

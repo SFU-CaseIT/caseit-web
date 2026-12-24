@@ -8,6 +8,7 @@ type DrawBorderLinkProps = {
   gradientId: string;
   /** "light" = white text and border (on dark), "dark" = #111 text and border (on white). */
   tone?: "light" | "dark";
+  drawColor?: string;
   className?: string;
 };
 
@@ -23,6 +24,7 @@ export default function DrawBorderLink({
   icon,
   gradientId,
   tone = "light",
+  drawColor,
   className = "",
 }: DrawBorderLinkProps) {
   const toneClass =
@@ -36,8 +38,8 @@ export default function DrawBorderLink({
       <svg aria-hidden="true" className="sponsor-package-draw">
         <defs>
           <linearGradient id={gradientId} x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" style={{ stopColor: "var(--caseit-red)" }} />
-            <stop offset="1" style={{ stopColor: "var(--caseit-rose)" }} />
+            <stop offset="0" style={{ stopColor: drawColor ?? "var(--caseit-red)" }} />
+            <stop offset="1" style={{ stopColor: drawColor ?? "var(--caseit-rose)" }} />
           </linearGradient>
         </defs>
         {/* A rect's path starts at its top-left corner and runs clockwise. */}

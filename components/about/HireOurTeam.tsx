@@ -35,9 +35,7 @@ function ArrowUpRight() {
 }
 
 /**
- * Figma annotation on the hovered card: "animate gradient and cursor becomes
- * link to resume". On hover the brand gradient wipes down over the card and
- * an "Open resume" pill follows the pointer (fine pointers only).
+ * An "Open resume" pill follows the pointer on linked cards (fine pointers only).
  */
 function MemberCard({ member }: { member: Member }) {
   const cardRef = useRef<HTMLDivElement>(null);
@@ -68,11 +66,10 @@ function MemberCard({ member }: { member: Member }) {
     >
       <span
         aria-hidden="true"
-        className="absolute inset-0 rounded-[inherit] transition-[clip-path] duration-500 ease-[cubic-bezier(0,0,0.2,1)]"
+        className={`absolute inset-0 rounded-[inherit] transition-opacity duration-300 ease-out motion-reduce:transition-none group-focus-visible:opacity-100 ${hovered ? "opacity-100" : "opacity-0"}`}
         style={{
           backgroundImage:
             "linear-gradient(180deg, #000000 0%, var(--caseit-red) 57.47%, var(--caseit-rose) 114.94%)",
-          clipPath: hovered ? "inset(0 0 0% 0)" : "inset(0 0 100% 0)",
         }}
       />
       <Image
@@ -113,7 +110,7 @@ function MemberCard({ member }: { member: Member }) {
   return (
     <Link
       aria-label={`${member.cursorLabel ?? "Open resume"}: ${member.name}, ${member.role}`}
-      className="block h-full rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-redDark"
+      className="group block h-full rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-redDark"
       href={member.href}
       {...(external ? { rel: "noreferrer", target: "_blank" } : {})}
     >

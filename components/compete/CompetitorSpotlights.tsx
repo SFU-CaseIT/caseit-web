@@ -6,16 +6,12 @@ type Spotlight = {
   result: string;
 };
 
-// Placeholder copy straight from Figma (443:2721–2733); swap in real testimonials.
-const spotlights: Spotlight[] = Array.from({ length: 3 }, () => ({
-  quote:
-    "“testimonial quote from a past competitor about their CaseIT experience.”",
-  university: "University Name",
-  result: "2026 1st Place",
-}));
+const spotlights: Spotlight[] = [];
 
 /** Figma "Competitor Spotlights" (441:2182, 505:3950). */
 export default function CompetitorSpotlights() {
+  const cards: (Spotlight | null)[] = spotlights.length ? spotlights : [null, null, null];
+
   return (
     <section
       aria-labelledby="competitor-spotlights-title"
@@ -29,21 +25,25 @@ export default function CompetitorSpotlights() {
       </h2>
 
       <ul className="mt-10 grid gap-5 md:mt-[3.125rem] lg:grid-cols-3">
-        {spotlights.map((spotlight, index) => (
-          <li key={index}>
+        {cards.map((spotlight, index) => (
+          <li key={spotlight ? `${spotlight.university}-${spotlight.result}` : index}>
             <figure className="flex h-full flex-col gap-[1.375rem] rounded-xl bg-[#141414] p-5 text-white">
               {/* Grey avatar placeholder, as in Figma. */}
               <span
                 aria-hidden="true"
                 className="size-14 shrink-0 rounded-full bg-[#3A3A3A]"
               />
-              <Text as="blockquote" className="leading-[1.25]">
-                {spotlight.quote}
-              </Text>
-              <figcaption className="flex flex-col gap-[0.3125rem] font-din font-medium leading-none">
-                <span className="text-[0.9375rem]">{spotlight.university}</span>
-                <span className="text-[0.8125rem] text-[#FEFEFE] md:text-sm">{spotlight.result}</span>
-              </figcaption>
+              {spotlight ? (
+                <>
+                  <Text as="blockquote" className="leading-[1.25]">{spotlight.quote}</Text>
+                  <figcaption className="flex flex-col gap-[0.3125rem] font-din font-medium leading-none">
+                    <span className="text-[0.9375rem]">{spotlight.university}</span>
+                    <span className="text-[0.8125rem] text-[#FEFEFE] md:text-sm">{spotlight.result}</span>
+                  </figcaption>
+                </>
+              ) : (
+                <Text className="leading-[1.25]">Competitor spotlight coming soon.</Text>
+              )}
             </figure>
           </li>
         ))}

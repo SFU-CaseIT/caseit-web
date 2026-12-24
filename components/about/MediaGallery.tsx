@@ -1,28 +1,27 @@
-"use client";
+import Image from "next/image";
 
-import { motion } from "framer-motion";
+const years = [2026, 2025, 2024, 2023] as const;
 
 export default function MediaGallery() {
   return (
     <div className="mx-auto mt-12 grid max-w-[65rem] grid-cols-2 gap-2 md:mt-[4.5rem] md:gap-4">
-      {[2025, 2024, 2023, 2022].map((year, index) => (
+      {years.map((year) => (
         <article
-          className="relative aspect-[512/353] overflow-hidden bg-black"
+          className="relative aspect-[512/353] overflow-hidden bg-[#111111] text-white"
           key={year}
         >
-          {index === 2 && (
-            <motion.span
-              aria-hidden="true"
-              className="absolute inset-0 bg-[linear-gradient(to_bottom,#000000,var(--caseit-red),var(--caseit-rose))]"
-              initial={{ clipPath: "inset(0 0 100% 0)" }}
-              transition={{ duration: 1, ease: [0, 0, 0.2, 1] }}
-              viewport={{ once: true, amount: 0.25 }}
-              whileInView={{ clipPath: "inset(0 0 0% 0)" }}
-            />
-          )}
-          <span className="absolute inset-0 flex items-center justify-center font-din text-[2rem] font-medium text-white md:text-[3.5rem]">
-            {year}
-          </span>
+          <Image
+            alt=""
+            className="object-cover"
+            fill
+            sizes="(min-width: 1088px) 32rem, 50vw"
+            src={`/imgs/mediaGallery/Gallery${year}.webp`}
+          />
+          <div className="absolute inset-0 bg-black/55" />
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center">
+            <h3 className="font-din text-[2rem] font-medium md:text-[3.5rem]">{year}</h3>
+            <p className="font-dinText text-sm md:text-base">Album coming soon</p>
+          </div>
         </article>
       ))}
     </div>

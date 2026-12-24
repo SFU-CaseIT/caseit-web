@@ -57,7 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html data-scroll-behavior="smooth" lang="en">
       <head>
         <link rel="icon" href="/imgs/favicon-32x32.png" sizes="32x32" />
         {/* Adobe Fonts kit: ff-din-paneuropean + ff-din-paneuropean-cond (400/700) */}

@@ -32,7 +32,7 @@ export function MenuArrowIcon() {
   return (
     <svg
       aria-hidden="true"
-      className="nav-dropdown-item-arrow size-[1em] shrink-0 -translate-x-1 opacity-0 transition-[opacity,transform,translate]! duration-[90ms]! ease-[cubic-bezier(0,0,0.2,1)]! group-hover/nav-item:translate-x-0 group-hover/nav-item:opacity-100 group-focus-visible/nav-item:translate-x-0 group-focus-visible/nav-item:opacity-100"
+      className="size-[1em] shrink-0 opacity-0 transition-opacity duration-150 group-hover/nav-item:opacity-100 group-focus-visible/nav-item:opacity-100 motion-reduce:transition-none"
       fill="none"
       viewBox="0 0 12 12"
     >
@@ -70,7 +70,7 @@ export default function Dropdown({ label, links }: DropdownProps) {
       <button
         aria-controls={menuId}
         aria-expanded={isOpen}
-        className="flex cursor-pointer items-center gap-2 py-2 text-xl font-normal leading-none tracking-[0em] transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+        className="flex cursor-pointer items-center gap-2 py-2 text-xl font-normal leading-none tracking-[0em] [text-shadow:inherit] transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
         onClick={() => setIsOpen(true)}
         type="button"
       >
@@ -78,7 +78,7 @@ export default function Dropdown({ label, links }: DropdownProps) {
         <ChevronIcon />
       </button>
       <ul
-        className="nav-dropdown absolute left-0 top-full z-10 flex min-w-max flex-col items-start gap-0 pt-1 text-left text-xl font-normal leading-none tracking-[0em]"
+        className="nav-dropdown absolute left-0 top-full z-10 flex min-w-max flex-col items-start gap-0 pt-1 text-left text-xl font-normal leading-none tracking-[0em] [text-shadow:inherit] lg:pb-2"
         id={menuId}
       >
         {links.map((link) => (

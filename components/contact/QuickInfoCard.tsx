@@ -17,7 +17,7 @@ const items: QuickInfoItem[] = [
     href: "https://www.linkedin.com/company/caseit-mis-case-competition/",
     description:
       "Stay updated with CaseIT announcements throughout the year and competition week.",
-    icon: <LinkedInIcon />,
+    icon: <LinkedInIcon className="size-5" />,
     external: true,
   },
   {
@@ -25,14 +25,14 @@ const items: QuickInfoItem[] = [
     href: "https://www.instagram.com/caseitsfu/",
     description:
       "Discover behind-the-scenes of building CaseIT 2027 and CaseIT announcements.",
-    icon: <InstagramIcon />,
+    icon: <InstagramIcon className="size-5" />,
     external: true,
   },
   {
     label: "Email",
     href: "mailto:caseit@sfu.ca",
     description: "Ask us questions about the competition.",
-    icon: <MailIcon />,
+    icon: <MailIcon className="size-5" />,
   },
 ];
 
@@ -52,7 +52,7 @@ export default function QuickInfoCard() {
         {items.map((item) => (
           <li className="flex max-w-[16rem] flex-col gap-[5px]" key={item.label}>
             <a
-              className="group inline-flex w-fit items-center gap-[5px] font-din text-sm font-medium leading-[1.2] underline decoration-[0.03em] underline-offset-2 transition-opacity duration-200 ease-[cubic-bezier(0,0,0.2,1)] hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="group inline-flex min-h-11 w-fit items-center gap-2 font-din text-lg font-medium leading-[1.2] underline decoration-[0.03em] underline-offset-2 transition-opacity duration-200 ease-[cubic-bezier(0,0,0.2,1)] hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-xl"
               href={item.href}
               {...(item.external ? { rel: "noreferrer", target: "_blank" } : {})}
             >
