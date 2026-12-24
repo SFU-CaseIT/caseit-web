@@ -7,6 +7,12 @@ import FadeIn from "@/components/animations/FadeIn";
 import SponsorCard, { type SponsorLogo } from "./SponsorCard";
 
 const PENDING_DESCRIPTION = "Sponsorship details coming soon.";
+const PLACEHOLDER_LOGO: SponsorLogo = {
+  name: "Microsoft logo placeholder",
+  src: "/images/sponsor/placeholder-logo-microsoft.png",
+  width: 836,
+  height: 211,
+};
 
 /** One sponsor in a tier: its logo and the year it sponsored (shown as "<year> Sponsor"). */
 type TierSponsor = {
@@ -79,6 +85,7 @@ function TitleSponsorSwitcher({ sponsors }: { sponsors: TierSponsor[] }) {
   const [direction, setDirection] = useState(1);
   const reduceMotion = useReducedMotion();
   const current = sponsors[index];
+  const logo = current.logo ?? PLACEHOLDER_LOGO;
   const transition = reduceMotion ? { duration: 0 } : { duration: SWITCH_DURATION, ease: EASE_OUT };
   const offset = reduceMotion ? 0 : 18;
 
@@ -106,22 +113,18 @@ function TitleSponsorSwitcher({ sponsors }: { sponsors: TierSponsor[] }) {
               }}
               custom={direction}
             >
-              {current.logo ? (
-                <span
-                  className="relative block w-[72%]"
-                  style={{ aspectRatio: `${current.logo.width} / ${current.logo.height}` }}
-                >
-                  <Image
-                    alt={current.logo.name}
-                    className="object-contain"
-                    fill
-                    sizes="(min-width: 768px) 14rem, 60vw"
-                    src={current.logo.src}
-                  />
-                </span>
-              ) : (
-                <span className="px-4 text-center font-dinText text-sm text-[#595959]">Sponsor details coming soon.</span>
-              )}
+              <span
+                className="relative block w-[72%]"
+                style={{ aspectRatio: `${logo.width} / ${logo.height}` }}
+              >
+                <Image
+                  alt={logo.name}
+                  className="object-contain"
+                  fill
+                  sizes="(min-width: 768px) 14rem, 60vw"
+                  src={logo.src}
+                />
+              </span>
             </motion.span>
           </AnimatePresence>
         </SponsorCard>
@@ -221,6 +224,7 @@ export default function SponsorshipTiers() {
         >
           Sponsorship Tiers
         </h2>
+        <p className="mt-4 font-dinText text-sm text-[#595959]">Logos shown are placeholders.</p>
       </FadeIn>
 
       <div className="mt-10 flex flex-col gap-6 md:mt-14">
@@ -243,7 +247,7 @@ export default function SponsorshipTiers() {
               </div>
               <ul className="mt-8 grid max-w-[26.75rem] grid-cols-2 gap-x-[clamp(1rem,3.7vw,2.97rem)] md:ml-2 md:mt-11">
                 {tier.sponsors.length === 0 && (
-                  <li><SponsorCard className="w-full" interactive={false} /></li>
+                  <li><SponsorCard className="w-full" interactive={false} logo={PLACEHOLDER_LOGO} /></li>
                 )}
                 {tier.sponsors.map((sponsor, index) => (
                   <li className="flex flex-col items-center" key={`${tier.name}-${index}`}>
@@ -264,7 +268,7 @@ export default function SponsorshipTiers() {
             </div>
             <ul className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:mr-[0.6875rem] md:mt-[2.625rem] md:max-w-[29.5625rem] md:shrink-0">
               {inKindTier.sponsors.length === 0 && (
-                <li><SponsorCard aspectRatio="150 / 69.5" interactive={false} /></li>
+                <li><SponsorCard aspectRatio="150 / 69.5" interactive={false} logo={PLACEHOLDER_LOGO} /></li>
               )}
               {inKindTier.sponsors.map((sponsor, index) => (
                 <li key={`in-kind-${index}`}>
