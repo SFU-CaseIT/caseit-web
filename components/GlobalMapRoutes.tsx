@@ -143,25 +143,6 @@ export default function GlobalMapRoutes({
           </div>
         </div>
       </div>
-      <details className="mt-4 font-dinText text-base">
-        <summary className="min-h-11 cursor-pointer py-3 underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2">
-          Browse universities
-        </summary>
-        <ul className="grid gap-1 sm:grid-cols-2">
-          {points.map((point) => (
-            <li key={point.name}>
-              <button
-                aria-pressed={selected === point.name}
-                className={`min-h-11 w-full rounded px-2 py-2 text-left hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 ${selected === point.name ? "bg-black/10" : ""}`}
-                onClick={() => toggle(point.name)}
-                type="button"
-              >
-                {point.name}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </details>
     </div>
   );
 }

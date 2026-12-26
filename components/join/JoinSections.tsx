@@ -22,7 +22,7 @@ const easeOut = "ease-[cubic-bezier(0,0,0.2,1)]";
 export function PortfoliosSection() {
   return (
     <section aria-labelledby="join-portfolios" className={`${joinContainer} text-[#111]`}>
-      <h2 className={sectionTitle} id="join-portfolios">
+      <h2 className={`${sectionTitle} rounded-lg bg-[#f3f0f0] px-6 py-6`} id="join-portfolios">
         Portfolios
       </h2>
       <ul className="mt-6 grid grid-cols-1 gap-[1.4375rem] sm:grid-cols-2 lg:mt-[1.6875rem] lg:grid-cols-4">
@@ -61,7 +61,7 @@ export function PortfoliosSection() {
         className="mt-10 aspect-[4/3] w-full rounded-xl object-cover sm:aspect-video"
         height={1600}
         sizes="(min-width: 1136px) 1072px, 100vw"
-        src="/imgs/about/oc/oc-all.jpg"
+        src="/imgs/about/oc/oc-all.webp"
         width={2400}
       />
     </section>

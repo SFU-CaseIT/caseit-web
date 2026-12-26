@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import NetworkDecoration from "@/components/NetworkDecoration";
 import FadeIn from "@/components/animations/FadeIn";
 import DrawBorderLink, { PackageIcon } from "@/components/sponsor/DrawBorderLink";
-import StickyGradientBackground from "@/components/layout/StickyGradientBackground";
 import SponsorshipTiers from "@/components/sponsor/SponsorshipTiers";
 import { SponsorBenefits, SponsorContact, WhySponsor } from "@/components/sponsor/SponsorSections";
 
@@ -15,11 +14,8 @@ export const metadata: Metadata = {
 export default function SponsorPage() {
   return (
     <main className="short-global-background relative -mt-20 overflow-clip pb-[26rem] md:-mt-24 md:pb-[57.75rem]">
-      {/* Opening sections sit on the pinned, scroll-scrubbed gradient (as on Home). */}
-      {/* end="bottom center" keeps the white hero copy on red while it is still on screen (mobile). */}
-      <StickyGradientBackground end="bottom center">
         <section
-          className="relative px-4 pb-[min(53rem,95vh)] pt-48 text-white md:px-8 md:pt-[24rem]"
+          className="relative flex min-h-svh items-center justify-center px-4 py-24 text-white md:px-8 md:py-28"
           data-header-theme="dark"
         >
           <NetworkDecoration
@@ -69,7 +65,6 @@ export default function SponsorPage() {
             </DrawBorderLink>
           </div>
         </section>
-      </StickyGradientBackground>
 
       <SponsorshipTiers />
 

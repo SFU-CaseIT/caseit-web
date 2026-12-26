@@ -29,12 +29,19 @@ export default function CompetingInvolves() {
       aria-labelledby="competing-involves-title"
       className="mx-auto w-[calc(100%-3rem)] max-w-[73.3rem] text-[#111111] md:w-[calc(100%-6.625rem)]"
     >
-      <h2
-        className="text-center font-din text-[clamp(2.25rem,4.375vw,3.5rem)] font-medium leading-[1.286]"
-        id="competing-involves-title"
-      >
-        What competing involves
-      </h2>
+      <div className="rounded-lg bg-[#F3F0F0] px-6 py-8 text-center">
+        <h2
+          className="font-din text-[clamp(2.25rem,4.375vw,3.5rem)] font-medium leading-[1.286]"
+          id="competing-involves-title"
+        >
+          What competing involves
+        </h2>
+        <p className="mt-4 font-dinText text-lg leading-snug md:text-xl">
+          A full week of case presentations, division draws, and networking events,
+          see the <ScheduleLink href="/event#schedule">full schedule</ScheduleLink>{" "}
+          for details.
+        </p>
+      </div>
 
       <ol className="mt-10 grid gap-5 md:mt-[3.5rem] lg:grid-cols-3">
         {stages.map((stage) => (
@@ -58,12 +65,6 @@ export default function CompetingInvolves() {
           </li>
         ))}
       </ol>
-
-      <p className="mt-8 text-center font-dinText text-lg leading-snug md:mt-[2.375rem] md:text-xl">
-        A full week of case presentations, division draws, and networking events
-        , see the <ScheduleLink href="/event#schedule">full schedule</ScheduleLink>{" "}
-        for details.
-      </p>
     </section>
   );
 }

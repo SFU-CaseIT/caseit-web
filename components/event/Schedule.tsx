@@ -48,7 +48,7 @@ export function ScheduleCard({ day }: { day: ScheduleDay }) {
 
 export default function Schedule({ days }: { days: ScheduleDay[] }) {
   return (
-    <div className="site-container">
+    <div className="site-container max-w-[68.25rem]">
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {days.map((day, index) => (
           <ScheduleCard day={day} key={`${day.day}-${index}`} />

@@ -36,10 +36,10 @@ export default function FieldGuide() {
   return (
     <section
       aria-labelledby="field-guide-title"
-      className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,42.375rem)] lg:gap-0"
+      className="site-container grid justify-center gap-10 lg:grid-cols-[minmax(0,33.6875rem)_minmax(0,42.375rem)] lg:gap-[clamp(2.5rem,5vw,6rem)]"
       data-header-theme="light"
     >
-      <div className="site-container lg:ml-[max(calc((100vw-var(--layout-wide))/2),var(--layout-gutter))] lg:mr-0 lg:w-auto lg:max-w-[33.6875rem] lg:pr-4">
+      <div className="min-w-0">
         <h2 className="font-din text-[2rem] font-medium leading-none text-[#111111] md:text-[2.5rem]" id="field-guide-title">
           Vancouver Field Guide
         </h2>
@@ -68,7 +68,7 @@ export default function FieldGuide() {
                     <span aria-hidden="true" className="flex h-full items-center justify-center font-din text-3xl text-redDark">●</span>
                   )}
                 </span>
-                <span className="flex flex-col gap-2">
+                <span className="flex min-w-0 flex-col gap-2">
                   <span className="font-din text-2xl font-medium leading-none text-[#111111]">{place.name}</span>
                   <span className="font-dinText text-base leading-[1.3] text-[#111111]">{place.description}</span>
                   <span className="font-dinText text-sm underline underline-offset-2">Open in Google Maps</span>
@@ -79,7 +79,7 @@ export default function FieldGuide() {
         </ul>
       </div>
 
-      <div className="mx-6 lg:mx-0">
+      <div className="min-w-0">
         <div className="relative h-[24rem] overflow-hidden rounded-lg border border-[#d9d9d9] bg-[#f3f0f0] sm:h-[32rem] lg:h-[40.5625rem]">
           <iframe
             className="absolute inset-0 size-full border-0"

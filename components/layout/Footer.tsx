@@ -84,10 +84,10 @@ export default function Footer() {
 
         <nav
           aria-label="Footer navigation"
-          className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-4 md:gap-8"
+          className="mx-auto grid w-full grid-cols-2 gap-x-3 gap-y-9 sm:w-4/5 lg:grid-cols-4 lg:gap-x-6"
         >
           {footerGroups.map((group) => (
-            <section key={group.title}>
+            <section className="min-w-0" key={group.title}>
               <h2 className="mb-3 font-din text-xl font-medium md:mb-4 md:text-2xl">
                 {group.title}
               </h2>
@@ -96,20 +96,20 @@ export default function Footer() {
                   <li key={link.label}>
                     {link.external ? (
                       <a
-                        className="nav-dropdown-item group/nav-item flex items-center gap-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                        className="nav-dropdown-item group/nav-item flex min-w-0 items-center gap-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                         href={link.href}
                         rel="noreferrer"
                         target="_blank"
                       >
-                        {link.label}
+                        <span className="min-w-0 [overflow-wrap:anywhere]">{link.label}</span>
                         <MenuArrowIcon />
                       </a>
                     ) : (
                       <Link
-                        className="nav-dropdown-item group/nav-item flex items-center gap-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
+                        className="nav-dropdown-item group/nav-item flex min-w-0 items-center gap-2 transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
                         href={link.href}
                       >
-                        {link.label}
+                        <span className="min-w-0 [overflow-wrap:anywhere]">{link.label}</span>
                         <MenuArrowIcon />
                       </Link>
                     )}

@@ -1,7 +1,6 @@
 import { Metadata } from "next";
 import NetworkDecoration from "@/components/NetworkDecoration";
 import AboutIntro from "@/components/about/AboutIntro";
-import StickyGradientBackground from "@/components/layout/StickyGradientBackground";
 
 export const metadata: Metadata = {
   title: "About PIVOT",
@@ -12,8 +11,8 @@ export const metadata: Metadata = {
 /**
  * Figma "about-pivot" (551:766) is the About hero recoloured blue: black ->
  * pivotBlue -> rose -> white at the top, and the reverse into a blue footer.
- * The page and footer gradients live in globals.css (red), so this page
- * swaps them for blue with a page-scoped style instead of editing shared CSS.
+ * The short global gradient uses this page-scoped blue override; the footer
+ * continues into blue without changing the shared gradient styles.
  */
 const pivotGradients = `
   body:has(.pivot-page) {
@@ -40,12 +39,7 @@ export default function AboutPivot() {
   return (
     <main className="pivot-page short-global-background relative -mt-20 overflow-clip pb-[24rem] md:-mt-24 md:pb-[56.125rem]">
       <style>{pivotGradients}</style>
-      {/* Pinned, scroll-scrubbed gradient (as on Home); --caseit-gradient is blue here via pivotGradients. */}
-      {/* end="bottom center": the hero copy is white; on short (mobile) intros a full
-          scrub would reach rose while it is still on screen. */}
-      <StickyGradientBackground className="pt-[13rem] md:pt-[21.8125rem]" end="bottom center">
-        <AboutIntro missionOffset="pivot" />
-      </StickyGradientBackground>
+      <AboutIntro variant="pivot" />
 
       {/* After the gradient in DOM order so it paints above it; still positioned against <main>. */}
       <NetworkDecoration

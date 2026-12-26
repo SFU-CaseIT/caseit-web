@@ -63,7 +63,7 @@ export default function WelcomeSection() {
       className="bg-[#f3f0f0] py-12 text-[#111111] md:pb-32 md:pt-[5.5rem]"
       data-header-theme="light"
     >
-      <div className="site-container flex flex-col gap-8 md:gap-12">
+      <div className="site-container flex max-w-[68.25rem] flex-col gap-8 md:gap-12">
         <article className="flex flex-col gap-8 bg-white p-6 sm:p-10 md:flex-row md:items-start md:gap-16 md:p-14">
           <Image
             alt="Ananya Singh, CaseIT 2027 chair"
@@ -76,12 +76,13 @@ export default function WelcomeSection() {
             <h2 className="font-din text-[2rem] font-medium leading-none md:text-[2.5rem]">
               Welcome from the chair
             </h2>
-            <p className="mt-3 font-dinText text-lg leading-[1.3] md:text-xl">
-              &quot;Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam
-              felis libero, malesuada sed imperdiet et, vulputate in metus. Etiam
-              eu nunc euismod, fermentum turpis ege&rdquo;
-            </p>
-            <p className="mt-6 font-din text-lg font-medium leading-none">Ananya Singh</p>
+            <div className="mt-3 space-y-4 font-dinText text-lg leading-[1.3] md:text-xl">
+              <p>Welcome to CaseIT 2027!</p>
+              <p>
+                Every February, Vancouver hosts students from around the world to challenge themselves and tackle MIS cases. What makes the week matter, beyond the presentations, is who you meet and where you are: sponsors and judges who work in the field, teams from other universities, and a city your Team Host and the organizing committee will help you explore. Our SFU organizing committee has spent months planning all of it. To our competitors and coaches: we&rsquo;re so glad you&rsquo;re here, and we can&rsquo;t wait to see what you build. To our sponsors, judges, and faculty: thank you for making CaseIT possible.
+              </p>
+              <p>See you in Vancouver,<br />Ananya Singh, Chair, CaseIT 2027</p>
+            </div>
           </div>
         </article>
 
@@ -91,12 +92,13 @@ export default function WelcomeSection() {
             <h2 className="font-din text-[2rem] font-medium leading-none text-black md:text-[2.5rem]">
               Welcome from Team Hosts
             </h2>
-            <p className="mt-3 font-dinText text-lg leading-[1.3] md:text-xl">
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus
-              mollis augue sed egestas malesuada. Pellentesque imperdiet finibus
-              nisl bibendum venenatis. Nullam vitae iaculis elit. Nulla ut quam
-              libero.
-            </p>
+            <div className="mt-3 space-y-4 font-dinText text-lg leading-[1.3] md:text-xl">
+              <p>
+                When you arrive in Vancouver, you won&rsquo;t be figuring out the week alone. Your Team Host is the person who meets you at the airport, helps you get to venues, keeps your schedule straight, and points you toward the city between sessions. That&rsquo;s the support we want every team to have, and we can&rsquo;t wait to meet everyone!
+              </p>
+              <p>Welcome to Vancouver,</p>
+              <p>Chester Lau, Director of University Relations, CaseIT 2027</p>
+            </div>
           </div>
         </article>
       </div>

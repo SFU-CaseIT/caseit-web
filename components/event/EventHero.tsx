@@ -2,7 +2,7 @@ import FadeIn from "@/components/animations/FadeIn";
 
 export default function EventHero() {
   return (
-    <section className="mx-auto w-[min(calc(100%-var(--layout-gutter)*2),69.3125rem)] text-white">
+    <section className="site-container max-w-[68.25rem] text-white">
       <FadeIn>
         <h1 className="font-din text-[clamp(2.5rem,4.4vw,3.5rem)] font-medium leading-none">
           CaseIT 2027

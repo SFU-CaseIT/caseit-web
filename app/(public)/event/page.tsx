@@ -32,12 +32,12 @@ export default function Event() {
 
       <section aria-labelledby="schedule-title" className="mt-16 scroll-mt-24 md:mt-[7.3125rem]" data-header-theme="light" id="schedule">
         <h2
-          className="site-container font-din text-[2.25rem] font-medium leading-none text-[#111111] md:text-[2.75rem]"
+          className="site-container max-w-[68.25rem] font-din text-[2.25rem] font-medium leading-none text-[#111111] md:text-[2.75rem]"
           id="schedule-title"
         >
           Schedule
         </h2>
-        <p className="site-container mt-4 font-dinText text-lg text-[#111111]">
+        <p className="site-container mt-4 max-w-[68.25rem] font-dinText text-lg text-[#111111]">
           Draft activities for illustration only. The final schedule, times, and dress codes are to be confirmed.
         </p>
         <div className="mt-6 md:mt-[1.8125rem]">
@@ -50,17 +50,27 @@ export default function Event() {
         className="mt-20 min-h-[20rem] bg-[#f3f0f0] py-12 md:mt-[16.1875rem] md:min-h-[37.75rem] md:py-16"
         data-header-theme="light"
       >
-        <h2
-          className="site-container font-din text-[2rem] font-medium leading-none text-[#111111] md:text-[2.5rem]"
-          id="spirit-title"
-        >
-          What is SpirIT?
-        </h2>
-        <p className="site-container mt-6 max-w-[var(--layout-reading)] font-dinText text-xl leading-[1.4] text-[#111111]">
-          Draft for review: SpirIT is about the energy and community that teams
-          bring to CaseIT. It celebrates the connections, encouragement, and
-          shared experiences that make competition week memorable.
-        </p>
+        <div className="site-container max-w-[68.25rem]">
+          <h2
+            className="font-din text-[2rem] font-medium leading-none text-[#111111] md:text-[2.5rem]"
+            id="spirit-title"
+          >
+            Spir<span className="text-[var(--caseit-red)]">IT</span>
+          </h2>
+          <div className="mt-6 max-w-[var(--layout-reading)] space-y-6 font-dinText text-xl leading-[1.4] text-[#111111]">
+            <p>
+              <strong>Are you ready to show some SpirIT?</strong>{" "}
+              This year, we&apos;re bringing SpirIT into the CaseIT 2027 competition week! Throughout the event, you&apos;ll take part in engaging challenges and attend pillar events that will add to your team&apos;s SpirIT.
+            </p>
+            <p>
+              <strong>How will SpirIT be measured?</strong>{" "}
+              You and your team can accumulate points by completing our social media and daily challenges, actively participating in our events, and displaying an overall spirITed attitude throughout the week!
+            </p>
+            <p>
+              It&apos;s a thrilling opportunity to showcase your school pride and demonstrate your enthusiasm for CaseIT 2027! The team with the most SpirIT points will receive the SpirIT prize at our Awards Banquet. Good luck!
+            </p>
+          </div>
+        </div>
       </section>
 
       <div className="mt-20 pb-[clamp(12rem,40vw,30rem)] md:mt-[15.25rem]">

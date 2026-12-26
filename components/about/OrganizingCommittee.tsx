@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
 
 const EASE_OUT = [0, 0, 0.2, 1] as const;
@@ -14,7 +14,7 @@ type Photo = {
 };
 
 const committeePhoto: Photo = {
-  src: "/imgs/about/oc/oc-all.jpg",
+  src: "/imgs/about/oc/oc-all.webp",
   alt: "The 2027 CaseIT Organizing Committee on the stairs",
   position: "50% 38%",
 };
@@ -25,7 +25,7 @@ const teams: { name: string; description: string; photo: Photo }[] = [
     description:
       "Management leads the organizing committee and sets the direction for CaseIT. The team coordinates portfolios and keeps planning on track across the competition.",
     photo: {
-      src: "/imgs/about/oc/oc-management.jpg",
+      src: "/imgs/about/oc/oc-management.webp",
       alt: "The CaseIT 2027 Management team",
       position: "50% 42%",
     },
@@ -35,7 +35,7 @@ const teams: { name: string; description: string; photo: Photo }[] = [
     description:
       "Operations runs the logistics behind CaseIT. From hotels and venues to travel, meals, and transportation, the team makes sure every competitor, judge, and guest has a smooth week in Vancouver, so everyone can focus on the competition.",
     photo: {
-      src: "/imgs/about/oc/oc-operations.jpg",
+      src: "/imgs/about/oc/oc-operations.webp",
       alt: "The CaseIT 2027 Operations team",
       position: "50% 28%",
     },
@@ -45,7 +45,7 @@ const teams: { name: string; description: string; photo: Photo }[] = [
     description:
       "Competition Execution runs the competition itself. The team develops the cases, recruits judges, builds the schedule, and runs competition week events, and works with our team hosts to make sure every university team is supported from arrival to the awards banquet.",
     photo: {
-      src: "/imgs/about/oc/oc-competition-execution.jpg",
+      src: "/imgs/about/oc/oc-competition-execution.webp",
       alt: "The CaseIT 2027 Competition Execution team",
       position: "50% 50%",
     },
@@ -55,7 +55,7 @@ const teams: { name: string; description: string; photo: Photo }[] = [
     description:
       "Marketing shapes how the world sees CaseIT. Through social media, design, our website, and outreach, the team shares the CaseIT story with competitors, sponsors, and the SFU community before, during, and after competition week.",
     photo: {
-      src: "/imgs/about/oc/oc-marketing.jpg",
+      src: "/imgs/about/oc/oc-marketing.webp",
       alt: "The CaseIT 2027 Marketing team",
       position: "50% 0%",
     },
@@ -89,6 +89,7 @@ function CommitteeImage({
   sizes: string;
 }) {
   const [index, setIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
   const photo = photos[index];
   const canCycle = photos.length > 1;
 
@@ -105,7 +106,7 @@ function CommitteeImage({
           exit={{ opacity: 0 }}
           initial={{ opacity: 0 }}
           key={photo.src}
-          transition={{ duration: 0.4, ease: EASE_OUT }}
+          transition={{ duration: reduceMotion ? 0 : 0.4, ease: EASE_OUT }}
         >
           <Image
             alt={photo.alt}
@@ -119,8 +120,18 @@ function CommitteeImage({
       </AnimatePresence>
       {canCycle && (
         <button
+          aria-label={`Previous ${label} photo`}
+          className="absolute left-[3.1%] top-1/2 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-[filter] hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none"
+          onClick={() => setIndex((current) => (current - 1 + photos.length) % photos.length)}
+          type="button"
+        >
+          <span className="rotate-180"><NextIcon size={size} /></span>
+        </button>
+      )}
+      {canCycle && (
+        <button
           aria-label={`Next ${label} photo`}
-          className={`absolute top-1/2 -translate-y-1/2 rounded-full transition-transform duration-200 ease-[cubic-bezier(0,0,0.2,1)] hover:scale-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+          className={`absolute top-1/2 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full transition-[filter] hover:brightness-125 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white motion-reduce:transition-none ${
             size === "lg" ? "right-[3.1%]" : "right-[2.2%]"
           }`}
           onClick={() => setIndex((current) => (current + 1) % photos.length)}

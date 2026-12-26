@@ -22,6 +22,7 @@ type TierSponsor = {
 
 type Tier = {
   name: string;
+  price?: string;
   description: string;
   /** Panel and accent-bar colour. */
   color: string;
@@ -31,7 +32,8 @@ type Tier = {
 /** Title sponsor: the red arrow button cycles through these in order, then wraps. */
 const titleTier: Tier = {
   name: "Title sponsor",
-  description: PENDING_DESCRIPTION,
+  price: "$8,000",
+  description: "Title sponsors shape the week students remember. You get the strongest access to competitors with six preliminary judges, four in the finals, six banquet seats, a tailored resume book, and an e-introduction to every team, so your recruiting conversations can start during the event and continue after it. You’re the only partner with an exclusive signature event, and your name on a division and an award ties your company to the competition itself. We also put your brand in front of every competitor, coach, and student in the room: every CaseIT item, a full-page program ad, a 200-word website profile, video and photo socials, and LinkedIn.",
   color: "#111111",
   sponsors: [{ year: 2027 }, { year: 2026 }, { year: 2025 }],
 };
@@ -39,25 +41,29 @@ const titleTier: Tier = {
 const pairedTiers: Tier[] = [
   {
     name: "Platinum sponsor",
-    description: PENDING_DESCRIPTION,
+    price: "$6,000",
+    description: "Platinum is built for companies that want meaningful time with competitors and a brand presence that lasts the whole week. Five preliminary judges, three final-round judges, and five banquet seats put your people in front of students, and a tailored resume book gives you a way to follow up with all of them. Naming rights for a division and an award, a full-page program ad, a 150-word website profile, video and photo socials, a LinkedIn spotlight, and placement on most CaseIT items keep your company visible to the talent you’re meeting.",
     color: "#DEEEFE",
     sponsors: [],
   },
   {
     name: "Gold sponsor",
-    description: PENDING_DESCRIPTION,
+    price: "$3,000",
+    description: "Gold lets your team see students present under pressure, then stay connected after the room clears. Four preliminary judges, two final-round judges, four banquet seats, and a tailored resume book give you a direct look at this year’s competitors. An award in your name, a half-page program ad, a 100-word website profile, photo socials, a LinkedIn spotlight, and logo placement on most items make sure that support is visible.",
     color: "#E7DFC4",
     sponsors: [],
   },
   {
     name: "Silver sponsor",
-    description: PENDING_DESCRIPTION,
+    price: "$2,000",
+    description: "Silver is a way to meet this year’s competitors, judge their work, and stay on their radar. Two preliminary judges and two banquet seats put you in the room, and a non-tailored resume book of competitors and organizing committee members helps you keep in touch. Your name and logo in the program and on select items, a link to your website, photo socials, and a LinkedIn spotlight extend that introduction beyond the event.",
     color: "#D9D9D9",
     sponsors: [],
   },
   {
     name: "Bronze sponsor",
-    description: PENDING_DESCRIPTION,
+    price: "$1,000",
+    description: "Bronze lets you support CaseIT and get a first look at the talent in the room. One preliminary judge seat, one banquet seat, and a non-tailored resume book of competitors and organizing committee members start that relationship. Your name and logo in the program and on select items, photo socials, and a website link give your company a presence at the event.",
     color: "#E7D4C4",
     sponsors: [],
   },
@@ -199,7 +205,7 @@ function TierHeading({ tier, dark = false }: { tier: Tier; dark?: boolean }) {
   return (
     <>
       <h3 className={`font-din text-[2rem] font-medium leading-[1.3] md:text-[2.5rem] ${dark ? "text-white" : "text-black"}`}>
-        {tier.name}
+        {tier.name}{tier.price && ` (${tier.price})`}
       </h3>
       <p
         className={`mt-4 font-dinText text-lg leading-[1.3] md:ml-0.5 md:mt-[1.4375rem] md:text-xl ${dark ? "text-white" : "text-black"}`}
