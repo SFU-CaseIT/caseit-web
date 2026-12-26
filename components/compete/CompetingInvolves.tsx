@@ -27,7 +27,7 @@ export default function CompetingInvolves() {
   return (
     <section
       aria-labelledby="competing-involves-title"
-      className="mx-auto w-[calc(100%-3rem)] max-w-[73.3rem] text-[#111111] md:w-[calc(100%-6.625rem)]"
+      className="site-container max-w-[68.25rem] text-[#111111]"
     >
       <div className="rounded-lg bg-[#F3F0F0] px-6 py-8 text-center">
         <h2

@@ -34,7 +34,7 @@ export default function Compete() {
       <div className="mt-28 md:mt-[12.4375rem]">
         <ProcessSteps />
       </div>
-      <div className="mt-28 bg-[#111111] py-12 md:mt-[15.1875rem] md:py-16">
+      <div className="mt-28 bg-[#111111] py-12 md:mt-[15.1875rem] md:py-16" data-header-theme="dark">
         <CompetitorSpotlights />
       </div>
       <div className="mt-28 md:mt-[15.1875rem]">

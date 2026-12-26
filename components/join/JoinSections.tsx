@@ -70,7 +70,7 @@ export function PortfoliosSection() {
 
 export function TestimonialsSection() {
   return (
-    <section aria-labelledby="join-testimonials" className="bg-[#111] text-white">
+    <section aria-labelledby="join-testimonials" className="bg-[#111] text-white" data-header-theme="dark">
       <div className={`${joinContainer} pb-24 pt-12 md:pb-[11.625rem] md:pt-[3.9375rem]`}>
         <h2 className={sectionTitle} id="join-testimonials">
           Testimonials

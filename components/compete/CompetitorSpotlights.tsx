@@ -18,7 +18,7 @@ export default function CompetitorSpotlights() {
       className="mx-auto w-[calc(100%-3rem)] max-w-[64.75rem]"
     >
       <h2
-        className="mx-auto w-fit rounded-lg bg-white px-6 py-3 text-center font-din text-[clamp(2rem,3.4375vw,2.75rem)] font-medium leading-[1.3] text-[#111111]"
+        className="text-center font-din text-[clamp(2rem,3.4375vw,2.75rem)] font-medium leading-[1.3] text-white"
         id="competitor-spotlights-title"
       >
         Competitor Spotlights
