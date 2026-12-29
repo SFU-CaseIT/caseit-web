@@ -1,7 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
-import FadeIn from "@/components/animations/FadeIn";
+import FadeIn from "@/components/ui/FadeIn";
 import type { WorkbookInfo } from "@/lib/admin/adminDataService";
 
 export type WorkbookSheetOption = { id: string; name: string };

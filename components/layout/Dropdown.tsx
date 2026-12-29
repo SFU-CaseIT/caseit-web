@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useRef, useState } from "react";
-import { useDismissOnOutsideClick } from "@/components/useDismissOnOutsideClick";
+import { useDismissOnOutsideClick } from "@/components/ui/useDismissOnOutsideClick";
 
 type DropdownProps = {
   label: string;

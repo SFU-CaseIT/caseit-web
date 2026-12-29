@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import NetworkDecoration from "@/components/NetworkDecoration";
-import FadeIn from "@/components/animations/FadeIn";
+import NetworkDecoration from "@/components/ui/NetworkDecoration";
+import FadeIn from "@/components/ui/FadeIn";
 import PinnedHero from "@/components/layout/PinnedHero";
 import CtaLink from "@/components/ui/CtaLink";
 import SponsorshipTiers from "@/components/sponsor/SponsorshipTiers";

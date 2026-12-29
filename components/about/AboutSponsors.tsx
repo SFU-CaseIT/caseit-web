@@ -10,7 +10,7 @@ type Sponsor = { name: string; logo: string; href?: string };
  */
 const sponsors: Sponsor[] = Array.from({ length: 12 }, () => ({
   name: "Microsoft",
-  logo: "/imgs/about/sponsor-placeholder-microsoft.png",
+  logo: "/imgs/about/sponsor-placeholder-microsoft.webp",
 }));
 
 function CornerArrow() {

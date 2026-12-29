@@ -3,13 +3,13 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
-import FadeIn from "@/components/animations/FadeIn";
+import FadeIn from "@/components/ui/FadeIn";
 import SponsorCard, { type SponsorLogo } from "./SponsorCard";
 
 const PENDING_DESCRIPTION = "Sponsorship details coming soon.";
 const PLACEHOLDER_LOGO: SponsorLogo = {
   name: "Microsoft logo placeholder",
-  src: "/images/sponsor/placeholder-logo-microsoft.png",
+  src: "/imgs/sponsor/placeholder-logo-microsoft.webp",
   width: 836,
   height: 211,
 };

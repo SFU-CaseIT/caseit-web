@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import NetworkDecoration from "@/components/NetworkDecoration";
+import NetworkDecoration from "@/components/ui/NetworkDecoration";
 import AboutIntro from "@/components/about/AboutIntro";
 import PinnedHero from "@/components/layout/PinnedHero";
 

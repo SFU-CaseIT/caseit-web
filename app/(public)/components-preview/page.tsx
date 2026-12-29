@@ -13,7 +13,7 @@ import { MediaTextRow, ImagePlaceholder, ContactPrompt, CtaPanel, SponsorTierCar
 // Dev-only review page for components built from Figma (see DESIGN-AUDIT.md). Not linked anywhere.
 export const metadata: Metadata = { title: "Components preview", robots: { index: false, follow: false } };
 
-const logo = { logoSrc: "/imgs/ui/sample-sponsor-logo.png", logoAlt: "Microsoft", href: "https://www.microsoft.com" };
+const logo = { logoSrc: "/imgs/ui/sample-sponsor-logo.webp", logoAlt: "Microsoft", href: "https://www.microsoft.com" };
 const events = [
   { title: "ReadyforIT", dressCode: "[Dress code]", description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus mollis augue sed egestas malesuada." },
   { title: "Kickoff & Orientation", dressCode: "[Dress code]", description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam vitae iaculis elit." },
@@ -67,7 +67,7 @@ export default function ComponentsPreview() {
         </div>
       </Block>
       <Block title="OC image carousel · Schedule">
-        <div className="max-w-[36.5rem]"><OcImageCarousel images={[{ src: "/imgs/ui/sample-oc.jpg", alt: "Organizing committee" }, { src: "/imgs/ui/sample-oc.jpg", alt: "Organizing committee, second photo" }]} /></div>
+        <div className="max-w-[36.5rem]"><OcImageCarousel images={[{ src: "/imgs/ui/sample-oc.webp", alt: "Organizing committee" }, { src: "/imgs/ui/sample-oc.webp", alt: "Organizing committee, second photo" }]} /></div>
         <div className="mt-10 flex flex-wrap items-start gap-4">
           <ScheduleDay day="Monday, 14" events={events} />
           <ScheduleDay day="Tuesday, 15" events={events} />
@@ -99,12 +99,12 @@ export default function ComponentsPreview() {
         <MapLabel className="mt-6">Simon Fraser University</MapLabel>
       </Block>
       <Block title="Welcome card · Media + text rows">
-        <div className="bg-[#f3f0f0] p-6"><WelcomeCard media={<CircleImage alt="Ananya Singh" src="/imgs/ui/sample-profile.png" />} signature="Ananya Singh" title="Welcome from the chair">“Lorem ipsum dolor sit amet, consectetur adipiscing elit.”</WelcomeCard></div>
-        <MediaTextRow className="mt-12" heading="Management" media={<OcImageCarousel aspectRatio="515 / 243" images={[{ src: "/imgs/ui/sample-oc.jpg", alt: "Management team" }]} />}>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</MediaTextRow>
+        <div className="bg-[#f3f0f0] p-6"><WelcomeCard media={<CircleImage alt="Ananya Singh" src="/imgs/ui/sample-profile.webp" />} signature="Ananya Singh" title="Welcome from the chair">“Lorem ipsum dolor sit amet, consectetur adipiscing elit.”</WelcomeCard></div>
+        <MediaTextRow className="mt-12" heading="Management" media={<OcImageCarousel aspectRatio="515 / 243" images={[{ src: "/imgs/ui/sample-oc.webp", alt: "Management team" }]} />}>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</MediaTextRow>
         <MediaTextRow className="mt-12" heading="Talent Evaluation" layout="above" media={<ImagePlaceholder />}>Put your senior leadership on evaluation panels.</MediaTextRow>
       </Block>
       <Block title="Contact prompt · CTA panel · Sponsor tiers · Profile cards">
-        <ContactPrompt ctaHref="mailto:caseit@sfu.ca" heading="Interested in bringing your university to CaseIT?" photoSrc="/imgs/ui/sample-avatar.png">Contact our Vice Chair of Competition Execution, Angela Lim, at caseit@sfu.ca.</ContactPrompt>
+        <ContactPrompt ctaHref="mailto:caseit@sfu.ca" heading="Interested in bringing your university to CaseIT?" photoSrc="/imgs/ui/sample-avatar.webp">Contact our Vice Chair of Competition Execution, Angela Lim, at caseit@sfu.ca.</ContactPrompt>
         <CtaPanel className="mt-12" ctaHref="mailto:caseit@sfu.ca" heading="Apply">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</CtaPanel>
         <div className="mt-12 flex flex-col gap-5">
           <SponsorTierCard layout="row" logos={<div className="w-[16rem]"><SponsorCard {...logo} /></div>} tier="title" title="Title sponsor">Lorem ipsum dolor sit amet.</SponsorTierCard>
@@ -113,7 +113,7 @@ export default function ComponentsPreview() {
           ))}
         </div>
         <div className="mt-12 grid max-w-[56rem] gap-4 md:grid-cols-3">
-          <ProfileCard name="Ananya Singh" photoSrc="/imgs/ui/sample-profile.png" resumeHref="https://example.com" role="Chair" />
+          <ProfileCard name="Ananya Singh" photoSrc="/imgs/ui/sample-profile.webp" resumeHref="https://example.com" role="Chair" />
           <ProfileCard name="Angela Lim" role="Competition" />
         </div>
       </Block>

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import ScrollGradient from "@/components/layout/ScrollGradient";
-import StatisticsReveal from "@/components/animations/StatisticsReveal";
-import Typerwriter from "@/components/animations/Typerwriter";
-import FadeIn from "@/components/animations/FadeIn";
-import WordFadeIn from "@/components/animations/WordFadeIn";
-import NetworkDecoration from "@/components/NetworkDecoration";
-import GlobalMap from "@/components/GlobalMap";
+import ScrollGradient from "@/components/home/ScrollGradient";
+import StatisticsReveal from "@/components/home/StatisticsReveal";
+import Typerwriter from "@/components/home/Typerwriter";
+import FadeIn from "@/components/ui/FadeIn";
+import WordFadeIn from "@/components/home/WordFadeIn";
+import NetworkDecoration from "@/components/ui/NetworkDecoration";
+import GlobalMap from "@/components/home/GlobalMap";
 import CaseITStoryPreview from "@/components/home/CaseITStoryPreview";
 
 const words = [ "CaseIT", "Unparalleled", "Rigorous", "Engaged"] as const;

@@ -13,7 +13,7 @@ type Slide = { src: string; alt: string };
  * swaps to another variant; add more photos here and the arrow cycles them.
  */
 const teamHostSlides: Slide[] = [
-  { src: "/images/event/team-hosts.jpg", alt: "The CaseIT 2027 team hosts" },
+  { src: "/imgs/event/team-hosts.webp", alt: "The CaseIT 2027 team hosts" },
 ];
 
 function TeamHostsCarousel() {
@@ -48,7 +48,7 @@ function TeamHostsCarousel() {
           onClick={() => setIndex((i) => (i + 1) % teamHostSlides.length)}
           type="button"
         >
-          <Image alt="" height={20} src="/images/event/carousel-next.svg" width={20} />
+          <Image alt="" height={20} src="/imgs/event/carousel-next.svg" width={20} />
         </button>
       )}
     </div>
@@ -69,7 +69,7 @@ export default function WelcomeSection() {
             alt="Ananya Singh, CaseIT 2027 chair"
             className="size-[8rem] shrink-0 rounded-full object-cover md:size-[12.25rem]"
             height={196}
-            src="/images/event/chair.png"
+            src="/imgs/event/chair.webp"
             width={196}
           />
           <div className="max-w-[40rem]">

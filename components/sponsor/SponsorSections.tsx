@@ -1,6 +1,6 @@
 import Image from "next/image";
-import FadeIn from "@/components/animations/FadeIn";
-import NetworkDecoration from "@/components/NetworkDecoration";
+import FadeIn from "@/components/ui/FadeIn";
+import NetworkDecoration from "@/components/ui/NetworkDecoration";
 import CtaLink from "@/components/ui/CtaLink";
 
 const sectionTitle =
@@ -50,19 +50,19 @@ const benefits = [
   {
     title: "Vetted Technical & Business Problem-Solving Talent",
     text: "Connect directly with elite international student talent without going through traditional recruiting channels. Our competitors have already demonstrated technical poise under high-pressure case conditions.",
-    image: "/imgs/sponsorOverview/SponsOverview1.png",
+    image: "/imgs/sponsorOverview/SponsOverview1.webp",
     alt: "Students presenting to an audience at CaseIT",
   },
   {
     title: "Brand Visibility & Equity",
     text: "Gain high-level visibility by positioning your corporate brand, products, and leadership opportunities directly before executive judges, faculty advisors, corporate decision-makers, and elite MIS student leaders.",
-    image: "/imgs/sponsorOverview/SponsOverview2.png",
+    image: "/imgs/sponsorOverview/SponsOverview2.webp",
     alt: "Participants greeting each other at CaseIT",
   },
   {
     title: "Talent Evaluation",
     text: "Put your senior leadership on evaluation panels. Watch candidates present strategic solutions in real time and evaluate their problem-solving instincts firsthand. ",
-    image: "/imgs/sponsorOverview/SponsOverview3.png",
+    image: "/imgs/sponsorOverview/SponsOverview3.webp",
     alt: "An audience listening at a CaseIT event",
   },
 ];
@@ -116,7 +116,7 @@ export function SponsorContact() {
           alt="Jessie Lin, Vice Chair of Operations"
           className="h-[8.9375rem] w-[8.9375rem] shrink-0 rounded-full object-cover"
           height={286}
-          src="/images/sponsor/jessie-lin.png"
+          src="/imgs/sponsor/jessie-lin.webp"
           width={286}
         />
         <div className="flex max-w-[36.5625rem] flex-col items-start gap-10">

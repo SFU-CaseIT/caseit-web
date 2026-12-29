@@ -1,9 +1,9 @@
-import NetworkDecoration from "@/components/NetworkDecoration";
+import NetworkDecoration from "@/components/ui/NetworkDecoration";
 import CtaLink from "@/components/ui/CtaLink";
 import { LogoGrid } from "@/components/ui/SponsorCard";
 
 const partners = Array.from({ length: 8 }, () => ({
-  logoSrc: "/images/sponsor/placeholder-logo-microsoft.png",
+  logoSrc: "/imgs/sponsor/placeholder-logo-microsoft.webp",
   logoAlt: "Microsoft",
 }));
 

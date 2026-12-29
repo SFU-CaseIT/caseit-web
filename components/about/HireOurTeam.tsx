@@ -4,12 +4,12 @@ import ProfileCard from "@/components/ui/ProfileCard";
 const RESUME_HREF = "about:blank";
 
 const members = [
-  { name: "Ananya Singh", role: "Chair", photo: "/imgs/about/hire/ananya-singh.png" },
-  { name: "Angela Lim", role: "Competition", photo: "/imgs/about/hire/angela-lim.png" },
-  { name: "Jessie Lin", role: "Operations", photo: "/imgs/about/hire/jessie-lin.png" },
-  { name: "Marjorie Capitle", role: "Finance", photo: "/imgs/about/hire/marjorie-capitle.png" },
-  { name: "Evelyn Yu", role: "Marketing", photo: "/imgs/about/hire/evelyn-yu.png" },
-  { name: "Request more", role: "All resumes", photo: "/imgs/about/hire/request-more.png" },
+  { name: "Ananya Singh", role: "Chair", photo: "/imgs/about/hire/ananya-singh.webp" },
+  { name: "Angela Lim", role: "Competition", photo: "/imgs/about/hire/angela-lim.webp" },
+  { name: "Jessie Lin", role: "Operations", photo: "/imgs/about/hire/jessie-lin.webp" },
+  { name: "Marjorie Capitle", role: "Finance", photo: "/imgs/about/hire/marjorie-capitle.webp" },
+  { name: "Evelyn Yu", role: "Marketing", photo: "/imgs/about/hire/evelyn-yu.webp" },
+  { name: "Request more", role: "All resumes", photo: "/imgs/about/hire/request-more.webp" },
 ];
 
 export default function HireOurTeam() {

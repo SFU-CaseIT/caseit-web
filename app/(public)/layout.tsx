@@ -1,4 +1,4 @@
-import { ClarityAnalytics } from "@/components/ClarityAnalytics";
+import { ClarityAnalytics } from "@/components/layout/ClarityAnalytics";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 

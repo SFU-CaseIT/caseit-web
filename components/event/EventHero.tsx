@@ -1,4 +1,4 @@
-import FadeIn from "@/components/animations/FadeIn";
+import FadeIn from "@/components/ui/FadeIn";
 
 export default function EventHero() {
   return (

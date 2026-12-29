@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import FadeIn from "@/components/animations/FadeIn";
+import FadeIn from "@/components/ui/FadeIn";
 import PinnedHero from "@/components/layout/PinnedHero";
 import {
   ApplySection,

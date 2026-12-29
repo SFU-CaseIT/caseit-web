@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import FadeIn from "@/components/animations/FadeIn";
+import FadeIn from "@/components/ui/FadeIn";
 import WorkbookSheetDropdown from "@/components/admin/WorkbookSheetDropdown";
 import { useWorkbookList } from "@/components/admin/WorkbookListContext";
-import { useDismissOnOutsideClick } from "@/components/useDismissOnOutsideClick";
+import { useDismissOnOutsideClick } from "@/components/ui/useDismissOnOutsideClick";
 
 function decodeVapidPublicKey(key: string): ArrayBuffer {
   const padding = "=".repeat((4 - (key.length % 4)) % 4);

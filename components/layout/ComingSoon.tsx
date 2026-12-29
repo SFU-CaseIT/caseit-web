@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import WordFadeIn from "@/components/animations/WordFadeIn";
+import WordFadeIn from "@/components/home/WordFadeIn";
 
 export default function ComingSoon() {
   const pathname = usePathname();

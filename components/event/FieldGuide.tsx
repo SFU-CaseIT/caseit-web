@@ -4,13 +4,13 @@ const places = [
   {
     name: "Granville Island",
     description: "Explore the public market, shops, and waterfront.",
-    image: "/imgs/discoverit/Tour1.png",
+    image: "/imgs/discoverit/Tour1.webp",
     query: "Granville Island Vancouver BC",
   },
   {
     name: "Capilano Suspension Bridge Park",
     description: "Discover forest trails and a suspension bridge on the North Shore.",
-    image: "/imgs/discoverit/Tour2.png",
+    image: "/imgs/discoverit/Tour2.webp",
     query: "Capilano Suspension Bridge Park North Vancouver BC",
   },
   {

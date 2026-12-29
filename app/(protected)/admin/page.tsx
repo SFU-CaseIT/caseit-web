@@ -4,7 +4,7 @@ import AdminPushNotifications from "@/components/admin/AdminPushNotifications";
 import InstallAppButton from "@/components/admin/InstallAppButton";
 import { SignOutSubmitButton } from "@/components/admin/SignOutSubmitButton";
 import { WorkbookListProvider } from "@/components/admin/WorkbookListContext";
-import FadeIn from "@/components/animations/FadeIn";
+import FadeIn from "@/components/ui/FadeIn";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 

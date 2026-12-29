@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import Image from "next/image";
-import NetworkDecoration from "@/components/NetworkDecoration";
-import FadeIn from "@/components/animations/FadeIn";
+import NetworkDecoration from "@/components/ui/NetworkDecoration";
+import FadeIn from "@/components/ui/FadeIn";
 import AboutIntro, { MissionVision } from "@/components/about/AboutIntro";
 import AboutTimeline from "@/components/about/AboutTimeline";
 import CaseitGlobe from "@/components/about/CaseitGlobe";
@@ -29,6 +29,7 @@ const winners: { year: number; name: string; description: string; photo?: string
   {
     year: 2026,
     name: "Emory University (Goizueta Business School)",
+    photo: "/imgs/about/winner-2026.webp",
     description: "Emory’s Goizueta Business School, ranked among the top 20 business schools in North America, won CaseIT 2026 ahead of Asia’s #1-ranked University of Hong Kong and Universidad Panamericana.",
   },
   {

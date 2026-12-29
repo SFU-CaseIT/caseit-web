@@ -3,6 +3,7 @@
 import clsx from "clsx";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { openCookieSettings } from "@/components/layout/ClarityAnalytics";
 
 type MenuLink = { label: string; href: string; external?: boolean };
 export type MenuEntry = MenuLink | { label: string; links: MenuLink[] };
@@ -126,6 +127,18 @@ export default function MobileMenu({ entries, open, onOpenChange, light }: Mobil
               </li>
             );
           })}
+          <li className="mt-1 border-t border-current/20 pt-1 text-lg">
+            <button
+              className={row}
+              onClick={() => {
+                onOpenChange(false);
+                openCookieSettings(buttonRef.current);
+              }}
+              type="button"
+            >
+              Cookie settings
+            </button>
+          </li>
         </ul>
       </div>
     </div>

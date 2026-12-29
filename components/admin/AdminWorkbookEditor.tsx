@@ -5,12 +5,12 @@ import { createPortal } from "react-dom";
 import { Cell, DataGrid, renderTextEditor, type Column, type Renderers } from "react-data-grid";
 import "react-data-grid/lib/styles.css";
 import type * as XLSX from "xlsx";
-import { LoadingSpinner } from "@/components/animations/LoadingSpinner";
-import FadeIn from "@/components/animations/FadeIn";
+import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
+import FadeIn from "@/components/ui/FadeIn";
 import ViewOnlyWorkbookSelector from "@/components/admin/ViewOnlyWorkbookSelector";
 import EditableTabs from "@/components/admin/EditableTabs";
 import { useWorkbookList } from "@/components/admin/WorkbookListContext";
-import { useDismissOnOutsideClick } from "@/components/useDismissOnOutsideClick";
+import { useDismissOnOutsideClick } from "@/components/ui/useDismissOnOutsideClick";
 import { readXlsxAppearance } from "@/lib/admin/xlsxAppearance";
 import {
   cacheSnapshot,

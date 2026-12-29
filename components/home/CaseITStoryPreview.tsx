@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import FadeIn from "@/components/animations/FadeIn";
+import FadeIn from "@/components/ui/FadeIn";
 import PageLink from "@/components/ui/PageLink";
-import RevealImage from "@/components/media/RevealImage";
+import RevealImage from "@/components/ui/RevealImage";
 
 /*
  * Scattered photos. On lg+ they sit beside the pinned text: `size` and `inset`

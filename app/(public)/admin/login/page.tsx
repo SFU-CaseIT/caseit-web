@@ -1,8 +1,8 @@
 import { signIn } from "./actions";
 import type { Metadata } from "next";
-import { TextBox } from "@/components/TextBox";
+import { TextBox } from "@/components/admin/TextBox";
 import { SignInSubmitButton } from "@/components/admin/SignInSubmitButton";
-import FadeIn from "@/components/animations/FadeIn";
+import FadeIn from "@/components/ui/FadeIn";
 
 // LOGIN PAGE
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useFormStatus } from "react-dom";
-import { LoadingSpinner } from "@/components/animations/LoadingSpinner";
+import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
 
 export function SignOutSubmitButton() {
   const { pending } = useFormStatus();

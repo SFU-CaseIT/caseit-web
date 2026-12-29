@@ -20,7 +20,7 @@ export default function BringYourUniversity() {
           alt="Angela Lim, Vice Chair of Competition Execution"
           className="size-28 shrink-0 rounded-full object-cover md:size-[8.9375rem]"
           height={143}
-          src="/imgs/compete/angela-lim.png"
+          src="/imgs/compete/angela-lim.webp"
           width={143}
         />
         <div className="flex min-w-0 flex-col items-start gap-10">

@@ -1,4 +1,4 @@
-import { LoadingSpinner } from "@/components/animations/LoadingSpinner";
+import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
 
 export default function AdminLoading() {
   return (
