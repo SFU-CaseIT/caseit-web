@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import FadeIn from "@/components/animations/FadeIn";
+import PinnedHero from "@/components/layout/PinnedHero";
 import {
   ApplySection,
   EligibilitySection,
@@ -17,22 +18,24 @@ export const metadata: Metadata = {
 
 export default function JoinPage() {
   return (
-    <main className="short-global-background relative -mt-20 pb-40 md:-mt-24 md:pb-[25rem]">
-      <section className={`${joinContainer} pt-28 text-white [text-shadow:0_1px_3px_#000,0_0_6px_#000] md:pt-[9.09375rem]`}>
-        <FadeIn>
-          <h1 className="max-w-[51.625rem] font-din text-[clamp(1.75rem,3.75vw,3rem)] font-medium leading-[1.5]">
-            Show Your Skills Early and Lead Beyond the Classroom
-          </h1>
-          <p className="page-hero-description max-w-[46.375rem] leading-[1.3]">
-            CaseIT is completely planned and run by Simon Fraser University
-            undergraduates and faculty. Show your skills early and tackle
-            challenges far beyond regular classes by managing budgets, leading
-            teams, coordinating international logistics, and connecting with
-            global sponsors before graduation.
-          </p>
-        </FadeIn>
-      </section>
-      <div className="mt-20 md:mt-24">
+    <main className="relative -mt-20 pb-40 md:-mt-24 md:pb-[25rem]">
+      <PinnedHero>
+        <section className={`${joinContainer} py-24 text-white`}>
+          <FadeIn>
+            <h1 className="page-hero-title max-w-[51.625rem]">
+              Show Your Skills Early and Lead Beyond the Classroom
+            </h1>
+            <p className="page-hero-description max-w-[46.375rem]">
+              CaseIT is completely planned and run by Simon Fraser University
+              undergraduates and faculty. Show your skills early and tackle
+              challenges far beyond regular classes by managing budgets, leading
+              teams, coordinating international logistics, and connecting with
+              global sponsors before graduation.
+            </p>
+          </FadeIn>
+        </section>
+      </PinnedHero>
+      <div>
         <PortfoliosSection />
       </div>
       <div className="mt-28 md:mt-[11.8125rem]">

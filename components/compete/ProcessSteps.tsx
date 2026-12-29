@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Text } from "@/components/ui/typography";
 
 const steps: { title: string; body: ReactNode }[] = [
   {
@@ -39,24 +38,27 @@ export default function ProcessSteps() {
         Process
       </h2>
 
-      <ol className="mt-10 grid gap-6 md:mt-9 lg:grid-cols-3 lg:gap-[4.5rem]">
+      <ol className="mt-10 grid gap-6 md:mt-9 lg:grid-cols-3 lg:gap-12">
         {steps.map((step, index) => (
+          // Square card; its type and spacing scale with its own width (cqw).
           <li
-            className="relative flex flex-col gap-[2.4375rem] rounded-xl border-[1.5px] border-[#111111] bg-white px-5 py-8"
+            className="relative mx-auto aspect-square w-full max-w-[22rem] rounded-xl border-[1.5px] border-[#111111] bg-white [container-type:inline-size] lg:max-w-none"
             key={step.title}
           >
-            <span
-              aria-hidden="true"
-              className="flex size-14 shrink-0 items-center justify-center rounded-full bg-black font-din text-[1.625rem] font-medium leading-none text-white"
-            >
-              {index + 1}
-            </span>
-            <div className="flex flex-col gap-[0.9375rem]">
-              <h3 className="font-din text-xl font-medium leading-tight">
-                <span className="sr-only">Step {index + 1}: </span>
-                {step.title}
-              </h3>
-              <Text className="leading-[1.3]">{step.body}</Text>
+            <div className="flex h-full flex-col justify-center gap-[5cqw] p-[7cqw]">
+              <span
+                aria-hidden="true"
+                className="flex size-[min(14cqw,3.5rem)] shrink-0 items-center justify-center rounded-full bg-black font-din text-[min(7cqw,1.625rem)] font-medium leading-none text-white"
+              >
+                {index + 1}
+              </span>
+              <div className="flex flex-col gap-[3cqw]">
+                <h3 className="font-din text-[clamp(1.25rem,7.5cqw,1.625rem)] font-medium leading-tight">
+                  <span className="sr-only">Step {index + 1}: </span>
+                  {step.title}
+                </h3>
+                <p className="font-dinText text-[clamp(0.875rem,4.6cqw,1rem)] leading-[1.3]">{step.body}</p>
+              </div>
             </div>
 
             {index < steps.length - 1 && (
@@ -65,7 +67,7 @@ export default function ProcessSteps() {
               <img
                 alt=""
                 aria-hidden="true"
-                className="pointer-events-none absolute left-full top-1/2 hidden h-[2px] w-[4.5rem] -translate-y-1/2 lg:block"
+                className="pointer-events-none absolute left-full top-1/2 hidden h-[2px] w-12 -translate-y-1/2 lg:block"
                 height={2}
                 src="/svgs/compete/process-dashed-line.svg"
                 width={75}

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import FadeIn from "@/components/animations/FadeIn";
 import NetworkDecoration from "@/components/NetworkDecoration";
-import DrawBorderLink from "./DrawBorderLink";
+import CtaLink from "@/components/ui/CtaLink";
 
 const sectionTitle =
   "font-din text-[clamp(2.25rem,4.375vw,3.5rem)] font-medium leading-[1.29]";
@@ -128,17 +128,9 @@ export function SponsorContact() {
             . We look forward to working with you to make the most of your
             contribution to CaseIT 2027.
           </p>
-          <DrawBorderLink
-            gradientId="sponsor-email-gradient"
-            href="mailto:caseit@sfu.ca"
-            icon={
-              // eslint-disable-next-line @next/next/no-img-element
-              <img alt="" className="h-[2.5625rem] w-[3.375rem] shrink-0" height={41} src="/images/sponsor/mail.svg" width={54} />
-            }
-            tone="dark"
-          >
+          <CtaLink href="mailto:caseit@sfu.ca" icon="email">
             Email now
-          </DrawBorderLink>
+          </CtaLink>
         </div>
       </div>
     </section>

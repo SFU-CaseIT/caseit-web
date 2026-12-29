@@ -1,13 +1,15 @@
 import FadeIn from "@/components/animations/FadeIn";
 
-/** Shared introduction layout; Mission & Vision belongs only to About. */
+const column =
+  "mx-auto w-[calc(100%-3rem)] md:ml-[36%] md:mr-0 md:w-auto md:pr-[var(--layout-gutter)]";
+
 export default function AboutIntro({
   variant = "about",
 }: {
   variant?: "about" | "pivot";
 }) {
   return (
-    <div className="relative z-10 mx-auto w-[calc(100%-3rem)] md:ml-[36%] md:mr-0 md:w-auto md:pr-[var(--layout-gutter)]">
+    <div className={`relative z-10 ${column}`}>
       <div
         className="flex min-h-svh items-center py-12 text-white md:py-16"
         data-header-theme="dark"
@@ -15,10 +17,10 @@ export default function AboutIntro({
         <FadeIn
           className={variant === "pivot" ? "w-full max-w-[56.25rem]" : "max-w-[37.5rem]"}
         >
-          <h1 className="font-din text-[clamp(2.5rem,4.375vw,3.5rem)] font-medium leading-none md:leading-[1.29]">
+          <h1 className="page-hero-title">
             {variant === "pivot" ? "About Pivot" : "About"}
           </h1>
-          <div className="mt-5 space-y-5 font-dinText text-xl leading-[1.3] md:mt-[0.9375rem] md:text-2xl">
+          <div className="page-hero-description space-y-5">
             {variant === "pivot" ? (
               <>
                 <p>
@@ -62,22 +64,24 @@ export default function AboutIntro({
           </div>
         </FadeIn>
       </div>
+    </div>
+  );
+}
 
-      {variant === "about" && (
-        <div data-header-theme="light">
-          <FadeIn className="mt-32 max-w-[39rem] text-black md:mt-40" inView>
-            <h2 className="font-din text-[2.5rem] font-medium leading-[1.3]">
-              Mission &amp; Vision
-            </h2>
-            <p className="mt-5 font-dinText text-xl leading-[1.3] md:mt-[2.0625rem] md:text-2xl">
-              As a premier undergraduate Management Information Systems (MIS) case
-              competition, CaseIT challenges the world&rsquo;s sharpest undergraduate
-              minds to solve real enterprise technology crises under rigorous,
-              zero-connectivity conditions
-            </p>
-          </FadeIn>
-        </div>
-      )}
+export function MissionVision() {
+  return (
+    <div className={`relative z-10 ${column}`} data-header-theme="light">
+      <FadeIn className="max-w-[39rem] text-black" inView>
+        <h2 className="font-din text-[2.5rem] font-medium leading-[1.3]">
+          Mission &amp; Vision
+        </h2>
+        <p className="mt-5 font-dinText text-xl leading-[1.3] md:mt-[2.0625rem] md:text-2xl">
+          As a premier undergraduate Management Information Systems (MIS) case
+          competition, CaseIT challenges the world&rsquo;s sharpest undergraduate
+          minds to solve real enterprise technology crises under rigorous,
+          zero-connectivity conditions
+        </p>
+      </FadeIn>
     </div>
   );
 }

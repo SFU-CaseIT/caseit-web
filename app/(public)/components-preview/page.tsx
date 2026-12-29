@@ -71,7 +71,7 @@ export default function ComponentsPreview() {
         <div className="mt-10 flex flex-wrap items-start gap-4">
           <ScheduleDay day="Monday, 14" events={events} />
           <ScheduleDay day="Tuesday, 15" events={events} />
-          <ScheduleDay day="Wednesday, 16" defaultExpanded events={events} />
+          <ScheduleDay day="Wednesday, 16" events={events} />
         </div>
       </Block>
       <Block title="Numbered cards · Process steps">

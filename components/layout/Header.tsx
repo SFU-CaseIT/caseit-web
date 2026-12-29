@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import CaseIT_Logo from "@/public/svgs/caseit/CaseIT_Logo";
 import Dropdown, { MenuArrowIcon } from "@/components/layout/Dropdown";
+import MobileMenu, { type MenuEntry } from "@/components/layout/MobileMenu";
 
 const competitionLinks = [
   { label: "About CaseIT", href: "/about" },
@@ -20,6 +21,13 @@ const getInvolvedLinks = [
 const pivotLinks = [
   { label: "About PIVOT", href: "/about/pivot" },
   { label: "PIVOT Site", href: "https://pivot.caseit.org/", external: true },
+];
+
+const mobileEntries: MenuEntry[] = [
+  { label: "Competition", links: competitionLinks },
+  { label: "Get Involved", links: getInvolvedLinks },
+  { label: "Contact", href: "/contact" },
+  { label: "PIVOT", links: pivotLinks },
 ];
 
 function gradientIsLight(
@@ -53,7 +61,7 @@ function gradientIsLight(
 export default function Header() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
-  const mobileMenuRef = useRef<HTMLDetailsElement>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [lightBackground, setLightBackground] = useState(false);
 
@@ -122,7 +130,7 @@ export default function Header() {
         const scrollingDown = currentY > lastY;
         setHidden(scrollingDown);
         if (scrollingDown && !headerRef.current?.querySelector(":focus-visible")) {
-          mobileMenuRef.current?.removeAttribute("open");
+          setMenuOpen(false);
         }
         lastY = currentY;
       }
@@ -138,17 +146,6 @@ export default function Header() {
       cancelAnimationFrame(frame);
     };
   }, [pathname]);
-
-  useEffect(() => {
-    function closeMobileMenu(event: PointerEvent) {
-      const target = event.target;
-      if (target instanceof Node && !mobileMenuRef.current?.contains(target)) {
-        mobileMenuRef.current?.removeAttribute("open");
-      }
-    }
-    document.addEventListener("pointerdown", closeMobileMenu);
-    return () => document.removeEventListener("pointerdown", closeMobileMenu);
-  }, []);
 
   return (
     <header
@@ -183,38 +180,12 @@ export default function Header() {
           <Dropdown label="PIVOT" links={pivotLinks} />
         </div>
 
-        <details ref={mobileMenuRef} className="group relative lg:hidden">
-          <summary className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border border-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current [&::-webkit-details-marker]:hidden">
-            <span className="sr-only">Open navigation menu</span>
-            <svg
-              aria-hidden="true"
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-            >
-              <path
-                d="M4 7h16M4 12h16M4 17h16"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeWidth="1.6"
-              />
-            </svg>
-          </summary>
-          <div className="absolute right-0 top-full z-10 mt-4 w-[min(20rem,90vw)] p-6 text-xl font-normal leading-none tracking-[0em]">
-            <div className="flex flex-col gap-3">
-              <Dropdown label="Competition" links={competitionLinks} />
-              <Dropdown label="Get Involved" links={getInvolvedLinks} />
-              <Link
-                className="nav-dropdown-item group/nav-item flex items-center gap-2 py-2"
-                href="/contact"
-              >
-                Contact
-                <MenuArrowIcon />
-              </Link>
-              <Dropdown label="PIVOT" links={pivotLinks} />
-            </div>
-          </div>
-        </details>
+        <MobileMenu
+          entries={mobileEntries}
+          light={lightBackground}
+          onOpenChange={setMenuOpen}
+          open={menuOpen}
+        />
       </nav>
     </header>
   );

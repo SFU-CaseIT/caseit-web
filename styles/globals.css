@@ -79,10 +79,6 @@ body {
   min-height: 100vh;
 }
 
-body:has(.short-global-background) {
-  --page-gradient-height: 200vh;
-}
-
 /* StickyGradientBackground draws the opening gradient itself (pinned + scroll-scrubbed). */
 body:has([data-sticky-gradient]) {
   background-image: none;
@@ -182,11 +178,16 @@ footer::before {
     margin-inline: auto;
   }
   .page-hero-title {
-    font-size: clamp(1.5rem, 3.125vw, 3rem);
+    font-family: var(--font-din), sans-serif;
+    font-size: clamp(2.25rem, 4.375vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.2;
   }
   .page-hero-description {
     margin-top: 1.25rem;
-    font-size: 1.5rem;
+    font-family: var(--font-din-text), sans-serif;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    line-height: 1.3;
   }
   .page-section-title {
     font-size: clamp(2.25rem, 4vw, 3.5rem);
@@ -203,9 +204,6 @@ footer::before {
     .page-card-description {
       font-size: 1.25rem;
     }
-  }
-  .short-global-background {
-    background: transparent;
   }
   .timeline-viewport {
     width: calc(
@@ -274,17 +272,6 @@ footer::before {
   transform: translateY(0);
 }
 
-@media (width < 64rem) {
-  .nav-dropdown {
-    position: static;
-    display: none;
-  }
-
-  .nav-dropdown-root.nav-dropdown-open > .nav-dropdown {
-    display: flex;
-  }
-}
-
 .nav-dropdown li {
   opacity: 0;
   transform: translateY(-0.35rem);
@@ -308,51 +295,6 @@ footer::before {
 
 .nav-dropdown li:nth-child(3) {
   transition-delay: 120ms;
-}
-
-.sponsor-package:hover,
-.sponsor-package:focus-visible {
-  border-color: transparent;
-}
-
-.sponsor-package {
-  position: relative;
-}
-
-.sponsor-package::before {
-  position: absolute;
-  inset: 0;
-  border: 1px solid white;
-  content: "";
-  pointer-events: none;
-}
-
-/* Gradient line draws clockwise from the top-left on hover; snaps away on leave. */
-.sponsor-package-draw {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden; /* clips the outer half of the stroke: visible line = half stroke-width */
-  pointer-events: none;
-}
-
-.sponsor-package-draw rect {
-  fill: none;
-  stroke: url(#sponsor-package-gradient);
-  stroke-width: 4px; /* 2px visible after clipping */
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
-  vector-effect: non-scaling-stroke;
-  opacity: 0;
-  transition: none; /* leaving snaps back instantly */
-}
-
-.sponsor-package:hover .sponsor-package-draw rect,
-.sponsor-package:focus-visible .sponsor-package-draw rect {
-  stroke-dashoffset: 0;
-  opacity: 1;
-  transition: stroke-dashoffset 500ms linear;
 }
 
 .sponsor-card:hover,

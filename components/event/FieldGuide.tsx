@@ -36,7 +36,7 @@ export default function FieldGuide() {
   return (
     <section
       aria-labelledby="field-guide-title"
-      className="site-container grid justify-center gap-10 lg:grid-cols-[minmax(0,33.6875rem)_minmax(0,42.375rem)] lg:gap-[clamp(2.5rem,5vw,6rem)]"
+      className="site-container grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,33.6875rem)_minmax(0,42.375rem)] lg:justify-center lg:gap-[clamp(2.5rem,5vw,6rem)]"
       data-header-theme="light"
     >
       <div className="min-w-0">
@@ -44,10 +44,7 @@ export default function FieldGuide() {
           Vancouver Field Guide
         </h2>
         <p className="mt-4 font-din text-2xl font-medium leading-none text-[#111111]">
-          A few places to explore around Greater Vancouver.
-        </p>
-        <p className="mt-4 font-dinText text-base leading-[1.4] text-[#111111]">
-          Select a place to open it in Google Maps. The embedded map is a separate guide.
+           Everything you need to explore the city.
         </p>
         <ul
           className="mt-7 flex max-h-[28.125rem] flex-col gap-4 overflow-y-auto pr-2"

@@ -14,7 +14,7 @@ type ScheduleLinkProps = {
 export default function ScheduleLink({ href, children }: ScheduleLinkProps) {
   return (
     <Link
-      className="group relative inline-flex items-baseline underline decoration-1 underline-offset-[0.2em] after:absolute after:inset-x-0 after:-bottom-[0.2em] after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform hover:after:scale-x-100 focus-visible:after:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111] motion-reduce:after:transition-none"
+      className="group inline-flex items-baseline underline decoration-1 underline-offset-[0.2em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#111111]"
       href={href}
     >
       {children}

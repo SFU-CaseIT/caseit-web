@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import NetworkDecoration from "@/components/NetworkDecoration";
 import AboutIntro from "@/components/about/AboutIntro";
+import PinnedHero from "@/components/layout/PinnedHero";
 
 export const metadata: Metadata = {
   title: "About PIVOT",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 /**
  * Figma "about-pivot" (551:766) is the About hero recoloured blue: black ->
  * pivotBlue -> rose -> white at the top, and the reverse into a blue footer.
- * The short global gradient uses this page-scoped blue override; the footer
+ * The global gradient uses this page-scoped blue override; the footer
  * continues into blue without changing the shared gradient styles.
  */
 const pivotGradients = `
@@ -37,9 +38,11 @@ const pivotGradients = `
 
 export default function AboutPivot() {
   return (
-    <main className="pivot-page short-global-background relative -mt-20 overflow-clip pb-[24rem] md:-mt-24 md:pb-[56.125rem]">
+    <main className="pivot-page relative -mt-20 overflow-clip pb-[24rem] md:-mt-24 md:pb-[56.125rem]">
       <style>{pivotGradients}</style>
-      <AboutIntro variant="pivot" />
+      <PinnedHero>
+        <AboutIntro variant="pivot" />
+      </PinnedHero>
 
       {/* After the gradient in DOM order so it paints above it; still positioned against <main>. */}
       <NetworkDecoration

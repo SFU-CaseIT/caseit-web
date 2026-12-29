@@ -1,10 +1,12 @@
 import Image from "next/image";
+import { svgIcons } from "@/public/svgs/icons";
+import CtaLink from "@/components/ui/CtaLink";
 import PageLink from "@/components/ui/PageLink";
 import { Text } from "@/components/ui/typography";
 import {
   applyCopy,
-  applyEmail,
   eligibility,
+  instagramUrl,
   portfolios,
   positions,
   testimonials,
@@ -17,12 +19,10 @@ export const joinContainer = "mx-auto w-full max-w-[71rem] px-4 md:px-8";
 const sectionTitle =
   "font-din font-medium leading-[1.29] text-[clamp(2.25rem,4.375vw,3.5rem)]";
 
-const easeOut = "ease-[cubic-bezier(0,0,0.2,1)]";
-
 export function PortfoliosSection() {
   return (
     <section aria-labelledby="join-portfolios" className={`${joinContainer} text-[#111]`}>
-      <h2 className={`${sectionTitle} rounded-lg bg-[#f3f0f0] px-6 py-6`} id="join-portfolios">
+      <h2 className={sectionTitle} id="join-portfolios">
         Portfolios
       </h2>
       <ul className="mt-6 grid grid-cols-1 gap-[1.4375rem] sm:grid-cols-2 lg:mt-[1.6875rem] lg:grid-cols-4">
@@ -56,14 +56,6 @@ export function PortfoliosSection() {
       <PageLink className="mt-8" href="/event">
         Meet the 2027 team
       </PageLink>
-      <Image
-        alt="The CaseIT 2027 organizing committee"
-        className="mt-10 aspect-[4/3] w-full rounded-xl object-cover sm:aspect-video"
-        height={1600}
-        sizes="(min-width: 1136px) 1072px, 100vw"
-        src="/imgs/about/oc/oc-all.webp"
-        width={2400}
-      />
     </section>
   );
 }
@@ -163,24 +155,14 @@ export function EligibilitySection() {
 export function ApplySection() {
   return (
     <section aria-labelledby="join-apply" className="relative z-10 px-4">
-      <div className="mx-auto flex w-full max-w-[47.3125rem] flex-col items-center gap-10 rounded-xl bg-[#111] px-6 py-12 text-white md:px-[14rem]">
-        <h2 className={`${sectionTitle} whitespace-nowrap`} id="join-apply">
-          Apply
+      <div className="mx-auto flex w-full max-w-[47.3125rem] flex-col items-center gap-10 rounded-xl bg-[#111] px-6 py-12 text-white md:px-12">
+        <h2 className="text-center font-din text-[clamp(2rem,3.5vw,2.75rem)] font-medium leading-[1.2]" id="join-apply">
+          {applyCopy.headline}
         </h2>
-        <Text className="w-full max-w-[19.3125rem] text-center leading-[1.3]">{applyCopy}</Text>
-        <a
-          className={`inline-flex items-center gap-[0.9375rem] border border-white px-5 py-4 font-dinText text-xl leading-[1.3] transition-colors duration-200 hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${easeOut}`}
-          href={`mailto:${applyEmail}`}
-        >
-          <Image
-            alt=""
-            height={37}
-            src="/svgs/join/email-icon.svg"
-            unoptimized
-            width={52}
-          />
-          Email now
-        </a>
+        <Text className="w-full max-w-[24rem] text-center leading-[1.3]">{applyCopy.body}</Text>
+        <CtaLink color="inverse" external href={instagramUrl} icon={svgIcons.instagram}>
+          Follow CaseIT
+        </CtaLink>
       </div>
     </section>
   );

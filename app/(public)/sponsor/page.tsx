@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import NetworkDecoration from "@/components/NetworkDecoration";
 import FadeIn from "@/components/animations/FadeIn";
-import DrawBorderLink, { PackageIcon } from "@/components/sponsor/DrawBorderLink";
+import PinnedHero from "@/components/layout/PinnedHero";
+import CtaLink from "@/components/ui/CtaLink";
 import SponsorshipTiers from "@/components/sponsor/SponsorshipTiers";
 import { SponsorBenefits, SponsorContact, WhySponsor } from "@/components/sponsor/SponsorSections";
 
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 
 export default function SponsorPage() {
   return (
-    <main className="short-global-background relative -mt-20 overflow-clip pb-[26rem] md:-mt-24 md:pb-[57.75rem]">
+    <main className="relative -mt-20 overflow-clip pb-[26rem] md:-mt-24 md:pb-[57.75rem]">
+      <PinnedHero>
         <section
           className="relative flex min-h-svh items-center justify-center px-4 py-24 text-white md:px-8 md:py-28"
           data-header-theme="dark"
@@ -30,8 +32,8 @@ export default function SponsorPage() {
                 mobile: { left: "-27rem", top: "8rem", width: "40rem" },
               },
               {
-                crop: { x: 0, y: 0, width: 100, height: 100 },
-                left: "65rem",
+                crop: { x: 0, y: 0, width: 40, height: 100 },
+                left: "80rem",
                 top: "-5rem",
                 width: "100vw",
                 rotation: -75,
@@ -44,27 +46,26 @@ export default function SponsorPage() {
 
           <div className="relative z-10 mx-auto max-w-[45.625rem] text-center">
             <FadeIn>
-              <h1 className="font-din text-[clamp(2rem,4.375vw,3.5rem)] font-medium leading-[1.29]">
+              <h1 className="page-hero-title">
                 Direct Access to the Top 1% of Business Technology Undergraduates
               </h1>
-              <p className="mx-auto mt-6 max-w-[37.5625rem] font-dinText text-xl leading-[1.3] md:mt-8 md:text-2xl">
+              <p className="page-hero-description mx-auto max-w-[37.5625rem]">
                 Partner with CaseIT 2027 to unlock direct recruiting access,
                 including exclusive resume books, networking sessions, and judging
                 panels. to 64 top-tier MIS students from 16 leading international
                 business schools.
               </p>
             </FadeIn>
-            <DrawBorderLink
-              className="mt-12 min-h-[4.6875rem] w-full max-w-[23.5rem] px-5 md:mt-[4.8125rem]"
-              drawColor="#111111"
-              gradientId="sponsor-package-hero-gradient"
+            <CtaLink
+              className="mt-12 min-h-[4.6875rem] w-full max-w-[23.5rem] md:mt-[4.8125rem]"
+              color="accent"
               href="mailto:caseit@sfu.ca?subject=CaseIT%202027%20sponsorship%20package%20request"
-              icon={<PackageIcon />}
             >
               Request sponsorship package
-            </DrawBorderLink>
+            </CtaLink>
           </div>
         </section>
+      </PinnedHero>
 
       <SponsorshipTiers />
 

@@ -41,6 +41,7 @@ export default function Home() {
                 flipY: false,
                 opacity: 0.85,
                 loading: "eager",
+                mobile: { left: "-3rem", top: "2rem", width: "40rem" },
               },
               {
                 crop: { x: 35, y: 0, width: 65, height: 45 },
@@ -52,6 +53,7 @@ export default function Home() {
                 flipY: false,
                 opacity: 0.85,
                 loading: "eager",
+                mobile: { left: "-2rem", top: "calc(100svh - 13rem)", width: "38rem" },
               },
             ]}
           />

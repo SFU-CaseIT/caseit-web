@@ -31,8 +31,20 @@ This is an inventory of the reusable React components currently defined under
 | File | Components | Purpose |
 | --- | --- | --- |
 | [`layout/Header.tsx`](./layout/Header.tsx) | `Header` | Transparent responsive site header with navigation dropdowns. |
+| [`layout/MobileMenu.tsx`](./layout/MobileMenu.tsx) | `MobileMenu` | Small-screen menu button and frosted-glass panel with collapsible categories. |
 | [`layout/Footer.tsx`](./layout/Footer.tsx) | `Footer` | Responsive site footer with links and social destinations. |
 | [`layout/ScrollGradient.tsx`](./layout/ScrollGradient.tsx) | `ScrollGradient` | GSAP ScrollTrigger gradient with pinned, scrubbed scene transitions. |
+| [`layout/PinnedHero.tsx`](./layout/PinnedHero.tsx) | `PinnedHero` | Subpage hero pinned over the long gradient while its colours change. |
+
+## UI primitives
+
+| File | Components | Purpose |
+| --- | --- | --- |
+| [`ui/CtaLink.tsx`](./ui/CtaLink.tsx) | `CtaLink` | The shared outline CTA button: `default`, `inverse` or `accent` colours, network, email or custom icon. |
+| [`ui/DragScroller.tsx`](./ui/DragScroller.tsx) | `DragScroller` | Draggable, keyboard-scrollable horizontal row with edge fades (timeline, schedule). |
+| [`ui/CursorCapsule.tsx`](./ui/CursorCapsule.tsx) | `CursorCapsule` | Labelled capsule that follows the pointer in place of the cursor. |
+| [`ui/ProfileCard.tsx`](./ui/ProfileCard.tsx) | `ProfileCard` | Person card; with a resume link it shows the "Open resume" cursor capsule. |
+| [`ui/ScheduleDay.tsx`](./ui/ScheduleDay.tsx) | `ScheduleDay` | Static 2:3 day card listing each event's description. |
 
 ## Page-focused components
 

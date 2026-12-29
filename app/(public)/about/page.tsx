@@ -2,12 +2,12 @@ import { Metadata } from "next";
 import Image from "next/image";
 import NetworkDecoration from "@/components/NetworkDecoration";
 import FadeIn from "@/components/animations/FadeIn";
-import AboutIntro from "@/components/about/AboutIntro";
+import AboutIntro, { MissionVision } from "@/components/about/AboutIntro";
 import AboutTimeline from "@/components/about/AboutTimeline";
 import CaseitGlobe from "@/components/about/CaseitGlobe";
 import { GlobalCommunityProvider } from "@/components/about/GlobalCommunityContext";
 import GlobalCommunityFilter from "@/components/about/GlobalCommunityFilter";
-import StickyGradientBackground from "@/components/layout/StickyGradientBackground";
+import PinnedHero from "@/components/layout/PinnedHero";
 import HireOurTeam from "@/components/about/HireOurTeam";
 import MediaGallery from "@/components/about/MediaGallery";
 import OrganizingCommittee from "@/components/about/OrganizingCommittee";
@@ -46,11 +46,11 @@ const winners: { year: number; name: string; description: string; photo?: string
 
 export default function About() {
   return (
-    <main className="short-global-background relative -mt-20 overflow-clip pb-[22rem] md:-mt-24 md:pb-[51.625rem]">
-        {/* Hero is viewport-centered; the sticky gradient still carries into Mission & Vision. */}
-        <StickyGradientBackground end="bottom center">
+    <main className="relative -mt-20 overflow-clip pb-[22rem] md:-mt-24 md:pb-[51.625rem]">
+      <PinnedHero>
         <AboutIntro />
-      </StickyGradientBackground>
+      </PinnedHero>
+      <MissionVision />
 
       {/* After the gradient in DOM order so it paints above it; still positioned against <main>. */}
       <NetworkDecoration

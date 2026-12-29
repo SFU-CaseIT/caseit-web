@@ -4,10 +4,10 @@ export default function EventHero() {
   return (
     <section className="site-container max-w-[68.25rem] text-white">
       <FadeIn>
-        <h1 className="font-din text-[clamp(2.5rem,4.4vw,3.5rem)] font-medium leading-none">
+        <h1 className="page-hero-title">
           CaseIT 2027
         </h1>
-        <p className="mt-[1.125rem] max-w-[28.0625rem] font-dinText text-xl leading-[1.3] md:text-2xl">
+        <p className="page-hero-description max-w-[28.0625rem]">
           Everything you need for competition week, February 14–19, 2027.
         </p>
       </FadeIn>

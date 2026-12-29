@@ -56,8 +56,10 @@ const footerGroups = [
 
 export default function Footer() {
   return (
-    <footer className="bg-transparent font-dinPan py-10 text-white md:py-12">
+    <footer className="bg-transparent font-dinText py-10 text-white md:py-12">
       <div className="site-container relative z-10">
+        {/* One box for the logo row and the columns, so their left edges line up. */}
+        <div className="mx-auto w-full sm:w-4/5">
         <div className="mb-12 flex flex-wrap items-center gap-x-5 gap-y-6 md:mb-14 md:gap-x-6">
           <Link aria-label="CaseIT home" className="block w-36 shrink-0" href="/">
             <CaseIT_Logo className="h-auto w-full text-white" />
@@ -84,7 +86,7 @@ export default function Footer() {
 
         <nav
           aria-label="Footer navigation"
-          className="mx-auto grid w-full grid-cols-2 gap-x-3 gap-y-9 sm:w-4/5 lg:grid-cols-4 lg:gap-x-6"
+          className="grid w-full grid-cols-2 gap-x-3 gap-y-9 lg:grid-cols-4 lg:gap-x-6"
         >
           {footerGroups.map((group) => (
             <section className="min-w-0" key={group.title}>
@@ -119,6 +121,7 @@ export default function Footer() {
             </section>
           ))}
         </nav>
+        </div>
       </div>
     </footer>
   );

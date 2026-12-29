@@ -101,8 +101,9 @@ export const eligibility: string[] = [
   "No prior case competition experience required for Associate or Team Host positions; cross-functional reliability and initiative are prioritized.",
 ];
 
-/** Figma still has lorem ipsum here; replace when final copy exists. */
-export const applyCopy =
-  "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Proin eget pulvinar sapien. Praesent consequat massa mi, in dictum dolor facilisis nec.";
+export const applyCopy = {
+  headline: "Applications Open Late Summer",
+  body: "We hire for the organizing committee in late summer and early fall. Follow us on Instagram and LinkedIn so you hear the moment applications open.",
+};
 
-export const applyEmail = "caseit@sfu.ca";
+export const instagramUrl = "https://www.instagram.com/caseitsfu/?hl=en";

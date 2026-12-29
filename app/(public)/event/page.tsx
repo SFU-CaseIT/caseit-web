@@ -3,7 +3,7 @@ import EventHero from "@/components/event/EventHero";
 import FieldGuide from "@/components/event/FieldGuide";
 import Schedule, { type ScheduleDay } from "@/components/event/Schedule";
 import WelcomeSection from "@/components/event/WelcomeSection";
-import StickyGradientBackground from "@/components/layout/StickyGradientBackground";
+import PinnedHero from "@/components/layout/PinnedHero";
 
 export const metadata: Metadata = {
   title: "Event",
@@ -20,15 +20,12 @@ const scheduleDays: ScheduleDay[] = [
 
 export default function Event() {
   return (
-    <main className="short-global-background relative -mt-20 md:-mt-24">
-      {/* Opening sections sit on the pinned, scroll-scrubbed gradient (as on Home). */}
-      <StickyGradientBackground className="pt-44 md:pt-[18.1875rem]">
+    <main className="relative -mt-20 md:-mt-24">
+      <PinnedHero>
         <EventHero />
+      </PinnedHero>
 
-        <div className="mt-[clamp(10rem,46vw,37.1875rem)]">
-          <WelcomeSection />
-        </div>
-      </StickyGradientBackground>
+      <WelcomeSection />
 
       <section aria-labelledby="schedule-title" className="mt-16 scroll-mt-24 md:mt-[7.3125rem]" data-header-theme="light" id="schedule">
         <h2
@@ -37,9 +34,6 @@ export default function Event() {
         >
           Schedule
         </h2>
-        <p className="site-container mt-4 max-w-[68.25rem] font-dinText text-lg text-[#111111]">
-          Draft activities for illustration only. The final schedule, times, and dress codes are to be confirmed.
-        </p>
         <div className="mt-6 md:mt-[1.8125rem]">
           <Schedule days={scheduleDays} />
         </div>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import styles from "./EmailCtaLink.module.css";
+import CtaLink from "@/components/ui/CtaLink";
 
 /** Figma "Interested in bringing your university to CaseIT?" (541:613). */
 export default function BringYourUniversity() {
@@ -32,37 +32,9 @@ export default function BringYourUniversity() {
             and we’ll share details on invitations and eligibility.
           </p>
 
-          <a
-            className={`${styles.link} inline-flex w-fit items-center gap-[0.9375rem] px-5 py-4 font-dinText text-xl text-[#111111] focus-visible:outline-none`}
-            href="mailto:caseit@sfu.ca"
-          >
-            <svg aria-hidden="true" className={styles.draw}>
-              <defs>
-                <linearGradient id="compete-email-cta-gradient" x1="0" x2="1" y1="0" y2="0">
-                  <stop offset="0" style={{ stopColor: "var(--caseit-red)" }} />
-                  <stop offset="1" style={{ stopColor: "var(--caseit-rose)" }} />
-                </linearGradient>
-              </defs>
-              <rect
-                height="100%"
-                pathLength="1"
-                stroke="url(#compete-email-cta-gradient)"
-                width="100%"
-                x="0"
-                y="0"
-              />
-            </svg>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              alt=""
-              aria-hidden="true"
-              className="h-[41px] w-[54px] shrink-0"
-              height={41}
-              src="/svgs/compete/email-network-icon.svg"
-              width={54}
-            />
+          <CtaLink href="mailto:caseit@sfu.ca" icon="email">
             Email now
-          </a>
+          </CtaLink>
         </div>
       </div>
     </section>
