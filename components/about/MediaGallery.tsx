@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { headingGap } from "@/components/ui/spacing";
 import { textStyles } from "@/components/ui/typography";
 
 const albums = [
@@ -10,7 +11,7 @@ const albums = [
 
 export default function MediaGallery() {
   return (
-    <div className="mx-auto mt-12 grid max-w-[65rem] grid-cols-2 gap-2 md:mt-[4.5rem] md:gap-4">
+    <div className={`${headingGap} mx-auto grid max-w-[65rem] grid-cols-2 gap-2 md:gap-4`}>
       {albums.map(({ year, href }) => (
         <article key={year}>
           <a

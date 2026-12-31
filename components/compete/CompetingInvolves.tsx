@@ -1,6 +1,7 @@
 import ScheduleLink from "@/components/compete/ScheduleLink";
 import { Text, textStyles } from "@/components/ui/typography";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { headingGap } from "@/components/ui/spacing";
 
 const stages = [
   {
@@ -34,7 +35,7 @@ export default function CompetingInvolves() {
         What competing involves
       </SectionHeading>
 
-      <ol className="mt-10 grid gap-5 md:mt-[3.5rem] lg:grid-cols-3">
+      <ol className={`${headingGap} grid gap-5 lg:grid-cols-3`}>
         {stages.map((stage) => (
           <li
             className="flex flex-col rounded-xl bg-pink-100 pb-10 pt-[0.95rem] lg:min-h-[22.8rem]"

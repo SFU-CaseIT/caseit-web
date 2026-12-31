@@ -1,5 +1,6 @@
 import FadeIn from "@/components/ui/FadeIn";
 import { textStyles } from "@/components/ui/typography";
+import { headingGap } from "@/components/ui/spacing";
 
 const column =
   "mx-auto w-[calc(100%-3rem)] md:ml-[36%] md:mr-0 md:w-auto md:pr-[var(--layout-gutter)]";
@@ -76,7 +77,7 @@ export function MissionVision() {
         <h2 className={textStyles["h1"]}>
           Mission &amp; Vision
         </h2>
-        <p className="mt-5 font-dinText text-xl leading-[1.3] md:mt-[2.0625rem] md:text-2xl">
+        <p className={`${headingGap} font-dinText text-xl leading-[1.3] md:text-2xl`}>
           As a premier undergraduate Management Information Systems (MIS) case
           competition, CaseIT challenges the world&rsquo;s sharpest undergraduate
           minds to solve real enterprise technology crises under rigorous,

@@ -5,7 +5,7 @@ import PinnedHero from "@/components/layout/PinnedHero";
 import CtaLink from "@/components/ui/CtaLink";
 import SponsorshipTiers from "@/components/sponsor/SponsorshipTiers";
 import { SponsorBenefits, SponsorContact, WhySponsor } from "@/components/sponsor/SponsorSections";
-import { sectionGap } from "@/components/ui/spacing";
+import { heroGap, pageBottomGap, sectionGap } from "@/components/ui/spacing";
 
 export const metadata: Metadata = {
   title: "Sponsor",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 export default function SponsorPage() {
   return (
-    <main className="relative -mt-20 overflow-clip pb-[26rem] md:-mt-24 md:pb-[57.75rem]">
+    <main className={`relative -mt-20 overflow-clip md:-mt-24 ${pageBottomGap}`}>
       <PinnedHero>
         <section
           className="relative flex min-h-svh items-center justify-center px-4 py-24 text-white md:px-8 md:py-28"
@@ -71,7 +71,7 @@ export default function SponsorPage() {
 
       <SponsorshipTiers />
 
-      <div className={sectionGap}>
+      <div className={heroGap}>
         <WhySponsor />
       </div>
 

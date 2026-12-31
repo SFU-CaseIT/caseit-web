@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { textStyles } from "@/components/ui/typography";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { headingGap } from "@/components/ui/spacing";
 import SponsorCard, { type SponsorLogo } from "./SponsorCard";
 
 const PENDING_DESCRIPTION = "Sponsorship details coming soon.";
@@ -229,7 +230,7 @@ export default function SponsorshipTiers() {
       </SectionHeading>
       <p className="mt-4 font-dinText text-sm text-grey-400">Logos shown are placeholders.</p>
 
-      <div className="mt-10 flex flex-col gap-6 md:mt-14">
+      <div className={`${headingGap} flex flex-col gap-6`}>
         {/* Title sponsor */}
         <TierPanel className="md:min-h-[19.6875rem]" color={titleTier.color}>
           <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between md:gap-8">

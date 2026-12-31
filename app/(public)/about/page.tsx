@@ -13,7 +13,7 @@ import PinnedHero from "@/components/layout/PinnedHero";
 import HireOurTeam from "@/components/about/HireOurTeam";
 import MediaGallery from "@/components/about/MediaGallery";
 import OrganizingCommittee from "@/components/about/OrganizingCommittee";
-import { sectionGap } from "@/components/ui/spacing";
+import { headingGap, heroGap, pageBottomGap, sectionGap } from "@/components/ui/spacing";
 
 export const metadata: Metadata = {
   title: "About",
@@ -46,8 +46,8 @@ const winners: { year: number; name: string; description: string; photo?: string
 
 export default function About() {
   return (
-    <main className="relative -mt-20 overflow-clip pb-[22rem] md:-mt-24 md:pb-[51.625rem]">
-      <PinnedHero sceneHeightClass="min-h-[170vh]">
+    <main className={`relative -mt-20 overflow-clip md:-mt-24 ${pageBottomGap}`}>
+      <PinnedHero sceneHeightClass="min-h-[250vh]">
         <AboutIntro />
       </PinnedHero>
       <MissionVision />
@@ -74,7 +74,7 @@ export default function About() {
 
       <section
         aria-labelledby="timeline-title"
-        className={`relative z-10 mx-auto ${sectionGap} w-[calc(100%-3rem)] max-w-[81.9rem] text-black`}
+        className={`relative z-10 mx-auto ${heroGap} w-[calc(100%-3rem)] max-w-[81.9rem] text-black`}
         data-header-theme="light"
       >
         <SectionHeading className="md:pl-1.5" id="timeline-title">
@@ -90,7 +90,7 @@ export default function About() {
       >
         <SectionHeading id="past-winners-title">Past Winners</SectionHeading>
 
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2 md:mt-[3.75rem] lg:grid-cols-3 lg:gap-9">
+        <ul className={`${headingGap} grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-9`}>
           {winners.map((winner) => (
             <li className="rounded-lg border border-black p-6" key={winner.year}>
               <span className="font-din text-2xl font-medium text-redDark">{winner.year}</span>
@@ -120,7 +120,7 @@ export default function About() {
               <SectionHeading fade={false} id="global-community-title" variant="h1">
                 A proven global community
               </SectionHeading>
-              <p className="mt-6 font-dinText text-xl leading-[1.3]">
+              <p className={`${headingGap} font-dinText text-xl leading-[1.3]`}>
                 Over 40 world-class institutions have stepped onto the CaseIT
                 stage.
               </p>

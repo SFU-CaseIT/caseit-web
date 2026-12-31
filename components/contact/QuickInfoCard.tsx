@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { InstagramIcon, LinkedInIcon, MailIcon } from "./ContactIcons";
 import { Text } from "@/components/ui/typography";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { headingGap } from "@/components/ui/spacing";
 
 type QuickInfoItem = {
   label: string;
@@ -46,7 +47,7 @@ export default function QuickInfoCard() {
       <SectionHeading center id="contact-quick-info-title" variant="h3">
         Quick Info
       </SectionHeading>
-      <ul className="mt-8 flex flex-col gap-8 md:mt-[2.375rem] md:gap-10">
+      <ul className={`${headingGap} flex flex-col gap-8 md:gap-10`}>
         {items.map((item) => (
           <li className="flex max-w-[16rem] flex-col gap-[5px]" key={item.label}>
             <a

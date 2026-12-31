@@ -4,6 +4,7 @@ import PageLink from "@/components/ui/PageLink";
 import RevealImage from "@/components/ui/RevealImage";
 import { textStyles } from "@/components/ui/typography";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { headingGap } from "@/components/ui/spacing";
 
 /*
  * Scattered photos. On lg+ they sit beside the pinned text: `size` and `inset`
@@ -67,7 +68,7 @@ export default function CaseITStoryPreview() {
               <SectionHeading id="caseit-story-title" variant="h1">
                 24 years bridging business and technology
               </SectionHeading>
-              <p className={`mt-10 max-w-[30.75rem] ${textStyles["body-md"]}`}>
+              <p className={`${headingGap} max-w-[30.75rem] ${textStyles["body-md"]}`}>
                 Since 2004, CaseIT has grown from a local SFU competition into a
                 global academic competition.
               </p>

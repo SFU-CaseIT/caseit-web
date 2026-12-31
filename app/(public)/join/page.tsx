@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PinnedHero from "@/components/layout/PinnedHero";
 import PageHero from "@/components/layout/PageHero";
-import { sectionGap } from "@/components/ui/spacing";
+import { heroGap, pageBottomGap, sectionGap } from "@/components/ui/spacing";
 import {
   ApplySection,
   EligibilitySection,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 export default function JoinPage() {
   return (
-    <main className="relative -mt-20 pb-40 md:-mt-24 md:pb-[25rem]">
+    <main className={`relative -mt-20 md:-mt-24 ${pageBottomGap}`}>
       <PinnedHero>
         <PageHero
           className={`${joinContainer} py-24 text-white`}
@@ -32,7 +32,7 @@ export default function JoinPage() {
       <div>
         <PortfoliosSection />
       </div>
-      <div className={sectionGap}>
+      <div className={heroGap}>
         <TestimonialsSection />
       </div>
       <div className={`bg-white/90 py-6 ${sectionGap}`}>

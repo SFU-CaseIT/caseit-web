@@ -72,7 +72,7 @@ export default function SponsorCard({
     <>
       {logoContent}
       <ExternalLinkIcon
-        className="absolute right-[6%] top-[14%] h-[0.6875rem] w-[0.6875rem] -translate-x-0.5 translate-y-0.5 opacity-0 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0,0,0.2,1)] group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+        className="absolute right-[6%] top-[14%] h-[0.6875rem] w-[0.6875rem] opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0,0,0.2,1)] group-hover:opacity-100 group-focus-visible:opacity-100"
       />
     </>
   );

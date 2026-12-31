@@ -1,4 +1,5 @@
 import DragScroller from "@/components/ui/DragScroller";
+import { headingGap } from "@/components/ui/spacing";
 import { Text } from "@/components/ui/typography";
 
 /**
@@ -102,7 +103,7 @@ const TRACK_WIDTH = milestones[milestones.length - 1].x + CARD_WIDTH;
 export default function AboutTimeline() {
   return (
     <DragScroller
-      className="mt-12"
+      className={headingGap}
       label={`CaseIT timeline from ${milestones[0].year} to ${milestones[milestones.length - 1].year}`}
     >
       <ol

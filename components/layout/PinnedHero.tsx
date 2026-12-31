@@ -14,7 +14,7 @@ const FADE_AT = 0.65;
  */
 export default function PinnedHero({
   children,
-  sceneHeightClass = "min-h-[200vh]",
+  sceneHeightClass = "min-h-[250vh]",
 }: {
   children: ReactNode;
   /** Override the scene's scroll length. */

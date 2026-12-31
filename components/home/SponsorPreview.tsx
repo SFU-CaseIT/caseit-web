@@ -3,6 +3,7 @@ import CtaLink from "@/components/ui/CtaLink";
 import { LogoGrid } from "@/components/ui/SponsorCard";
 import { textStyles } from "@/components/ui/typography";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { headingGap } from "@/components/ui/spacing";
 
 const partners = Array.from({ length: 8 }, () => ({
   logoSrc: "/imgs/sponsor/placeholder-logo-microsoft.webp",
@@ -33,7 +34,7 @@ export default function SponsorPreview() {
       <div className="relative z-10 mx-auto w-[calc(100%-3rem)] max-w-[65.25rem]">
         <div className="max-w-[46rem]">
           <SectionHeading id="sponsor-preview-title">Sponsor</SectionHeading>
-          <p className="mt-12 font-dinText text-xl leading-[1.4]">
+          <p className={`${headingGap} font-dinText text-xl leading-[1.4]`}>
             Traditional recruiting casts a wide net across unverified resumes.
           </p>
           <p className="mt-4 font-dinText text-xl leading-[1.4]">

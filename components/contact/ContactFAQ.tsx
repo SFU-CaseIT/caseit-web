@@ -1,5 +1,6 @@
 import { Text } from "@/components/ui/typography";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { headingGap } from "@/components/ui/spacing";
 
 // Copy from Figma "contact-revised" Frame 129 (505:4005).
 const faqs = [
@@ -26,7 +27,7 @@ export default function ContactFAQ() {
       <SectionHeading id="contact-faq-title">
         Frequently Asked Questions
       </SectionHeading>
-      <ul className="mt-4 flex flex-col gap-5 md:mt-[1.4375rem]">
+      <ul className={`${headingGap} flex flex-col gap-5`}>
         {faqs.map((faq) => (
           <li
             className="flex min-h-[6.25rem] items-stretch border border-l-[6px] border-pink-200 border-l-[#be3b35] bg-white pl-5 md:pl-[1.625rem]"

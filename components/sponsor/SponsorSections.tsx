@@ -4,6 +4,7 @@ import NetworkDecoration from "@/components/ui/NetworkDecoration";
 import CtaLink from "@/components/ui/CtaLink";
 import { textStyles } from "@/components/ui/typography";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { headingGap } from "@/components/ui/spacing";
 
 const sectionTitle = textStyles["display-lg"];
 
@@ -33,7 +34,7 @@ export function WhySponsor() {
         <SectionHeading fade={false} id="why-sponsor-title">
           Why sponsor?
         </SectionHeading>
-        <p className="mx-auto mt-10 max-w-[30rem] font-dinText text-xl leading-[1.3] md:text-2xl">
+        <p className={`mx-auto max-w-[30rem] font-dinText text-xl leading-[1.3] md:text-2xl ${headingGap}`}>
           CaseIT 2027 invites our corporate partners to contribute to years of
           academic excellence.
         </p>
@@ -81,7 +82,7 @@ export function SponsorBenefits() {
           <FadeIn inView>
             <h2 className={sectionTitle}>{benefit.title}</h2>
           </FadeIn>
-          <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-[435fr_456fr] md:gap-10">
+          <div className={`${headingGap} grid gap-6 md:grid-cols-[435fr_456fr] md:gap-10`}>
             <Image
               alt={benefit.alt}
               className="aspect-[435/333] w-full object-cover"
@@ -110,7 +111,7 @@ export function SponsorContact() {
       <SectionHeading id="sponsor-contact-title">
         Let’s talk about your benefits
       </SectionHeading>
-      <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-start sm:gap-14 md:mt-10">
+      <div className={`${headingGap} flex flex-col gap-8 sm:flex-row sm:items-start sm:gap-14`}>
         <Image
           alt="Jessie Lin, Vice Chair of Operations"
           className="h-[8.9375rem] w-[8.9375rem] shrink-0 rounded-full object-cover"

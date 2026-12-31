@@ -1,6 +1,7 @@
 import Image from "next/image";
 import CtaLink from "@/components/ui/CtaLink";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { headingGap } from "@/components/ui/spacing";
 
 /** Figma "Interested in bringing your university to CaseIT?" (541:613). */
 export default function BringYourUniversity() {
@@ -13,7 +14,7 @@ export default function BringYourUniversity() {
         Interested in bringing your university to CaseIT?
       </SectionHeading>
 
-      <div className="mt-8 flex flex-col gap-8 md:mt-10 md:flex-row md:items-start md:gap-14">
+      <div className={`${headingGap} flex flex-col gap-8 md:flex-row md:items-start md:gap-14`}>
         <Image
           alt="Angela Lim, Vice Chair of Competition Execution"
           className="size-28 shrink-0 rounded-full object-cover md:size-[8.9375rem]"

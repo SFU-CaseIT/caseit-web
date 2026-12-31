@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/layout/PageHero";
-import { sectionGap } from "@/components/ui/spacing";
+import { headingGap, heroGap, pageBottomGap, sectionGap } from "@/components/ui/spacing";
 import FieldGuide from "@/components/event/FieldGuide";
 import Schedule, { type ScheduleDay } from "@/components/event/Schedule";
 // import SponsorTiers from "@/components/event/SponsorTiers";
@@ -23,7 +23,7 @@ const scheduleDays: ScheduleDay[] = [
 
 export default function Event() {
   return (
-    <main className="relative -mt-20 md:-mt-24">
+    <main className={`relative -mt-20 md:-mt-24 ${pageBottomGap}`}>
       <PinnedHero>
         <PageHero
           className="site-container max-w-[68.25rem] text-white"
@@ -35,11 +35,11 @@ export default function Event() {
 
       <WelcomeSection />
 
-      <section aria-labelledby="schedule-title" className={`scroll-mt-24 ${sectionGap}`} data-header-theme="light" id="schedule">
+      <section aria-labelledby="schedule-title" className={`scroll-mt-24 ${heroGap}`} data-header-theme="light" id="schedule">
         <SectionHeading className="site-container max-w-[68.25rem] text-ink" id="schedule-title">
           Schedule
         </SectionHeading>
-        <div className="mt-6 md:mt-[1.8125rem]">
+        <div className={headingGap}>
           <Schedule days={scheduleDays} />
         </div>
       </section>
@@ -53,7 +53,7 @@ export default function Event() {
           <SectionHeading className="text-ink" id="spirit-title" variant="h1">
             Spir<span className="text-caseit-red">IT</span>
           </SectionHeading>
-          <div className="mt-6 max-w-[var(--layout-reading)] space-y-6 font-dinText text-xl leading-[1.4] text-ink">
+          <div className={`${headingGap} max-w-[var(--layout-reading)] space-y-6 font-dinText text-xl leading-[1.4] text-ink`}>
             <p>
               <strong>Are you ready to show some SpirIT?</strong>{" "}
               This year, we&apos;re bringing SpirIT into the CaseIT 2027 competition week! Throughout the event, you&apos;ll take part in engaging challenges and attend pillar events that will add to your team&apos;s SpirIT.
@@ -69,7 +69,7 @@ export default function Event() {
         </div>
       </section>
 
-      <div className={`${sectionGap} pb-48 md:pb-[24rem]`}>
+      <div className={sectionGap}>
         <FieldGuide />
       </div>
 

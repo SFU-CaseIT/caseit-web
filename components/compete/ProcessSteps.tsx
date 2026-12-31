@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { headingGap } from "@/components/ui/spacing";
 
 const steps: { title: string; body: ReactNode }[] = [
   {
@@ -36,7 +37,7 @@ export default function ProcessSteps() {
         Process
       </SectionHeading>
 
-      <ol className="mt-10 grid gap-6 md:mt-9 lg:grid-cols-3 lg:gap-12">
+      <ol className={`${headingGap} grid gap-6 lg:grid-cols-3 lg:gap-12`}>
         {steps.map((step, index) => (
           // Square card; its type and spacing scale with its own width (cqw).
           <li

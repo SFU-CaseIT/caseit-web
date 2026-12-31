@@ -4,6 +4,7 @@ import CtaLink from "@/components/ui/CtaLink";
 import PageLink from "@/components/ui/PageLink";
 import { Text } from "@/components/ui/typography";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { headingGap } from "@/components/ui/spacing";
 import {
   applyCopy,
   eligibility,
@@ -21,7 +22,7 @@ export function PortfoliosSection() {
   return (
     <section aria-labelledby="join-portfolios" className={`${joinContainer} text-ink`}>
       <SectionHeading id="join-portfolios">Portfolios</SectionHeading>
-      <ul className="mt-6 grid grid-cols-1 gap-[1.4375rem] sm:grid-cols-2 lg:mt-[1.6875rem] lg:grid-cols-4">
+      <ul className={`${headingGap} grid grid-cols-1 gap-[1.4375rem] sm:grid-cols-2 lg:grid-cols-4`}>
         {portfolios.map((portfolio) => (
           <li
             className="flex flex-col items-center rounded-2xl bg-pink-100 px-5 pb-9 pt-10 lg:min-h-[23.6875rem]"
@@ -61,7 +62,7 @@ export function TestimonialsSection() {
     <section aria-labelledby="join-testimonials" className="bg-ink text-white" data-header-theme="dark">
       <div className={`${joinContainer} pb-24 pt-12 md:pb-[11.625rem] md:pt-[3.9375rem]`}>
         <SectionHeading id="join-testimonials">Testimonials</SectionHeading>
-        <ul className="mt-6 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-2">
+        <ul className={`${headingGap} grid grid-cols-1 gap-8 lg:grid-cols-2`}>
           {testimonials.map((testimonial, index) => (
             <li
               className="flex items-center rounded-lg bg-grey-400 px-6 py-8 md:min-h-[12.5rem] md:pb-[3.0625rem] md:pl-[2.0625rem] md:pr-[2.8125rem] md:pt-10"
@@ -107,7 +108,7 @@ export function PositionsSection() {
   return (
     <section aria-labelledby="join-positions" className={`${joinContainer} text-ink`}>
       <SectionHeading id="join-positions">Positions</SectionHeading>
-      <ul className="mt-6 grid gap-5 md:mt-[1.9375rem] md:grid-cols-2">
+      <ul className={`${headingGap} grid gap-5 md:grid-cols-2`}>
         {positions.map((position, index) => (
           <li
             className={`flex flex-col items-start gap-2 rounded-2xl bg-pink-100 p-6 leading-[1.29] sm:flex-row sm:gap-6 ${index === positions.length - 1 && positions.length % 2 !== 0 ? "md:col-span-2" : ""}`}
@@ -130,7 +131,7 @@ export function EligibilitySection() {
   return (
     <section
       aria-labelledby="join-eligibility"
-      className="mx-auto flex w-full max-w-[calc(32.1875rem+2rem)] flex-col items-center gap-10 px-4 text-ink"
+      className="mx-auto flex w-full max-w-[calc(32.1875rem+2rem)] flex-col items-center gap-4 px-4 text-ink"
     >
       <SectionHeading center id="join-eligibility">Eligibility</SectionHeading>
       <ul className="flex w-full list-disc flex-col gap-[1.625rem] ps-[1.875rem] font-dinText text-lg leading-[1.3] md:text-xl">
@@ -145,16 +146,32 @@ export function EligibilitySection() {
 export function ApplySection() {
   return (
     <section aria-labelledby="join-apply" className="relative z-10 px-4">
-      <div className="mx-auto flex w-full max-w-[47.3125rem] flex-col items-center gap-10 rounded-xl bg-ink px-6 py-12 text-white md:px-12">
+      <div className="mx-auto flex w-full max-w-[47.3125rem] flex-col items-center gap-4 rounded-xl bg-ink px-6 py-12 text-white md:px-12">
         <SectionHeading center id="join-apply" variant="display-md">
           {applyCopy.headline}
         </SectionHeading>
         <Text className="w-full max-w-[24rem] text-center leading-[1.3]">{applyCopy.body}</Text>
-        <div className="flex flex-wrap items-center justify-center gap-4">
-          <CtaLink color="inverse" external gapClassName="gap-1.5" href={instagramUrl} icon={svgIcons.instagram}>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <CtaLink
+            className="justify-center"
+            color="inverse"
+            external
+            gapClassName="gap-1"
+            href={instagramUrl}
+            icon={svgIcons.instagram}
+            iconClassName="flex shrink-0 items-center justify-center"
+          >
             Follow on Instagram
           </CtaLink>
-          <CtaLink color="inverse" external gapClassName="gap-1.5" href={linkedinUrl} icon={svgIcons.linkedin}>
+          <CtaLink
+            className="justify-center"
+            color="inverse"
+            external
+            gapClassName="gap-1"
+            href={linkedinUrl}
+            icon={svgIcons.linkedin}
+            iconClassName="flex shrink-0 items-center justify-center"
+          >
             Follow on LinkedIn
           </CtaLink>
         </div>

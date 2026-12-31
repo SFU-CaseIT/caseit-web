@@ -4,7 +4,7 @@ import PageHero from "@/components/layout/PageHero";
 import ContactFAQ from "@/components/contact/ContactFAQ";
 import ContactForm from "@/components/contact/ContactForm";
 import QuickInfoCard from "@/components/contact/QuickInfoCard";
-import { sectionGap } from "@/components/ui/spacing";
+import { heroGap, pageBottomGap } from "@/components/ui/spacing";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function Contact() {
   return (
-    <main className="relative -mt-20 pb-[26rem] md:-mt-24 md:pb-[62rem]">
+    <main className={`relative -mt-20 md:-mt-24 ${pageBottomGap}`}>
       {/* Hero — Figma 442:2456 / 442:2457 */}
       <PinnedHero>
         <PageHero
@@ -37,7 +37,7 @@ export default function Contact() {
       </div>
 
       {/* FAQ — Figma 442:2622 / 505:4005 */}
-      <div className={`site-container max-w-[68.25rem] ${sectionGap}`}>
+      <div className={`site-container max-w-[68.25rem] ${heroGap}`}>
         <ContactFAQ />
       </div>
     </main>

@@ -42,6 +42,8 @@ export type CtaLinkProps = {
   className?: string;
   /** Override the default gap between the icon and label. */
   gapClassName?: string;
+  /** Override the icon slot classes. */
+  iconClassName?: string;
   /** Open in a new tab (external URLs). mailto: links never open a new tab. */
   external?: boolean;
 };
@@ -53,11 +55,12 @@ export default function CtaLink({
   icon = "network",
   className,
   gapClassName = "gap-[0.625rem]",
+  iconClassName = "flex h-[2.5625rem] w-[3.375rem] shrink-0 items-center justify-center",
   external,
 }: CtaLinkProps) {
   const content = (
     <>
-      <span aria-hidden="true" className="flex h-[2.5625rem] w-[3.375rem] shrink-0 items-center justify-center">
+      <span aria-hidden="true" className={iconClassName}>
         {typeof icon === "string" && icon in ICONS ? (
           <Image alt="" {...ICONS[icon as CtaIcon][color === "default" ? "dark" : "light"]} />
         ) : (

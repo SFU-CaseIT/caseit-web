@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Text, textStyles } from "@/components/ui/typography";
 import SectionHeading from "@/components/ui/SectionHeading";
 import ExternalLinkIcon from "@/components/ui/ExternalLinkIcon";
+import { headingGap } from "@/components/ui/spacing";
 
 /** `href` (sponsor website) makes the card a link that opens in a new tab. */
 type Sponsor = { name: string; logo: string; href?: string };
@@ -117,7 +118,7 @@ export default function SponsorTiers() {
         Our sponsors
       </SectionHeading>
 
-      <div className="mt-12 flex flex-col gap-14 md:mt-[4.5rem]">
+      <div className={`${headingGap} flex flex-col gap-14`}>
         {wideTiers.map((tier) => (
           <TierShell key={tier.label} tier={tier}>
             <div className="flex flex-col gap-8 md:flex-row md:gap-[5.125rem]">

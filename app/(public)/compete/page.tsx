@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PinnedHero from "@/components/layout/PinnedHero";
 import PageHero from "@/components/layout/PageHero";
-import { sectionGap } from "@/components/ui/spacing";
+import { heroGap, pageBottomGap, sectionGap } from "@/components/ui/spacing";
 import BringYourUniversity from "@/components/compete/BringYourUniversity";
 import CompetingInvolves from "@/components/compete/CompetingInvolves";
 import CompetitorSpotlights from "@/components/compete/CompetitorSpotlights";
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 /** Figma "compete-revised" (296:1426). */
 export default function Compete() {
   return (
-    <main className="relative -mt-20 pb-[22rem] text-ink md:-mt-24 md:pb-[50.5rem]">
+    <main className={`relative -mt-20 text-ink md:-mt-24 ${pageBottomGap}`}>
       {/* Bottom padding: the footer gradient (footer::before) starts 18rem above <footer>;
           25.5rem puts its top 120px under the last section, as in Figma (CTA ends 3422, gradient 3542). */}
       <PinnedHero>
@@ -30,7 +30,7 @@ export default function Compete() {
       <div>
         <CompetingInvolves />
       </div>
-      <div className={sectionGap}>
+      <div className={heroGap}>
         <ProcessSteps />
       </div>
       <div className={`bg-ink py-12 md:py-16 ${sectionGap}`} data-header-theme="dark">
