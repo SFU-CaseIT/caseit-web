@@ -28,15 +28,15 @@ export default function ScheduleDay({ day, events, className }: ScheduleDayProps
         className,
       )}
     >
-      <header className="flex h-[2.625rem] shrink-0 items-center bg-[#be3b35] px-4 pb-[0.6875rem] pt-2">
+      <header className="flex h-[2.625rem] shrink-0 items-center bg-caseit-red px-4 pb-[0.6875rem] pt-2">
         <h3 className={clsx(textStyles.h6, "whitespace-nowrap text-white")}>{day}</h3>
       </header>
-      <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto bg-[#f3f0f0] p-4">
+      <div className="flex min-h-0 flex-1 flex-col gap-5 overflow-y-auto bg-pink-100 p-4">
         {events.map((event) => (
           <div className="flex flex-col gap-1" key={event.title}>
             <p className={clsx(textStyles.h6, "text-black")}>{event.title}</p>
-            {event.dressCode && <p className="font-dinText text-[0.9375rem] leading-normal text-black">{event.dressCode}</p>}
-            {event.description && <p className="font-dinText text-base leading-[1.4] text-[#111111]">{event.description}</p>}
+            {event.dressCode && <p className={`text-black ${textStyles["body-sm"]}`}>{event.dressCode}</p>}
+            {event.description && <p className="font-dinText text-base leading-[1.4] text-ink">{event.description}</p>}
           </div>
         ))}
       </div>

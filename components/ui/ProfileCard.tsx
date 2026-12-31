@@ -59,7 +59,7 @@ export default function ProfileCard({ name, role, photoSrc, resumeHref, classNam
       {photoSrc ? (
         <Image alt="" className="relative size-[9.5rem] rounded-full object-cover md:size-[11.625rem]" height={186} src={photoSrc} width={186} />
       ) : (
-        <span className="relative block size-[9.5rem] rounded-full bg-[#3a3a3a] md:size-[11.625rem]" />
+        <span className="relative block size-[9.5rem] rounded-full bg-card-inverse md:size-[11.625rem]" />
       )}
       <div className="relative flex flex-col items-center gap-3.5">
         <h3 className="whitespace-nowrap font-din text-[1.75rem] font-medium leading-none md:text-[2rem]">{name}</h3>
@@ -69,7 +69,7 @@ export default function ProfileCard({ name, role, photoSrc, resumeHref, classNam
   );
 
   const classes = clsx(
-    "relative flex h-full flex-col items-center gap-14 rounded-xl bg-[#111111] px-6 py-10 text-center text-white md:gap-20 md:px-10 md:py-14",
+    "relative flex h-full flex-col items-center gap-14 rounded-xl bg-ink px-6 py-10 text-center text-white md:gap-20 md:px-10 md:py-14",
     className,
   );
 

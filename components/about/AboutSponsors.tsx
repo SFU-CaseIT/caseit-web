@@ -28,7 +28,7 @@ function CornerArrow() {
 
 function SponsorCard({ sponsor }: { sponsor: Sponsor }) {
   const card = (
-    <span className="group relative flex h-full items-center justify-center rounded-xl border border-transparent bg-[#3A3A3A] p-6 transition-colors duration-200 ease-[cubic-bezier(0,0,0.2,1)] hover:border-[#D9D9D9] md:p-8">
+    <span className="group relative flex h-full items-center justify-center rounded-xl border border-transparent bg-card-inverse p-6 transition-colors duration-200 ease-[cubic-bezier(0,0,0.2,1)] hover:border-grey-100 md:p-8">
       <CornerArrow />
       <Image
         alt={sponsor.name}

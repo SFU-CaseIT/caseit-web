@@ -26,7 +26,7 @@ export default function SponsorCard({ logoSrc, logoAlt, logo, href, color = "def
   const inverse = color === "inverse";
   const classes = clsx(
     "group relative flex aspect-[230/106] w-full items-center justify-center rounded-[12px] border border-transparent p-8 transition-[border-color] duration-200 ease-[cubic-bezier(0,0,0.2,1)] focus-visible:outline-none",
-    inverse ? "bg-[#3a3a3a] hover:border-[#d9d9d9] focus-visible:border-[#d9d9d9]" : "bg-white hover:border-[#8a8a8a] focus-visible:border-[#8a8a8a]",
+    inverse ? "bg-card-inverse hover:border-grey-100 focus-visible:border-grey-100" : "bg-white hover:border-grey-300 focus-visible:border-grey-300",
     className,
   );
 

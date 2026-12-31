@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
-import EventHero from "@/components/event/EventHero";
+import PageHero from "@/components/layout/PageHero";
+import { sectionGap } from "@/components/ui/spacing";
 import FieldGuide from "@/components/event/FieldGuide";
 import Schedule, { type ScheduleDay } from "@/components/event/Schedule";
+import SponsorTiers from "@/components/event/SponsorTiers";
 import WelcomeSection from "@/components/event/WelcomeSection";
 import PinnedHero from "@/components/layout/PinnedHero";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export const metadata: Metadata = {
   title: "Event",
@@ -22,18 +25,20 @@ export default function Event() {
   return (
     <main className="relative -mt-20 md:-mt-24">
       <PinnedHero>
-        <EventHero />
+        <PageHero
+          className="site-container max-w-[68.25rem] text-white"
+          description="Everything you need for competition week, February 14–19, 2027."
+          descriptionClassName="max-w-[28.0625rem]"
+          title="CaseIT 2027"
+        />
       </PinnedHero>
 
       <WelcomeSection />
 
       <section aria-labelledby="schedule-title" className="mt-16 scroll-mt-24 md:mt-[7.3125rem]" data-header-theme="light" id="schedule">
-        <h2
-          className="site-container max-w-[68.25rem] font-din text-[2.25rem] font-medium leading-none text-[#111111] md:text-[2.75rem]"
-          id="schedule-title"
-        >
+        <SectionHeading className="site-container max-w-[68.25rem] text-ink" id="schedule-title">
           Schedule
-        </h2>
+        </SectionHeading>
         <div className="mt-6 md:mt-[1.8125rem]">
           <Schedule days={scheduleDays} />
         </div>
@@ -41,17 +46,14 @@ export default function Event() {
 
       <section
         aria-labelledby="spirit-title"
-        className="mt-20 min-h-[20rem] bg-[#f3f0f0] py-12 md:mt-[16.1875rem] md:min-h-[37.75rem] md:py-16"
+        className="mt-20 min-h-[20rem] bg-pink-100 py-12 md:mt-[16.1875rem] md:min-h-[37.75rem] md:py-16"
         data-header-theme="light"
       >
         <div className="site-container max-w-[68.25rem]">
-          <h2
-            className="font-din text-[2rem] font-medium leading-none text-[#111111] md:text-[2.5rem]"
-            id="spirit-title"
-          >
-            Spir<span className="text-[var(--caseit-red)]">IT</span>
-          </h2>
-          <div className="mt-6 max-w-[var(--layout-reading)] space-y-6 font-dinText text-xl leading-[1.4] text-[#111111]">
+          <SectionHeading className="text-ink" id="spirit-title" variant="h1">
+            Spir<span className="text-caseit-red">IT</span>
+          </SectionHeading>
+          <div className="mt-6 max-w-[var(--layout-reading)] space-y-6 font-dinText text-xl leading-[1.4] text-ink">
             <p>
               <strong>Are you ready to show some SpirIT?</strong>{" "}
               This year, we&apos;re bringing SpirIT into the CaseIT 2027 competition week! Throughout the event, you&apos;ll take part in engaging challenges and attend pillar events that will add to your team&apos;s SpirIT.
@@ -67,8 +69,12 @@ export default function Event() {
         </div>
       </section>
 
-      <div className="mt-20 pb-[clamp(12rem,40vw,30rem)] md:mt-[15.25rem]">
+      <div className={sectionGap.large}>
         <FieldGuide />
+      </div>
+
+      <div className="mt-24 pb-[clamp(12rem,69.2vw,55.375rem)] md:mt-[30rem]">
+        <SponsorTiers />
       </div>
     </main>
   );

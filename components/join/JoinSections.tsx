@@ -3,6 +3,7 @@ import { svgIcons } from "@/public/svgs/icons";
 import CtaLink from "@/components/ui/CtaLink";
 import PageLink from "@/components/ui/PageLink";
 import { Text } from "@/components/ui/typography";
+import SectionHeading from "@/components/ui/SectionHeading";
 import {
   applyCopy,
   eligibility,
@@ -15,20 +16,14 @@ import {
 /** 1072px content column at desktop (Figma's cards run x 105–1177 in the 1280 frame). */
 export const joinContainer = "mx-auto w-full max-w-[71rem] px-4 md:px-8";
 
-/** Figma section headings: DIN Cond Medium 56px at 1280. */
-const sectionTitle =
-  "font-din font-medium leading-[1.29] text-[clamp(2.25rem,4.375vw,3.5rem)]";
-
 export function PortfoliosSection() {
   return (
-    <section aria-labelledby="join-portfolios" className={`${joinContainer} text-[#111]`}>
-      <h2 className={sectionTitle} id="join-portfolios">
-        Portfolios
-      </h2>
+    <section aria-labelledby="join-portfolios" className={`${joinContainer} text-ink`}>
+      <SectionHeading id="join-portfolios">Portfolios</SectionHeading>
       <ul className="mt-6 grid grid-cols-1 gap-[1.4375rem] sm:grid-cols-2 lg:mt-[1.6875rem] lg:grid-cols-4">
         {portfolios.map((portfolio) => (
           <li
-            className="flex flex-col items-center rounded-2xl bg-[#f3f0f0] px-5 pb-9 pt-10 lg:min-h-[23.6875rem]"
+            className="flex flex-col items-center rounded-2xl bg-pink-100 px-5 pb-9 pt-10 lg:min-h-[23.6875rem]"
             key={portfolio.name}
           >
             <div className="flex h-20 items-center justify-center">
@@ -62,15 +57,13 @@ export function PortfoliosSection() {
 
 export function TestimonialsSection() {
   return (
-    <section aria-labelledby="join-testimonials" className="bg-[#111] text-white" data-header-theme="dark">
+    <section aria-labelledby="join-testimonials" className="bg-ink text-white" data-header-theme="dark">
       <div className={`${joinContainer} pb-24 pt-12 md:pb-[11.625rem] md:pt-[3.9375rem]`}>
-        <h2 className={sectionTitle} id="join-testimonials">
-          Testimonials
-        </h2>
+        <SectionHeading id="join-testimonials">Testimonials</SectionHeading>
         <ul className="mt-6 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-2">
           {testimonials.map((testimonial, index) => (
             <li
-              className="flex items-center rounded-lg bg-[#5f5f5f] px-6 py-8 md:min-h-[12.5rem] md:pb-[3.0625rem] md:pl-[2.0625rem] md:pr-[2.8125rem] md:pt-10"
+              className="flex items-center rounded-lg bg-grey-400 px-6 py-8 md:min-h-[12.5rem] md:pb-[3.0625rem] md:pl-[2.0625rem] md:pr-[2.8125rem] md:pt-10"
               key={index}
             >
               <figure className="flex items-center gap-6">
@@ -111,14 +104,12 @@ export function TestimonialsSection() {
 
 export function PositionsSection() {
   return (
-    <section aria-labelledby="join-positions" className={`${joinContainer} text-[#111]`}>
-      <h2 className={sectionTitle} id="join-positions">
-        Positions
-      </h2>
+    <section aria-labelledby="join-positions" className={`${joinContainer} text-ink`}>
+      <SectionHeading id="join-positions">Positions</SectionHeading>
       <ul className="mt-6 grid gap-5 md:mt-[1.9375rem] md:grid-cols-2">
         {positions.map((position, index) => (
           <li
-            className={`flex flex-col items-start gap-2 rounded-2xl bg-[#f3f0f0] p-6 leading-[1.29] sm:flex-row sm:gap-6 ${index === positions.length - 1 && positions.length % 2 !== 0 ? "md:col-span-2" : ""}`}
+            className={`flex flex-col items-start gap-2 rounded-2xl bg-pink-100 p-6 leading-[1.29] sm:flex-row sm:gap-6 ${index === positions.length - 1 && positions.length % 2 !== 0 ? "md:col-span-2" : ""}`}
             key={position.title}
           >
             <h3 className="shrink-0 font-din text-2xl font-medium sm:w-28">
@@ -138,11 +129,9 @@ export function EligibilitySection() {
   return (
     <section
       aria-labelledby="join-eligibility"
-      className="mx-auto flex w-full max-w-[calc(32.1875rem+2rem)] flex-col items-center gap-10 px-4 text-[#111]"
+      className="mx-auto flex w-full max-w-[calc(32.1875rem+2rem)] flex-col items-center gap-10 px-4 text-ink"
     >
-      <h2 className={`${sectionTitle} text-center`} id="join-eligibility">
-        Eligibility
-      </h2>
+      <SectionHeading center id="join-eligibility">Eligibility</SectionHeading>
       <ul className="flex w-full list-disc flex-col gap-[1.625rem] ps-[1.875rem] font-dinText text-lg leading-[1.3] md:text-xl">
         {eligibility.map((item) => (
           <li key={item}>{item}</li>
@@ -155,10 +144,10 @@ export function EligibilitySection() {
 export function ApplySection() {
   return (
     <section aria-labelledby="join-apply" className="relative z-10 px-4">
-      <div className="mx-auto flex w-full max-w-[47.3125rem] flex-col items-center gap-10 rounded-xl bg-[#111] px-6 py-12 text-white md:px-12">
-        <h2 className="text-center font-din text-[clamp(2rem,3.5vw,2.75rem)] font-medium leading-[1.2]" id="join-apply">
+      <div className="mx-auto flex w-full max-w-[47.3125rem] flex-col items-center gap-10 rounded-xl bg-ink px-6 py-12 text-white md:px-12">
+        <SectionHeading center id="join-apply" variant="display-md">
           {applyCopy.headline}
-        </h2>
+        </SectionHeading>
         <Text className="w-full max-w-[24rem] text-center leading-[1.3]">{applyCopy.body}</Text>
         <CtaLink color="inverse" external href={instagramUrl} icon={svgIcons.instagram}>
           Follow CaseIT

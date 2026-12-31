@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const steps: { title: string; body: ReactNode }[] = [
   {
@@ -29,20 +30,17 @@ export default function ProcessSteps() {
   return (
     <section
       aria-labelledby="process-title"
-      className="mx-auto w-[calc(100%-3rem)] max-w-[67.875rem] text-[#111111]"
+      className="mx-auto w-[calc(100%-3rem)] max-w-[67.875rem] text-ink"
     >
-      <h2
-        className="text-center font-din text-[clamp(2.25rem,4.375vw,3.5rem)] font-medium leading-[1.286]"
-        id="process-title"
-      >
+      <SectionHeading center id="process-title">
         Process
-      </h2>
+      </SectionHeading>
 
       <ol className="mt-10 grid gap-6 md:mt-9 lg:grid-cols-3 lg:gap-12">
         {steps.map((step, index) => (
           // Square card; its type and spacing scale with its own width (cqw).
           <li
-            className="relative mx-auto aspect-square w-full max-w-[22rem] rounded-xl border-[1.5px] border-[#111111] bg-white [container-type:inline-size] lg:max-w-none"
+            className="relative mx-auto aspect-square w-full max-w-[22rem] rounded-xl border-[1.5px] border-ink bg-white [container-type:inline-size] lg:max-w-none"
             key={step.title}
           >
             <div className="flex h-full flex-col justify-center gap-[5cqw] p-[7cqw]">

@@ -2,16 +2,17 @@ import Image from "next/image";
 import FadeIn from "@/components/ui/FadeIn";
 import NetworkDecoration from "@/components/ui/NetworkDecoration";
 import CtaLink from "@/components/ui/CtaLink";
+import { textStyles } from "@/components/ui/typography";
+import SectionHeading from "@/components/ui/SectionHeading";
 
-const sectionTitle =
-  "font-din text-[clamp(2.25rem,4.375vw,3.5rem)] font-medium leading-[1.29]";
+const sectionTitle = textStyles["display-lg"];
 
 /** Dark full-bleed band: "Why sponsor?" */
 export function WhySponsor() {
   return (
     <section
       aria-labelledby="why-sponsor-title"
-      className="relative overflow-hidden bg-[#111111] px-6 py-24 text-white md:min-h-[50rem] md:pb-[19rem] md:pt-[11rem]"
+      className="relative overflow-hidden bg-ink px-6 py-24 text-white md:min-h-[50rem] md:pb-[19rem] md:pt-[11rem]"
       data-header-theme="dark"
     >
       <NetworkDecoration
@@ -29,9 +30,9 @@ export function WhySponsor() {
         ]}
       />
       <FadeIn className="relative z-10 mx-auto max-w-[33.375rem] text-center" inView>
-        <h2 className={sectionTitle} id="why-sponsor-title">
+        <SectionHeading fade={false} id="why-sponsor-title">
           Why sponsor?
-        </h2>
+        </SectionHeading>
         <p className="mx-auto mt-10 max-w-[30rem] font-dinText text-xl leading-[1.3] md:text-2xl">
           CaseIT 2027 invites our corporate partners to contribute to years of
           academic excellence.
@@ -106,11 +107,9 @@ export function SponsorContact() {
       data-header-theme="light"
       id="contact"
     >
-      <FadeIn inView>
-        <h2 className={sectionTitle} id="sponsor-contact-title">
-          Let’s talk about your benefits
-        </h2>
-      </FadeIn>
+      <SectionHeading id="sponsor-contact-title">
+        Let’s talk about your benefits
+      </SectionHeading>
       <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-start sm:gap-14 md:mt-10">
         <Image
           alt="Jessie Lin, Vice Chair of Operations"

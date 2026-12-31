@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import CaseIT_Logo from "@/public/svgs/caseit/CaseIT_Logo";
 import { MenuArrowIcon } from "@/components/layout/Dropdown";
+import { textStyles } from "@/components/ui/typography";
 
 const footerGroups = [
   {
@@ -90,10 +91,10 @@ export default function Footer() {
         >
           {footerGroups.map((group) => (
             <section className="min-w-0" key={group.title}>
-              <h2 className="mb-3 font-din text-xl font-medium md:mb-4 md:text-2xl">
+              <h2 className={`mb-3 md:mb-4 ${textStyles["h2"]}`}>
                 {group.title}
               </h2>
-              <ul className="flex flex-col items-start gap-2 text-sm md:text-base">
+              <ul className={`flex flex-col items-start gap-2 ${textStyles["body-md"]}`}>
                 {group.links.map((link) => (
                   <li key={link.label}>
                     {link.external ? (

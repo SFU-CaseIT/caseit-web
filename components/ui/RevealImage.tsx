@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
+import { textStyles } from "./typography";
 import {
   motion,
   useAnimationControls,
@@ -129,7 +130,7 @@ export default function RevealImage({
     <motion.figure ref={figureRef} className={className} style={{ ...style, y }}>
       <div
         ref={frameRef}
-        className="relative overflow-hidden bg-[#D9D9D9]"
+        className="relative overflow-hidden bg-grey-100"
         style={frameStyle}
       >
         {src ? (
@@ -150,7 +151,7 @@ export default function RevealImage({
         )}
       </div>
       {caption && (
-        <figcaption className="mt-2 font-dinText text-[0.875rem] uppercase leading-normal text-black">
+        <figcaption className={`mt-2 uppercase text-black ${textStyles["body-xs"]}`}>
           {caption}
         </figcaption>
       )}

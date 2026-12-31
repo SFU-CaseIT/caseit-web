@@ -1,4 +1,5 @@
 import Image from "next/image";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const places = [
   {
@@ -40,10 +41,10 @@ export default function FieldGuide() {
       data-header-theme="light"
     >
       <div className="min-w-0">
-        <h2 className="font-din text-[2rem] font-medium leading-none text-[#111111] md:text-[2.5rem]" id="field-guide-title">
+        <SectionHeading className="text-ink" id="field-guide-title" variant="h1">
           Vancouver Field Guide
-        </h2>
-        <p className="mt-4 font-din text-2xl font-medium leading-none text-[#111111]">
+        </SectionHeading>
+        <p className="mt-4 font-din text-2xl font-medium leading-none text-ink">
            Everything you need to explore the city.
         </p>
         <ul
@@ -53,12 +54,12 @@ export default function FieldGuide() {
           {places.map((place) => (
             <li key={place.name}>
               <a
-                className="flex min-h-11 items-start gap-4 rounded border border-[#d9d9d9] bg-white px-3 py-4 hover:border-redDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-redDark"
+                className="flex min-h-11 items-start gap-4 rounded border border-grey-100 bg-white px-3 py-4 hover:border-redDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-redDark"
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.query)}`}
                 rel="noreferrer"
                 target="_blank"
               >
-                <span className="relative block aspect-[86/81] w-[5.375rem] shrink-0 overflow-hidden rounded bg-[#f3f0f0]">
+                <span className="relative block aspect-[86/81] w-[5.375rem] shrink-0 overflow-hidden rounded bg-pink-100">
                   {place.image ? (
                     <Image alt="" className="object-cover" fill sizes="86px" src={place.image} />
                   ) : (
@@ -66,8 +67,8 @@ export default function FieldGuide() {
                   )}
                 </span>
                 <span className="flex min-w-0 flex-col gap-2">
-                  <span className="font-din text-2xl font-medium leading-none text-[#111111]">{place.name}</span>
-                  <span className="font-dinText text-base leading-[1.3] text-[#111111]">{place.description}</span>
+                  <span className="font-din text-2xl font-medium leading-none text-ink">{place.name}</span>
+                  <span className="font-dinText text-base leading-[1.3] text-ink">{place.description}</span>
                   <span className="font-dinText text-sm underline underline-offset-2">Open in Google Maps</span>
                 </span>
               </a>
@@ -77,7 +78,7 @@ export default function FieldGuide() {
       </div>
 
       <div className="min-w-0">
-        <div className="relative h-[24rem] overflow-hidden rounded-lg border border-[#d9d9d9] bg-[#f3f0f0] sm:h-[32rem] lg:h-[40.5625rem]">
+        <div className="relative h-[24rem] overflow-hidden rounded-lg border border-grey-100 bg-pink-100 sm:h-[32rem] lg:h-[40.5625rem]">
           <iframe
             className="absolute inset-0 size-full border-0"
             loading="lazy"

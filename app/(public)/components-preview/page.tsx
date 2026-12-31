@@ -21,7 +21,7 @@ const events = [
 
 function Block({ title, dark, children }: { title: string; dark?: boolean; children: React.ReactNode }) {
   return (
-    <section className={dark ? "bg-[#111111] py-14 text-white" : "bg-white py-14 text-black"}>
+    <section className={dark ? "bg-ink py-14 text-white" : "bg-white py-14 text-black"}>
       <div className="site-container">
         <p className="mb-6 font-mono text-xs uppercase tracking-widest opacity-60">{title}</p>
         {children}
@@ -99,7 +99,7 @@ export default function ComponentsPreview() {
         <MapLabel className="mt-6">Simon Fraser University</MapLabel>
       </Block>
       <Block title="Welcome card · Media + text rows">
-        <div className="bg-[#f3f0f0] p-6"><WelcomeCard media={<CircleImage alt="Ananya Singh" src="/imgs/ui/sample-profile.webp" />} signature="Ananya Singh" title="Welcome from the chair">“Lorem ipsum dolor sit amet, consectetur adipiscing elit.”</WelcomeCard></div>
+        <div className="bg-pink-100 p-6"><WelcomeCard media={<CircleImage alt="Ananya Singh" src="/imgs/ui/sample-profile.webp" />} signature="Ananya Singh" title="Welcome from the chair">“Lorem ipsum dolor sit amet, consectetur adipiscing elit.”</WelcomeCard></div>
         <MediaTextRow className="mt-12" heading="Management" media={<OcImageCarousel aspectRatio="515 / 243" images={[{ src: "/imgs/ui/sample-oc.webp", alt: "Management team" }]} />}>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</MediaTextRow>
         <MediaTextRow className="mt-12" heading="Talent Evaluation" layout="above" media={<ImagePlaceholder />}>Put your senior leadership on evaluation panels.</MediaTextRow>
       </Block>

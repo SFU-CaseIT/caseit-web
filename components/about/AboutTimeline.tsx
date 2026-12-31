@@ -115,7 +115,7 @@ export default function AboutTimeline() {
           return (
             <li className="contents" key={milestone.year}>
               <article
-                className={`col-start-1 flex w-[15.25rem] justify-self-start flex-col gap-1 rounded-lg bg-[#595959] p-6 text-white ${
+                className={`col-start-1 flex w-[15.25rem] justify-self-start flex-col gap-1 rounded-lg bg-grey-400 p-6 text-white ${
                   above ? "row-start-1 self-end" : "row-start-3 mt-[0.4375rem] self-start"
                 }`}
                 style={{ marginLeft: `${milestone.x / 16}rem` }}

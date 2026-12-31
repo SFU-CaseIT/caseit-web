@@ -36,7 +36,7 @@ export function MediaTextRow({ heading, media, children, layout = "beside", clas
       <div className="w-full md:w-[49%] md:shrink-0">{media}</div>
       <div className="flex flex-col gap-3">
         <h3 className={clsx(textStyles.h1, "text-black")}>{heading}</h3>
-        <div className={clsx(textStyles["body-md"], "text-[#111111]")}>{children}</div>
+        <div className={clsx(textStyles["body-md"], "text-ink")}>{children}</div>
       </div>
     </section>
   );
@@ -44,7 +44,7 @@ export function MediaTextRow({ heading, media, children, layout = "beside", clas
 
 /** Grey placeholder box used in Figma where photos are still to come (#d9d9d9). */
 export function ImagePlaceholder({ aspectRatio = "435 / 333", className }: { aspectRatio?: string; className?: string }) {
-  return <div aria-hidden="true" className={clsx("w-full bg-[#d9d9d9]", className)} style={{ aspectRatio }} />;
+  return <div aria-hidden="true" className={clsx("w-full bg-grey-100", className)} style={{ aspectRatio }} />;
 }
 
 /* ------------------------------------------------------------------ ContactPrompt
@@ -68,7 +68,7 @@ export function ContactPrompt({ heading, photoSrc, photoAlt = "", children, ctaH
     <section className={clsx("flex flex-col gap-10 text-black", className)}>
       <h2 className={textStyles["display-lg"]}>{heading}</h2>
       <div className="flex flex-col gap-8 md:flex-row md:items-start md:gap-14">
-        <span className="relative block size-[143px] shrink-0 overflow-hidden rounded-full bg-[#d9d9d9]">
+        <span className="relative block size-[143px] shrink-0 overflow-hidden rounded-full bg-grey-100">
           {photoSrc && <Image alt={photoAlt} className="object-cover" fill sizes="143px" src={photoSrc} />}
         </span>
         <div className="flex flex-col items-start gap-10">
@@ -88,7 +88,7 @@ export function ContactPrompt({ heading, photoSrc, photoAlt = "", children, ctaH
  */
 export function CtaPanel({ heading, children, ctaHref, ctaLabel = "Email now", ctaIcon = "email", className }: { heading: string; children: ReactNode; ctaHref: string; ctaLabel?: string; ctaIcon?: "email" | "network"; className?: string }) {
   return (
-    <section className={clsx("flex flex-col items-center gap-10 rounded-[12px] bg-[#111111] px-6 py-12 text-center text-white md:px-[clamp(3rem,17.5vw,14rem)]", className)}>
+    <section className={clsx("flex flex-col items-center gap-10 rounded-[12px] bg-ink px-6 py-12 text-center text-white md:px-[clamp(3rem,17.5vw,14rem)]", className)}>
       <h2 className={textStyles["display-lg"]}>{heading}</h2>
       <div className={clsx(textStyles["body-md"], "max-w-[19.3rem]")}>{children}</div>
       <CtaLink color="inverse" href={ctaHref} icon={ctaIcon}>
@@ -108,12 +108,12 @@ export function CtaPanel({ heading, children, ctaHref, ctaLabel = "Email now", c
  * title (#111 rule on #111) and in-kind (#f3f0f0).
  */
 export const TIER_STYLES = {
-  title: { panel: "bg-[#111111] text-white", rule: "bg-[#111111]" },
-  platinum: { panel: "bg-[#deeefe] text-[#111111]", rule: "bg-[#deeefe]" },
-  gold: { panel: "bg-[#e7dfc4] text-[#111111]", rule: "bg-[#e7dfc4]" },
-  silver: { panel: "bg-[#d9d9d9] text-[#111111]", rule: "bg-[#d9d9d9]" },
-  bronze: { panel: "bg-[#e7d4c4] text-[#111111]", rule: "bg-[#e7d4c4]" },
-  inkind: { panel: "bg-[#f3f0f0] text-[#111111]", rule: "bg-[#f3f0f0]" },
+  title: { panel: "bg-ink text-white", rule: "bg-ink" },
+  platinum: { panel: "bg-[#deeefe] text-ink", rule: "bg-[#deeefe]" },
+  gold: { panel: "bg-[#e7dfc4] text-ink", rule: "bg-[#e7dfc4]" },
+  silver: { panel: "bg-grey-100 text-ink", rule: "bg-grey-100" },
+  bronze: { panel: "bg-[#e7d4c4] text-ink", rule: "bg-[#e7d4c4]" },
+  inkind: { panel: "bg-pink-100 text-ink", rule: "bg-pink-100" },
 } as const;
 
 export type SponsorTier = keyof typeof TIER_STYLES;

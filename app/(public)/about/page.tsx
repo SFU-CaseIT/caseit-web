@@ -2,7 +2,9 @@ import { Metadata } from "next";
 import Image from "next/image";
 import NetworkDecoration from "@/components/ui/NetworkDecoration";
 import FadeIn from "@/components/ui/FadeIn";
+import SectionHeading from "@/components/ui/SectionHeading";
 import AboutIntro, { MissionVision } from "@/components/about/AboutIntro";
+import AboutSponsors from "@/components/about/AboutSponsors";
 import AboutTimeline from "@/components/about/AboutTimeline";
 import CaseitGlobe from "@/components/about/CaseitGlobe";
 import { GlobalCommunityProvider } from "@/components/about/GlobalCommunityContext";
@@ -17,10 +19,6 @@ export const metadata: Metadata = {
   description:
     "Learn about CaseIT, its mission, and the international management information systems case competition it organizes.",
 };
-
-/** Figma "Desktop/display/lg": DIN Cond Medium 56px at 1280. */
-const sectionTitle =
-  "font-din text-[clamp(2.25rem,4.375vw,3.5rem)] font-medium leading-[1.29]";
 
 /** 1092px column at 1280 (Figma x=91..1183), used by Timeline and Past Winners. */
 const column = "mx-auto w-[calc(100%-3rem)] max-w-[68.25rem]";
@@ -78,11 +76,9 @@ export default function About() {
         className="relative z-10 mx-auto mt-32 w-[calc(100%-3rem)] max-w-[81.9rem] text-black md:mt-[21rem]"
         data-header-theme="light"
       >
-        <FadeIn inView>
-          <h2 className={`${sectionTitle} md:pl-1.5`} id="timeline-title">
-            Timeline
-          </h2>
-        </FadeIn>
+        <SectionHeading className="md:pl-1.5" id="timeline-title">
+          Timeline
+        </SectionHeading>
         <AboutTimeline />
       </section>
 
@@ -91,11 +87,7 @@ export default function About() {
         className={`relative z-10 mt-20 text-black md:mt-[12.5rem] ${column}`}
         data-header-theme="light"
       >
-        <FadeIn inView>
-          <h2 className={sectionTitle} id="past-winners-title">
-            Past Winners
-          </h2>
-        </FadeIn>
+        <SectionHeading id="past-winners-title">Past Winners</SectionHeading>
 
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 md:mt-[3.75rem] lg:grid-cols-3 lg:gap-9">
           {winners.map((winner) => (
@@ -107,7 +99,7 @@ export default function About() {
                   <Image alt={`${winner.name}, CaseIT ${winner.year} winners`} className="object-cover" fill sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw" src={winner.photo} />
                 </div>
               )}
-              <p className="mt-4 font-dinText text-lg leading-[1.4] text-[#333333]">
+              <p className="mt-4 font-dinText text-lg leading-[1.4] text-ink-soft">
                 {winner.description}
               </p>
             </li>
@@ -117,19 +109,16 @@ export default function About() {
 
       <section
         aria-labelledby="global-community-title"
-        className="relative z-10 mt-20 bg-[#111111] text-white md:mt-[13rem]"
+        className="relative z-10 mt-20 bg-ink text-white md:mt-[13rem]"
         data-header-theme="dark"
       >
         <GlobalCommunityProvider>
         <div className={`${column} relative py-16 xl:aspect-[1280/1054] xl:w-full xl:max-w-[80rem] xl:py-0`}>
           <FadeIn className="relative z-20 xl:absolute xl:left-[8.83%] xl:top-[9.3%]" inView>
             <div className="max-w-[23rem]">
-              <h2
-                className="font-din text-[2.5rem] font-medium leading-[1.3]"
-                id="global-community-title"
-              >
+              <SectionHeading fade={false} id="global-community-title" variant="h1">
                 A proven global community
-              </h2>
+              </SectionHeading>
               <p className="mt-6 font-dinText text-xl leading-[1.3]">
                 Over 40 world-class institutions have stepped onto the CaseIT
                 stage.
@@ -156,11 +145,9 @@ export default function About() {
         className="relative z-10 mx-auto mt-20 w-[calc(100%-3rem)] max-w-[65rem] text-black md:mt-[15rem]"
         data-header-theme="light"
       >
-        <FadeIn inView>
-          <h2 className={`${sectionTitle} text-center`} id="media-gallery-title">
-            Media Gallery
-          </h2>
-        </FadeIn>
+        <SectionHeading center id="media-gallery-title">
+          Media Gallery
+        </SectionHeading>
         <MediaGallery />
       </section>
 
@@ -169,11 +156,9 @@ export default function About() {
         className="relative z-10 mx-auto mt-24 w-[calc(100%-3rem)] max-w-[65.34375rem] text-black md:mt-[17.8rem]"
         data-header-theme="light"
       >
-        <FadeIn inView>
-          <h2 className={`${sectionTitle} text-center`} id="committee-title">
-            Meet the 2027 Organizing Committee
-          </h2>
-        </FadeIn>
+        <SectionHeading center id="committee-title">
+          Meet the 2027 Organizing Committee
+        </SectionHeading>
         <OrganizingCommittee />
       </section>
 
@@ -182,13 +167,23 @@ export default function About() {
         className="relative z-10 mx-auto mt-24 w-[calc(100%-3rem)] max-w-[55.75rem] text-black md:mt-[17.5rem]"
         data-header-theme="light"
       >
-        <FadeIn inView>
-          <h2 className={`${sectionTitle} text-center`} id="hire-title">
-            Hire Our Team
-          </h2>
-        </FadeIn>
+        <SectionHeading center id="hire-title">
+          Hire Our Team
+        </SectionHeading>
         <HireOurTeam />
       </section>
+      <section
+        aria-labelledby="sponsors-title"
+        className="relative z-10 mx-auto mt-24 w-[calc(100%-3rem)] max-w-[64.0625rem] text-black md:mt-[23rem]"
+        data-header-theme="light"
+      >
+        <SectionHeading center id="sponsors-title">
+          Sponsors
+        </SectionHeading>
+        <AboutSponsors />
+      </section>
+
+
 
     </main>
   );

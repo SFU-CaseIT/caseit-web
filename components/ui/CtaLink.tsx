@@ -26,7 +26,7 @@ const ICONS: Record<CtaIcon, Record<"dark" | "light", { src: string; width: numb
 
 const COLORS: Record<CtaColor, string> = {
   /** Light backgrounds. */
-  default: "border-[#111111] text-[#111111] hover:bg-black/10 focus-visible:outline-[#111111]",
+  default: "border-ink text-ink hover:bg-black/10 focus-visible:outline-[#111111]",
   /** Dark backgrounds. */
   inverse: "border-white text-white hover:bg-white/10 focus-visible:outline-white",
   /** The red gradient. */

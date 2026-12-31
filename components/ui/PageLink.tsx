@@ -46,7 +46,7 @@ function Arrow({ className }: { className?: string }) {
 export default function PageLink({ children, size = "h3", className, ...rest }: PageLinkProps) {
   const s = SIZES[size];
   const classes = clsx(
-    "group relative inline-flex items-center gap-[6px] pb-[2px] text-left text-[#111111] focus-visible:outline-none",
+    "group relative inline-flex items-center gap-[6px] pb-[2px] text-left text-ink focus-visible:outline-none",
     s.text,
     className,
   );

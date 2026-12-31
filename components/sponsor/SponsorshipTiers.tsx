@@ -3,7 +3,8 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
-import FadeIn from "@/components/ui/FadeIn";
+import { textStyles } from "@/components/ui/typography";
+import SectionHeading from "@/components/ui/SectionHeading";
 import SponsorCard, { type SponsorLogo } from "./SponsorCard";
 
 const PENDING_DESCRIPTION = "Sponsorship details coming soon.";
@@ -204,7 +205,7 @@ function TierPanel({
 function TierHeading({ tier, dark = false }: { tier: Tier; dark?: boolean }) {
   return (
     <>
-      <h3 className={`font-din text-[2rem] font-medium leading-[1.3] md:text-[2.5rem] ${dark ? "text-white" : "text-black"}`}>
+      <h3 className={`${textStyles["h1"]} ${dark ? "text-white" : "text-black"}`}>
         {tier.name}{tier.price && ` (${tier.price})`}
       </h3>
       <p
@@ -223,15 +224,10 @@ export default function SponsorshipTiers() {
       className="mx-auto w-[calc(100%-3rem)] max-w-[69.75rem] text-black"
       data-header-theme="light"
     >
-      <FadeIn inView>
-        <h2
-          className="font-din text-[clamp(2.25rem,4.375vw,3.5rem)] font-medium leading-[1.3] md:pl-[0.4375rem]"
-          id="sponsorship-tiers-title"
-        >
-          Sponsorship Tiers
-        </h2>
-        <p className="mt-4 font-dinText text-sm text-[#595959]">Logos shown are placeholders.</p>
-      </FadeIn>
+      <SectionHeading className="md:pl-[0.4375rem]" id="sponsorship-tiers-title">
+        Sponsorship Tiers
+      </SectionHeading>
+      <p className="mt-4 font-dinText text-sm text-grey-400">Logos shown are placeholders.</p>
 
       <div className="mt-10 flex flex-col gap-6 md:mt-14">
         {/* Title sponsor */}

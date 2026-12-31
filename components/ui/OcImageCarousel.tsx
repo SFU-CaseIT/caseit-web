@@ -52,7 +52,7 @@ export default function OcImageCarousel({
   const last = images.length - 1;
 
   return (
-    <div className={clsx("relative w-full overflow-hidden bg-[#d9d9d9]", className)} style={{ aspectRatio }}>
+    <div className={clsx("relative w-full overflow-hidden bg-grey-100", className)} style={{ aspectRatio }}>
       {images.map((image, i) => (
         <Image
           alt={image.alt}

@@ -1,5 +1,6 @@
 import ScheduleLink from "@/components/compete/ScheduleLink";
-import { Text } from "@/components/ui/typography";
+import { Text, textStyles } from "@/components/ui/typography";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const stages = [
   {
@@ -27,29 +28,26 @@ export default function CompetingInvolves() {
   return (
     <section
       aria-labelledby="competing-involves-title"
-      className="site-container max-w-[68.25rem] text-[#111111]"
+      className="site-container max-w-[68.25rem] text-ink"
     >
-      <h2
-        className="text-center font-din text-[clamp(2.25rem,4.375vw,3.5rem)] font-medium leading-[1.286]"
-        id="competing-involves-title"
-      >
+      <SectionHeading center id="competing-involves-title">
         What competing involves
-      </h2>
+      </SectionHeading>
 
       <ol className="mt-10 grid gap-5 md:mt-[3.5rem] lg:grid-cols-3">
         {stages.map((stage) => (
           <li
-            className="flex flex-col rounded-xl bg-[#F3F0F0] pb-10 pt-[0.95rem] lg:min-h-[22.8rem]"
+            className="flex flex-col rounded-xl bg-pink-100 pb-10 pt-[0.95rem] lg:min-h-[22.8rem]"
             key={stage.number}
           >
             <div aria-hidden="true" className="flex items-center">
               <span className="w-14 shrink-0 text-center font-din text-[2.8125rem] font-medium leading-none">
                 {stage.number}
               </span>
-              <span className="h-1 flex-1 bg-[#111111]" />
+              <span className="h-1 flex-1 bg-ink" />
             </div>
             <div className="mt-6 px-6 md:mt-[2.9rem] md:pl-[3.875rem] md:pr-6">
-              <h3 className="font-din text-[1.625rem] font-medium leading-tight md:text-[1.875rem]">
+              <h3 className={textStyles["h3"]}>
                 <span className="sr-only">Stage {stage.number}: </span>
                 {stage.title}
               </h3>

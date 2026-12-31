@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
+import { textStyles } from "@/components/ui/typography";
 
 const EASE_OUT = [0, 0, 0.2, 1] as const;
 
@@ -95,7 +96,7 @@ function CommitteeImage({
 
   return (
     <div
-      className={`relative w-full overflow-hidden bg-[#D9D9D9] ${
+      className={`relative w-full overflow-hidden bg-grey-100 ${
         size === "lg" ? "aspect-[1045/490]" : "aspect-[515/243.39]"
       }`}
     >
@@ -165,10 +166,10 @@ export default function OrganizingCommittee() {
             sizes="(min-width: 768px) 50vw, 100vw"
           />
           <div className="flex flex-col gap-3">
-            <h3 className="font-din text-[2rem] font-medium leading-none md:text-[2.5rem]">
+            <h3 className={textStyles["h1"]}>
               {team.name}
             </h3>
-            <p className="font-dinText text-lg leading-[1.3] text-[#111111] md:text-xl">
+            <p className="font-dinText text-lg leading-[1.3] text-ink md:text-xl">
               {team.description}
             </p>
           </div>

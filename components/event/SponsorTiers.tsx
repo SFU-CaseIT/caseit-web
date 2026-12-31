@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Text } from "@/components/ui/typography";
+import { Text, textStyles } from "@/components/ui/typography";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 /** `href` (sponsor website) makes the card a link that opens in a new tab. */
 type Sponsor = { name: string; logo: string; href?: string };
@@ -56,7 +57,7 @@ const inKind: Sponsor[] = Array.from({ length: 15 }, () => placeholder);
  * (Figma State=Hover). Renders as a link when the sponsor has an `href`.
  */
 function LogoCard({ sponsor, small = false }: { sponsor: Sponsor; small?: boolean }) {
-  const classes = `group relative flex items-center justify-center rounded-[0.625rem] border border-transparent bg-white transition-[border-color] duration-200 ease-[cubic-bezier(0,0,0.2,1)] hover:border-[#8a8a8a] focus-visible:border-[#8a8a8a] focus-visible:outline-none ${
+  const classes = `group relative flex items-center justify-center rounded-[0.625rem] border border-transparent bg-white transition-[border-color] duration-200 ease-[cubic-bezier(0,0,0.2,1)] hover:border-grey-300 focus-visible:border-grey-300 focus-visible:outline-none ${
     small ? "h-[4.75rem] w-full" : "h-[6.625rem] w-full max-w-[14.375rem]"
   }`;
   const content = (
@@ -95,7 +96,7 @@ function TierShell({ tier, children }: { tier: Tier; children: React.ReactNode }
     <div className="flex h-full gap-[0.9375rem]">
       <span aria-hidden="true" className="w-[5px] shrink-0" style={{ backgroundColor: tier.rule ?? tier.bg }} />
       <article
-        className={`flex-1 p-6 md:p-10 ${tier.dark ? "text-white" : "text-[#111111]"}`}
+        className={`flex-1 p-6 md:p-10 ${tier.dark ? "text-white" : "text-ink"}`}
         style={{ backgroundColor: tier.bg }}
       >
         {children}
@@ -109,7 +110,7 @@ function TierHeading({ tier }: { tier: Tier }) {
     <>
       <LogoCard sponsor={tier.sponsor} />
       <p className="mt-8 font-din text-lg font-medium leading-[1.4]">{tier.label}</p>
-      <h3 className="font-din text-[2.5rem] font-medium leading-[1.3]">{tier.sponsor.name}</h3>
+      <h3 className={textStyles["h1"]}>{tier.sponsor.name}</h3>
     </>
   );
 }
@@ -118,12 +119,9 @@ function TierHeading({ tier }: { tier: Tier }) {
 export default function SponsorTiers() {
   return (
     <section aria-labelledby="event-sponsors-title" className="mx-auto w-[min(calc(100%-var(--layout-gutter)*2),63.375rem)]" data-header-theme="light">
-      <h2
-        className="text-center font-din text-[clamp(2.5rem,4.4vw,3.5rem)] font-medium leading-none text-black"
-        id="event-sponsors-title"
-      >
+      <SectionHeading center className="text-black" id="event-sponsors-title">
         Our sponsors
-      </h2>
+      </SectionHeading>
 
       <div className="mt-12 flex flex-col gap-14 md:mt-[4.5rem]">
         {wideTiers.map((tier) => (

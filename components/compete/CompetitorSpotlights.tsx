@@ -1,4 +1,5 @@
-import { Text } from "@/components/ui/typography";
+import { Text, textStyles } from "@/components/ui/typography";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 type Spotlight = {
   quote: string;
@@ -17,28 +18,25 @@ export default function CompetitorSpotlights() {
       aria-labelledby="competitor-spotlights-title"
       className="mx-auto w-[calc(100%-3rem)] max-w-[64.75rem]"
     >
-      <h2
-        className="text-center font-din text-[clamp(2rem,3.4375vw,2.75rem)] font-medium leading-[1.3] text-white"
-        id="competitor-spotlights-title"
-      >
+      <SectionHeading center className="text-white" id="competitor-spotlights-title">
         Competitor Spotlights
-      </h2>
+      </SectionHeading>
 
       <ul className="mt-10 grid gap-5 md:mt-[3.125rem] lg:grid-cols-3">
         {cards.map((spotlight, index) => (
           <li key={spotlight ? `${spotlight.university}-${spotlight.result}` : index}>
-            <figure className="flex h-full flex-col gap-[1.375rem] rounded-lg bg-white p-5 text-[#111111]">
+            <figure className="flex h-full flex-col gap-[1.375rem] rounded-lg bg-white p-5 text-ink">
               {/* Grey avatar placeholder, as in Figma. */}
               <span
                 aria-hidden="true"
-                className="size-14 shrink-0 rounded-full bg-[#d9d9d9]"
+                className="size-14 shrink-0 rounded-full bg-grey-100"
               />
               {spotlight ? (
                 <>
                   <Text as="blockquote" className="leading-[1.25]">{spotlight.quote}</Text>
                   <figcaption className="flex flex-col gap-[0.3125rem] font-din font-medium leading-none">
-                    <span className="text-[0.9375rem]">{spotlight.university}</span>
-                    <span className="text-[0.8125rem] text-[#333333] md:text-sm">{spotlight.result}</span>
+                    <span className={textStyles["body-sm"]}>{spotlight.university}</span>
+                    <span className={`${textStyles["body-sm"]} text-ink-soft`}>{spotlight.result}</span>
                   </figcaption>
                 </>
               ) : (

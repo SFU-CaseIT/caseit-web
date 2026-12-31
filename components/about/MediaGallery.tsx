@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { textStyles } from "@/components/ui/typography";
 
 const albums = [
   { year: 2026, href: "https://1sfu-my.sharepoint.com/:f:/g/personal/caseit_sfu_ca/IgB_53eTNPc6RbvXhPQTTDocAbWtvMrMuAo22Ip5tANl0Ik?e=Bh07dJ" },
@@ -14,7 +15,7 @@ export default function MediaGallery() {
         <article key={year}>
           <a
             aria-label={`View the ${year} photo album (opens in a new tab)`}
-            className="group relative block aspect-[512/353] overflow-hidden bg-[#111111] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+            className="group relative block aspect-[512/353] overflow-hidden bg-ink text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
             href={href}
             rel="noopener noreferrer"
             target="_blank"
@@ -28,7 +29,7 @@ export default function MediaGallery() {
             />
             <div className="absolute inset-0 bg-black/55 transition-colors duration-200 motion-reduce:transition-none group-hover:bg-black/45 group-focus-visible:bg-black/45" />
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-center">
-              <h3 className="font-din text-[2rem] font-medium md:text-[3.5rem]">{year}</h3>
+              <h3 className={textStyles["display-lg"]}>{year}</h3>
               <p className="font-dinText text-sm md:text-base">View album <span aria-hidden="true">↗</span></p>
             </div>
           </a>

@@ -1,4 +1,5 @@
 import FadeIn from "@/components/ui/FadeIn";
+import { textStyles } from "@/components/ui/typography";
 
 const column =
   "mx-auto w-[calc(100%-3rem)] md:ml-[36%] md:mr-0 md:w-auto md:pr-[var(--layout-gutter)]";
@@ -72,7 +73,7 @@ export function MissionVision() {
   return (
     <div className={`relative z-10 ${column}`} data-header-theme="light">
       <FadeIn className="max-w-[39rem] text-black" inView>
-        <h2 className="font-din text-[2.5rem] font-medium leading-[1.3]">
+        <h2 className={textStyles["h1"]}>
           Mission &amp; Vision
         </h2>
         <p className="mt-5 font-dinText text-xl leading-[1.3] md:mt-[2.0625rem] md:text-2xl">

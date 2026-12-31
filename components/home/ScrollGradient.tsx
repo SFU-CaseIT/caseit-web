@@ -6,11 +6,13 @@ import {
   useRef,
   useState,
   type ReactNode,
+  type RefObject,
 } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export const ScrollGradientSceneContext = createContext(true);
+/** The transition scene element, used as the scroll trigger for scrubbed text reveals. */
+export const ScrollGradientSceneContext = createContext<RefObject<HTMLDivElement | null> | null>(null);
 
 type ScrollGradientProps = {
   hero: ReactNode;
@@ -30,6 +32,7 @@ export default function ScrollGradient({
   const sectionRef = useRef<HTMLDivElement>(null);
   const backgroundRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
+  const transitionSceneRef = useRef<HTMLDivElement>(null);
   const [messageActive, setMessageActive] = useState(false);
   const [heroHidden, setHeroHidden] = useState(false);
 
@@ -141,14 +144,14 @@ export default function ScrollGradient({
             </div>
           </div>
         </div>
-        <div className="pointer-events-none relative h-[130vh]">
+        <div className="pointer-events-none relative h-[130vh]" ref={transitionSceneRef}>
           {/* Increase the bottom offset to release the sentence earlier. */}
           <div className="absolute inset-x-0 top-0 bottom-0">
             <div className="sticky top-[50svh] h-0">
               <div
                 className={`pointer-events-auto -translate-y-1/2 px-6 text-center text-white ${messageActive ? "visible" : "invisible"}`}
               >
-                <ScrollGradientSceneContext.Provider value={messageActive}>
+                <ScrollGradientSceneContext.Provider value={transitionSceneRef}>
                   {transition}
                 </ScrollGradientSceneContext.Provider>
               </div>

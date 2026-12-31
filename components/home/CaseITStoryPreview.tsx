@@ -2,6 +2,8 @@ import type { CSSProperties } from "react";
 import FadeIn from "@/components/ui/FadeIn";
 import PageLink from "@/components/ui/PageLink";
 import RevealImage from "@/components/ui/RevealImage";
+import { textStyles } from "@/components/ui/typography";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 /*
  * Scattered photos. On lg+ they sit beside the pinned text: `size` and `inset`
@@ -62,17 +64,14 @@ export default function CaseITStoryPreview() {
         <div className="mx-auto flex w-full max-w-[41.375rem] flex-col items-center px-6 py-12 text-center lg:sticky lg:top-[calc(50svh-10.625rem)] lg:z-10 lg:py-0">
           <FadeIn inView>
             <div className="flex min-h-[14.25rem] w-full flex-col items-center justify-end">
-              <h2
-                className="font-din text-[clamp(2rem,3.125vw,2.5rem)] font-medium leading-[1.3]"
-                id="caseit-story-title"
-              >
+              <SectionHeading id="caseit-story-title" variant="h1">
                 24 years bridging business and technology
-              </h2>
-              <p className="mt-10 max-w-[30.75rem] font-dinText text-[1.25rem] leading-none">
+              </SectionHeading>
+              <p className={`mt-10 max-w-[30.75rem] ${textStyles["body-md"]}`}>
                 Since 2004, CaseIT has grown from a local SFU competition into a
                 global academic competition.
               </p>
-              <p className="mt-5 max-w-[34.4375rem] font-dinText text-[1.25rem] leading-none">
+              <p className={`mt-5 max-w-[34.4375rem] ${textStyles["body-md"]}`}>
                 Every February, we bring the world&apos;s most capable MIS
                 talents to Vancouver to collaborate, tackle rigorous enterprise
                 challenges, and transform digital strategies during competition

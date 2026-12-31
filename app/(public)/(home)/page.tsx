@@ -3,9 +3,11 @@ import ScrollGradient from "@/components/home/ScrollGradient";
 import StatisticsReveal from "@/components/home/StatisticsReveal";
 import Typerwriter from "@/components/home/Typerwriter";
 import FadeIn from "@/components/ui/FadeIn";
+import { textStyles } from "@/components/ui/typography";
 import WordFadeIn from "@/components/home/WordFadeIn";
 import NetworkDecoration from "@/components/ui/NetworkDecoration";
 import GlobalMap from "@/components/home/GlobalMap";
+import SponsorPreview from "@/components/home/SponsorPreview";
 import CaseITStoryPreview from "@/components/home/CaseITStoryPreview";
 
 const words = [ "CaseIT", "Unparalleled", "Rigorous", "Engaged"] as const;
@@ -62,7 +64,7 @@ export default function Home() {
           <div className="site-container max-w-5xl">
             <Typerwriter words={words} />
             <FadeIn>
-              <p className="mx-auto mt-6 max-w-[50ch] text-center font-dinText text-[1.5rem] font-normal leading-none tracking-[0em] md:mt-8">
+              <p className={`mx-auto mt-6 max-w-[50ch] text-center md:mt-8 ${textStyles["body-lg"]}`}>
                 The World’s Premier International Management Information System
                 Case Competition.
               </p>
@@ -70,7 +72,7 @@ export default function Home() {
           </div>
         }
         transition={
-          <p className="mx-auto max-w-[50ch] font-dinText text-[1.5rem] font-normal leading-[1.3] tracking-[0em]">
+          <p className={`mx-auto max-w-[50ch] ${textStyles["body-lg"]}`}>
             <WordFadeIn text="Every year, 16 university teams come to Vancouver to solve real corporate challenges at CaseIT." />
           </p>
         }
@@ -89,20 +91,18 @@ export default function Home() {
           >
             <div className="site-container flex min-h-[calc(50svh+7rem)] max-w-[90rem] flex-col items-center justify-end pt-12 md:min-h-[calc(50svh+2rem)] md:pt-24">
               <FadeIn inView>
-                <p className="max-w-[50ch] text-center font-dinText text-[1.5rem] font-normal leading-none tracking-[0em] text-black">
+                <p className={`max-w-[50ch] text-center text-black ${textStyles["body-lg"]}`}>
                   We foster industry expertise, cultural diversity and
                   international communities through
                 </p>
               </FadeIn>
               <StatisticsReveal stats={stats} />
             </div>
-            <p
-              className="site-container mt-64 text-center font-din font-medium leading-[1.3] md:mt-72"
-              style={{ fontSize: "clamp(1.75rem, 4vw, 2.5rem)" }}
-            >
+            <p className={`site-container mt-64 text-center md:mt-72 ${textStyles["h1"]}`}>
               <WordFadeIn inView text="CaseIT 2027 will take place February 14 to 19, 2027." />
             </p>
             <GlobalMap className="mx-auto mt-12 h-auto w-full max-w-[82vw] md:mt-16 md:max-w-[60vw]" />
+            <SponsorPreview />
             <CaseITStoryPreview />
           </section>
         }

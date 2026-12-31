@@ -1,5 +1,6 @@
 import Image from "next/image";
 import CtaLink from "@/components/ui/CtaLink";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 /** Figma "Interested in bringing your university to CaseIT?" (541:613). */
 export default function BringYourUniversity() {
@@ -8,12 +9,9 @@ export default function BringYourUniversity() {
       aria-labelledby="bring-university-title"
       className="mx-auto w-[calc(100%-3rem)] max-w-[59.5625rem] text-black"
     >
-      <h2
-        className="font-din text-[clamp(2.25rem,4.375vw,3.5rem)] font-medium leading-[1.286]"
-        id="bring-university-title"
-      >
+      <SectionHeading id="bring-university-title">
         Interested in bringing your university to CaseIT?
-      </h2>
+      </SectionHeading>
 
       <div className="mt-8 flex flex-col gap-8 md:mt-10 md:flex-row md:items-start md:gap-14">
         <Image

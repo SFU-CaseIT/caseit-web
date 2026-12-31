@@ -150,10 +150,9 @@ export default function Header() {
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-20 w-full bg-transparent motion-safe:transition-[translate,color,text-shadow] motion-safe:duration-300 motion-safe:ease-out has-[:focus-visible]:translate-y-0 ${
+      className={`sticky top-0 z-20 w-full bg-transparent motion-safe:transition-[translate,color] motion-safe:duration-300 motion-safe:ease-out has-[:focus-visible]:translate-y-0 ${
         hidden ? "-translate-y-full" : "translate-y-0"
       } ${lightBackground ? "text-black" : "text-white"}`}
-      style={{ textShadow: lightBackground ? "0 1px 2px white" : "0 1px 2px black" }}
     >
       <nav
         aria-label="Main navigation"

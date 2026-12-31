@@ -46,11 +46,11 @@ export default function SponsorCard({
       <Image alt={logo.name} className="object-contain" fill sizes={sizes} src={logo.src} />
     </span>
   ) : (
-    <span className="px-4 text-center font-dinText text-sm text-[#595959]">Sponsor details coming soon.</span>
+    <span className="px-4 text-center font-dinText text-sm text-grey-400">Sponsor details coming soon.</span>
   ));
 
   if (!interactive) {
-    const staticTone = tone === "dark" ? "bg-[#3A3A3A]" : "bg-white";
+    const staticTone = tone === "dark" ? "bg-card-inverse" : "bg-white";
     return (
       <div
         className={`relative flex items-center justify-center rounded-xl border border-transparent ${staticTone} ${className}`.trim()}
@@ -63,8 +63,8 @@ export default function SponsorCard({
 
   const toneClass =
     tone === "dark"
-      ? "bg-[#3A3A3A] hover:border-[#D9D9D9] focus-visible:border-[#D9D9D9] text-[#D9D9D9]"
-      : "bg-white hover:border-[#8A8A8A] focus-visible:border-[#8A8A8A] text-[#8A8A8A]";
+      ? "bg-card-inverse hover:border-grey-100 focus-visible:border-grey-100 text-grey-100"
+      : "bg-white hover:border-grey-300 focus-visible:border-grey-300 text-grey-300";
   const classes = `group relative flex items-center justify-center rounded-xl border border-transparent transition-[border-color] duration-200 ease-[cubic-bezier(0,0,0.2,1)] focus-visible:outline-none ${toneClass} ${className}`.trim();
 
   const content = (

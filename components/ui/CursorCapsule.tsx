@@ -24,7 +24,7 @@ export default function CursorCapsule({ label, position, pressed = false }: Curs
     >
       <span
         className={clsx(
-          "flex h-[2.75rem] w-[10.95rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-[0.7rem] whitespace-nowrap rounded-full bg-[#111111] font-dinText text-[1.2rem] font-normal leading-none text-white transition-[scale] duration-75 ease-out motion-reduce:transition-none",
+          "flex h-[2.75rem] w-[10.95rem] -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-[0.7rem] whitespace-nowrap rounded-full bg-ink font-dinText text-[1.2rem] font-normal leading-none text-white transition-[scale] duration-75 ease-out motion-reduce:transition-none",
           pressed && "scale-[0.85]",
         )}
       >

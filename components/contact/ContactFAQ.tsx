@@ -1,4 +1,5 @@
 import { Text } from "@/components/ui/typography";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 // Copy from Figma "contact-revised" Frame 129 (505:4005).
 const faqs = [
@@ -21,17 +22,14 @@ const faqs = [
 
 export default function ContactFAQ() {
   return (
-    <section aria-labelledby="contact-faq-title" className="text-[#111]">
-      <h2
-        className="font-din text-[2.25rem] font-medium leading-[1.4] lg:text-[3.5rem]"
-        id="contact-faq-title"
-      >
+    <section aria-labelledby="contact-faq-title" className="text-ink">
+      <SectionHeading id="contact-faq-title">
         Frequently Asked Questions
-      </h2>
+      </SectionHeading>
       <ul className="mt-4 flex flex-col gap-5 md:mt-[1.4375rem]">
         {faqs.map((faq) => (
           <li
-            className="flex min-h-[6.25rem] items-stretch border border-l-[6px] border-[#e0d8d8] border-l-[#be3b35] bg-white pl-5 md:pl-[1.625rem]"
+            className="flex min-h-[6.25rem] items-stretch border border-l-[6px] border-pink-200 border-l-[#be3b35] bg-white pl-5 md:pl-[1.625rem]"
             key={faq.question}
           >
             <div className="flex min-w-0 max-w-[45rem] flex-col justify-center gap-[9px] py-5 pr-5 md:py-[1.5625rem]">

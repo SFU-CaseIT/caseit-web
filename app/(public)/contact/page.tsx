@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import FadeIn from "@/components/ui/FadeIn";
 import PinnedHero from "@/components/layout/PinnedHero";
+import PageHero from "@/components/layout/PageHero";
 import ContactFAQ from "@/components/contact/ContactFAQ";
 import ContactForm from "@/components/contact/ContactForm";
 import QuickInfoCard from "@/components/contact/QuickInfoCard";
@@ -16,18 +16,17 @@ export default function Contact() {
     <main className="relative -mt-20 pb-[26rem] md:-mt-24 md:pb-[62rem]">
       {/* Hero — Figma 442:2456 / 442:2457 */}
       <PinnedHero>
-        <section className="site-container max-w-[68.25rem] py-24 text-white">
-          <FadeIn>
-            <h1 className="page-hero-title">
-              Get in Touch with Our Team
-            </h1>
-            <p className="page-hero-description max-w-[46.5rem]">
+        <PageHero
+          description={
+            <>
               Have questions about competing, sponsoring, or attending CaseIT?
               <br />
               Send us a message and the team will get back to you within 48 hours.
-            </p>
-          </FadeIn>
-        </section>
+            </>
+          }
+          descriptionClassName="max-w-[46.5rem]"
+          title="Get in Touch with Our Team"
+        />
       </PinnedHero>
 
       {/* Quick Info + Send a Message — Figma 442:2610 / 442:2597 */}

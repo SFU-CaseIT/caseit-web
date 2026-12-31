@@ -1,11 +1,12 @@
 "use client";
 
 import { useId, type FormEvent } from "react";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const CONTACT_EMAIL = "caseit@sfu.ca";
 
 const fieldClass =
-  "w-full rounded bg-[#d9d9d9] px-[11px] py-2 font-dinText text-sm leading-[1.25] text-black placeholder:text-[#8a8a8a] transition-shadow duration-200 ease-[cubic-bezier(0,0,0.2,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#be3b35]";
+  "w-full rounded bg-grey-100 px-[11px] py-2 font-dinText text-sm leading-[1.25] text-black placeholder:text-grey-300 transition-shadow duration-200 ease-[cubic-bezier(0,0,0.2,1)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#be3b35]";
 
 const labelClass = "font-din text-lg font-medium leading-[1.2] text-white";
 
@@ -32,12 +33,9 @@ export default function ContactForm() {
       aria-labelledby={`${id}-title`}
       className="flex h-full flex-col rounded-2xl bg-[#141414] px-6 pb-6 pt-6 text-white md:px-[2.125rem] md:pb-[1.3125rem] md:pt-[1.5625rem]"
     >
-      <h2
-        className="text-center font-din text-[1.75rem] font-medium leading-[1.2]"
-        id={`${id}-title`}
-      >
+      <SectionHeading center id={`${id}-title`} variant="h3">
         Send a Message
-      </h2>
+      </SectionHeading>
 
       <form className="mt-6 flex flex-1 flex-col md:mt-[1.375rem]" onSubmit={handleSubmit}>
         <div className="grid gap-5 sm:grid-cols-2 sm:gap-x-[0.625rem]">
@@ -86,7 +84,7 @@ export default function ContactForm() {
 
         <div className="mt-6 flex justify-end md:mt-[1.9375rem] md:pr-[0.5625rem]">
           <button
-            className="inline-flex min-h-11 items-center justify-center rounded-[20px] border-[3px] border-black bg-[#be3b35] pb-3 pl-10 pr-[39px] pt-[9px] font-din text-lg font-medium leading-[1.2] text-white transition-colors duration-200 ease-[cubic-bezier(0,0,0.2,1)] hover:bg-[#9c2828] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="inline-flex min-h-11 items-center justify-center rounded-[20px] border-[3px] border-black bg-caseit-red pb-3 pl-10 pr-[39px] pt-[9px] font-din text-lg font-medium leading-[1.2] text-white transition-colors duration-200 ease-[cubic-bezier(0,0,0.2,1)] hover:bg-[#9c2828] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             type="submit"
           >
             Send →

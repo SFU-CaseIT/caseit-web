@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
+import { textStyles } from "@/components/ui/typography";
 
 const EASE_OUT = [0, 0, 0.2, 1] as const;
 
@@ -22,7 +23,7 @@ function TeamHostsCarousel() {
   const hasMore = teamHostSlides.length > 1;
 
   return (
-    <div className="relative aspect-[515/243] w-full overflow-hidden bg-[#d9d9d9] md:w-[44.7%] md:shrink-0">
+    <div className="relative aspect-[515/243] w-full overflow-hidden bg-grey-100 md:w-[44.7%] md:shrink-0">
       <AnimatePresence initial={false} mode="popLayout">
         <motion.div
           key={slide.src}
@@ -60,7 +61,7 @@ export default function WelcomeSection() {
   return (
     <section
       aria-label="Welcome messages"
-      className="bg-[#f3f0f0] py-12 text-[#111111] md:pb-32 md:pt-[5.5rem]"
+      className="bg-pink-100 py-12 text-ink md:pb-32 md:pt-[5.5rem]"
       data-header-theme="light"
     >
       <div className="site-container flex max-w-[68.25rem] flex-col gap-8 md:gap-12">
@@ -73,7 +74,7 @@ export default function WelcomeSection() {
             width={196}
           />
           <div className="max-w-[40rem]">
-            <h2 className="font-din text-[2rem] font-medium leading-none md:text-[2.5rem]">
+            <h2 className={textStyles["h1"]}>
               Welcome from the chair
             </h2>
             <div className="mt-3 space-y-4 font-dinText text-lg leading-[1.3] md:text-xl">
@@ -89,7 +90,7 @@ export default function WelcomeSection() {
         <article className="flex flex-col gap-8 bg-white p-6 sm:p-10 md:flex-row md:items-start md:gap-[2.4375rem] md:p-14">
           <TeamHostsCarousel />
           <div className="max-w-[30.3125rem]">
-            <h2 className="font-din text-[2rem] font-medium leading-none text-black md:text-[2.5rem]">
+            <h2 className={`${textStyles["h1"]} text-black`}>
               Welcome from Team Hosts
             </h2>
             <div className="mt-3 space-y-4 font-dinText text-lg leading-[1.3] md:text-xl">

@@ -70,7 +70,7 @@ export default function Dropdown({ label, links }: DropdownProps) {
       <button
         aria-controls={menuId}
         aria-expanded={isOpen}
-        className="flex cursor-pointer items-center gap-2 py-2 text-xl font-normal leading-none tracking-[0em] [text-shadow:inherit] transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+        className="flex cursor-pointer items-center gap-2 py-2 text-xl font-normal leading-none tracking-[0em] transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
         onClick={() => setIsOpen(true)}
         type="button"
       >
@@ -78,7 +78,7 @@ export default function Dropdown({ label, links }: DropdownProps) {
         <ChevronIcon />
       </button>
       <ul
-        className="nav-dropdown absolute left-0 top-full z-10 flex min-w-max flex-col items-start gap-0 pt-1 text-left text-xl font-normal leading-none tracking-[0em] [text-shadow:inherit] lg:pb-2"
+        className="nav-dropdown absolute left-0 top-full z-10 flex min-w-max flex-col items-start gap-0 pt-1 text-left text-xl font-normal leading-none tracking-[0em] lg:pb-2"
         id={menuId}
       >
         {links.map((link) => (
