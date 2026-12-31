@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import ExternalLinkIcon from "@/components/ui/ExternalLinkIcon";
 
 export type SponsorLogo = {
   name: string;
@@ -70,18 +71,9 @@ export default function SponsorCard({
   const content = (
     <>
       {logoContent}
-      <svg
-        aria-hidden="true"
+      <ExternalLinkIcon
         className="absolute right-[6%] top-[14%] h-[0.6875rem] w-[0.6875rem] -translate-x-0.5 translate-y-0.5 opacity-0 transition-[opacity,transform] duration-200 ease-[cubic-bezier(0,0,0.2,1)] group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
-        fill="none"
-        viewBox="0 0 10.8536 10.8536"
-      >
-        <path
-          d="M0.353553 10.5L10.3536 0.5M10.3536 10.5V0.5H0.353553"
-          stroke="currentColor"
-          strokeLinejoin="round"
-        />
-      </svg>
+      />
     </>
   );
 

@@ -50,7 +50,7 @@ export default function QuickInfoCard() {
         {items.map((item) => (
           <li className="flex max-w-[16rem] flex-col gap-[5px]" key={item.label}>
             <a
-              className="group inline-flex min-h-11 w-fit items-center gap-2 font-din text-lg font-medium leading-[1.2] underline decoration-[0.03em] underline-offset-2 transition-opacity duration-200 ease-[cubic-bezier(0,0,0.2,1)] hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-xl"
+              className="group inline-flex min-h-11 w-fit items-center gap-2 font-din text-xl font-medium leading-[1.2] underline decoration-[0.03em] underline-offset-2 transition-opacity duration-200 ease-[cubic-bezier(0,0,0.2,1)] hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:text-2xl"
               href={item.href}
               {...(item.external ? { rel: "noreferrer", target: "_blank" } : {})}
             >

@@ -1,4 +1,9 @@
+"use client";
+
+import type { PointerEvent } from "react";
+import { useState } from "react";
 import ProfileCard from "@/components/ui/ProfileCard";
+import CursorCapsule from "@/components/ui/CursorCapsule";
 
 // Placeholder until real resume URLs are available.
 const RESUME_HREF = "about:blank";
@@ -13,13 +18,39 @@ const members = [
 ];
 
 export default function HireOurTeam() {
+  const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
+  const [label, setLabel] = useState("Open resume");
+
+  const onMove = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType !== "mouse") return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    setPointer({ x: event.clientX - rect.left, y: event.clientY - rect.top });
+  };
+
   return (
-    <ul className="mt-12 grid gap-6 sm:grid-cols-2 md:mt-[4.5rem] lg:grid-cols-3">
-      {members.map(({ name, role, photo }) => (
-        <li key={name}>
-          <ProfileCard className="h-full" name={name} photoSrc={photo} resumeHref={RESUME_HREF} role={role} />
-        </li>
-      ))}
-    </ul>
+    <div
+      className="relative [@media(pointer:fine)]:cursor-none"
+      onPointerLeave={() => setPointer(null)}
+      onPointerMove={onMove}
+    >
+      <ul className="mt-12 grid gap-6 sm:grid-cols-2 md:mt-[4.5rem] lg:grid-cols-3">
+        {members.map(({ name, role, photo }) => (
+          <li
+            key={name}
+            onPointerEnter={() => setLabel(name === "Request more" ? "Request all resumes" : "Open resume")}
+          >
+            <ProfileCard
+              className="h-full"
+              name={name}
+              photoSrc={photo}
+              resumeHref={RESUME_HREF}
+              role={role}
+              showCursor={false}
+            />
+          </li>
+        ))}
+      </ul>
+      <CursorCapsule label={label} position={pointer} />
+    </div>
   );
 }

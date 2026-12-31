@@ -28,7 +28,9 @@ export default function StickyGradientBackground({
   children,
   gradient = "var(--caseit-gradient)",
   start = "top top",
-  end = "bottom bottom",
+  // Finish the colour scrub earlier in the scroll so each scroll moves further
+  // down the gradient (was "bottom bottom").
+  end = "75% bottom",
   className = "",
   extendedStaticGradient = false,
 }: StickyGradientBackgroundProps) {

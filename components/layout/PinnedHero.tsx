@@ -9,11 +9,17 @@ const FADE_AT = 0.65;
 
 /**
  * Opening scene for the subpages: the hero holds still while the gradient changes
- * colour behind it, then fades out before the page content arrives. The scene is
- * as tall as the homepage's gradient track, so the colours move at the same speed.
+ * colour behind it, then fades out before the page content arrives.
  * Heroes taller than the viewport scroll normally; reduced-motion users get a short, static scene.
  */
-export default function PinnedHero({ children }: { children: ReactNode }) {
+export default function PinnedHero({
+  children,
+  sceneHeightClass = "min-h-[200vh]",
+}: {
+  children: ReactNode;
+  /** Override the scene's scroll length. */
+  sceneHeightClass?: string;
+}) {
   const sceneRef = useRef<HTMLDivElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
   const [fits, setFits] = useState(true);
@@ -52,7 +58,7 @@ export default function PinnedHero({ children }: { children: ReactNode }) {
   return (
     <StickyGradientBackground extendedStaticGradient>
       <div
-        className="min-h-[400vh] motion-reduce:min-h-0 motion-reduce:pb-[50svh]"
+        className={`${sceneHeightClass} motion-reduce:min-h-0 motion-reduce:pb-[50svh]`}
         ref={sceneRef}
       >
         <div className={clsx("z-10", fits ? "sticky top-0 motion-reduce:relative" : "relative")}>

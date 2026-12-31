@@ -1,4 +1,5 @@
 import clsx from "clsx";
+import ExternalLinkIcon from "./ExternalLinkIcon";
 
 type CursorCapsuleProps = {
   label: string;
@@ -29,9 +30,7 @@ export default function CursorCapsule({ label, position, pressed = false }: Curs
         )}
       >
         {label}
-        <svg className="h-[0.65rem] w-[0.7rem] overflow-visible" fill="none" viewBox="181 22 12 11">
-          <path d="M181 33L193 22M193 33V22H181" stroke="currentColor" strokeLinejoin="round" strokeWidth="1.5" />
-        </svg>
+        <ExternalLinkIcon className="h-[0.65rem] w-[0.7rem]" />
       </span>
     </span>
   );

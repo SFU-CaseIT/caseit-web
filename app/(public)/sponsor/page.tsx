@@ -5,6 +5,7 @@ import PinnedHero from "@/components/layout/PinnedHero";
 import CtaLink from "@/components/ui/CtaLink";
 import SponsorshipTiers from "@/components/sponsor/SponsorshipTiers";
 import { SponsorBenefits, SponsorContact, WhySponsor } from "@/components/sponsor/SponsorSections";
+import { sectionGap } from "@/components/ui/spacing";
 
 export const metadata: Metadata = {
   title: "Sponsor",
@@ -20,30 +21,6 @@ export default function SponsorPage() {
           className="relative flex min-h-svh items-center justify-center px-4 py-24 text-white md:px-8 md:py-28"
           data-header-theme="dark"
         >
-          <NetworkDecoration
-            graphics={[
-              {
-                crop: { x: 45, y: 0, width: 50, height: 100 },
-                left: "-18rem",
-                top: "-10rem",
-                width: "100vw",
-                rotation: 80,
-                opacity: 0.85,
-                mobile: { left: "-27rem", top: "8rem", width: "40rem" },
-              },
-              {
-                crop: { x: 0, y: 0, width: 40, height: 100 },
-                left: "80rem",
-                top: "-5rem",
-                width: "100vw",
-                rotation: -75,
-                flipX: true,
-                opacity: 0.85,
-                mobile: { left: "12rem", top: "11rem", width: "40rem" },
-              },
-            ]}
-          />
-
           <div className="relative z-10 mx-auto max-w-[45.625rem] text-center">
             <FadeIn>
               <h1 className="page-hero-title">
@@ -67,17 +44,42 @@ export default function SponsorPage() {
         </section>
       </PinnedHero>
 
+      {/* Outside PinnedHero so the artwork scrolls with the page instead of sticking to the viewport. */}
+      <NetworkDecoration
+        graphics={[
+          {
+            crop: { x: 45, y: 0, width: 50, height: 100 },
+            left: "-18rem",
+            top: "-10rem",
+            width: "100vw",
+            rotation: 80,
+            opacity: 0.85,
+            mobile: { left: "-27rem", top: "8rem", width: "40rem" },
+          },
+          {
+            crop: { x: 0, y: 0, width: 40, height: 100 },
+            left: "80rem",
+            top: "-5rem",
+            width: "100vw",
+            rotation: -75,
+            flipX: true,
+            opacity: 0.85,
+            mobile: { left: "12rem", top: "11rem", width: "40rem" },
+          },
+        ]}
+      />
+
       <SponsorshipTiers />
 
-      <div className="mt-32 md:mt-[13.5rem]">
+      <div className={sectionGap}>
         <WhySponsor />
       </div>
 
-      <div className="mt-24 md:mt-[15rem]">
+      <div className={sectionGap}>
         <SponsorBenefits />
       </div>
 
-      <div className="mt-24 md:mt-[11rem]">
+      <div className={sectionGap}>
         <SponsorContact />
       </div>
     </main>

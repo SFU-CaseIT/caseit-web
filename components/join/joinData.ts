@@ -107,3 +107,4 @@ export const applyCopy = {
 };
 
 export const instagramUrl = "https://www.instagram.com/caseitsfu/?hl=en";
+export const linkedinUrl = "https://www.linkedin.com/company/caseit-mis-case-competition/";

@@ -24,9 +24,11 @@ type ProfileCardProps = {
   /** Resume URL. Without it the card is static (no hover). */
   resumeHref?: string;
   className?: string;
+  /** Render the capsule cursor. Turn off when a parent owns one shared cursor. */
+  showCursor?: boolean;
 };
 
-export default function ProfileCard({ name, role, photoSrc, resumeHref, className }: ProfileCardProps) {
+export default function ProfileCard({ name, role, photoSrc, resumeHref, className, showCursor = true }: ProfileCardProps) {
   const [pointer, setPointer] = useState<{ x: number; y: number } | null>(null);
   const [pressed, setPressed] = useState(false);
 
@@ -92,7 +94,7 @@ export default function ProfileCard({ name, role, photoSrc, resumeHref, classNam
       target="_blank"
     >
       {body}
-      <CursorCapsule label="Open resume" position={pointer} pressed={pressed} />
+      {showCursor && <CursorCapsule label="Open resume" position={pointer} pressed={pressed} />}
     </a>
   );
 }

@@ -32,16 +32,16 @@ export default function JoinPage() {
       <div>
         <PortfoliosSection />
       </div>
-      <div className={sectionGap.default}>
+      <div className={sectionGap}>
         <TestimonialsSection />
       </div>
-      <div className="mt-20 bg-white/90 py-6 md:mt-[6.375rem]">
+      <div className={`bg-white/90 py-6 ${sectionGap}`}>
         <PositionsSection />
       </div>
-      <div className={`bg-white/90 py-6 ${sectionGap.default}`}>
+      <div className={`bg-white/90 py-6 ${sectionGap}`}>
         <EligibilitySection />
       </div>
-      <div className="mt-24 md:mt-[9.25rem]">
+      <div className={sectionGap}>
         <ApplySection />
       </div>
     </main>

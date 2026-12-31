@@ -12,6 +12,7 @@ adding, removing, or renaming a component.
 | [`FadeIn.tsx`](./ui/FadeIn.tsx) | Animated entrance wrapper. `inView` delegates to `ScrubFadeIn`. |
 | [`ScrubFadeIn.tsx`](./ui/ScrubFadeIn.tsx) | Scroll-scrubbed fade/slide-in (GSAP ScrollTrigger), so fast scrolls can't outrun it. |
 | [`SectionHeading.tsx`](./ui/SectionHeading.tsx) | Standard `h2` on the type scale with the scroll-linked reveal. |
+| [`ExternalLinkIcon.tsx`](./ui/ExternalLinkIcon.tsx) | Shared diagonal up-right arrow (external links, sponsor hovers, cursor capsule). |
 | [`spacing.ts`](./ui/spacing.ts) | Shared vertical-rhythm tokens (`sectionGap`). |
 | [`LoadingSpinner.tsx`](./ui/LoadingSpinner.tsx) | Accessible loading indicator with a status label. |
 | [`NetworkDecoration.tsx`](./ui/NetworkDecoration.tsx) | Decorative network artwork. |

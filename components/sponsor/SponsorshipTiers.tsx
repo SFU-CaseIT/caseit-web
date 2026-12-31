@@ -104,7 +104,7 @@ function TitleSponsorSwitcher({ sponsors }: { sponsors: TierSponsor[] }) {
   return (
     <div className="w-full max-w-[19.125rem] self-center md:mr-[5.25rem] md:mt-[2.5625rem] md:shrink-0 md:self-start">
       <div className="relative">
-        <SponsorCard aspectRatio="306 / 147" className="overflow-hidden" interactive={false} logo={current.logo}>
+        <SponsorCard aspectRatio="306 / 147" className="overflow-hidden" logo={current.logo}>
           <AnimatePresence custom={direction} initial={false}>
             <motion.span
               animate="visible"
@@ -249,11 +249,11 @@ export default function SponsorshipTiers() {
               </div>
               <ul className="mt-8 grid max-w-[26.75rem] grid-cols-2 gap-x-[clamp(1rem,3.7vw,2.97rem)] md:ml-2 md:mt-11">
                 {tier.sponsors.length === 0 && (
-                  <li><SponsorCard className="w-full" interactive={false} logo={PLACEHOLDER_LOGO} /></li>
+                  <li><SponsorCard className="w-full" logo={PLACEHOLDER_LOGO} /></li>
                 )}
                 {tier.sponsors.map((sponsor, index) => (
                   <li className="flex flex-col items-center" key={`${tier.name}-${index}`}>
-                    <SponsorCard className="w-full" interactive={false} logo={sponsor.logo} />
+                    <SponsorCard className="w-full" logo={sponsor.logo} />
                     <p className="mt-[1.625rem] font-dinText text-sm leading-none text-black">{sponsor.year} Sponsor</p>
                   </li>
                 ))}
@@ -270,13 +270,12 @@ export default function SponsorshipTiers() {
             </div>
             <ul className="grid w-full grid-cols-2 gap-3 sm:grid-cols-3 md:mr-[0.6875rem] md:mt-[2.625rem] md:max-w-[29.5625rem] md:shrink-0">
               {inKindTier.sponsors.length === 0 && (
-                <li><SponsorCard aspectRatio="150 / 69.5" interactive={false} logo={PLACEHOLDER_LOGO} /></li>
+                <li><SponsorCard aspectRatio="150 / 69.5" logo={PLACEHOLDER_LOGO} /></li>
               )}
               {inKindTier.sponsors.map((sponsor, index) => (
                 <li key={`in-kind-${index}`}>
                   <SponsorCard
                     aspectRatio="150 / 69.5"
-                    interactive={false}
                     logo={sponsor.logo}
                     sizes="(min-width: 768px) 9rem, 40vw"
                   />

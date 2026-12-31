@@ -20,6 +20,9 @@ export default function DragScroller({ children, label, className }: DragScrolle
   const viewportRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{ pointerId: number; startX: number; scrollLeft: number; moved: boolean } | null>(null);
   const suppressClickRef = useRef(false);
+  const momentumRef = useRef(0);
+  const velocityRef = useRef(0);
+  const lastPointRef = useRef<{ x: number; time: number } | null>(null);
   const [edges, setEdges] = useState({ left: false, right: false });
   const [dragging, setDragging] = useState(false);
   const scrollable = edges.left || edges.right;
@@ -39,11 +42,42 @@ export default function DragScroller({ children, label, className }: DragScrolle
     return () => {
       observer.disconnect();
       viewport.removeEventListener("scroll", update);
+      if (momentumRef.current) cancelAnimationFrame(momentumRef.current);
     };
   }, []);
 
+  const stopMomentum = () => {
+    if (momentumRef.current) {
+      cancelAnimationFrame(momentumRef.current);
+      momentumRef.current = 0;
+    }
+  };
+
+  const startMomentum = (viewport: HTMLDivElement, initialVelocity: number) => {
+    if (Math.abs(initialVelocity) < 0.05) return;
+    let velocity = initialVelocity;
+    let last = performance.now();
+    const step = (now: number) => {
+      const dt = Math.min(now - last, 32);
+      last = now;
+      velocity *= Math.pow(0.95, dt / 16);
+      const before = viewport.scrollLeft;
+      viewport.scrollLeft -= velocity * dt;
+      if (viewport.scrollLeft === before) velocity = 0;
+      if (Math.abs(velocity) > 0.02) {
+        momentumRef.current = requestAnimationFrame(step);
+      } else {
+        momentumRef.current = 0;
+      }
+    };
+    momentumRef.current = requestAnimationFrame(step);
+  };
+
   const startDrag = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "touch" || event.button !== 0 || !scrollable) return;
+    stopMomentum();
+    velocityRef.current = 0;
+    lastPointRef.current = null;
     dragRef.current = {
       pointerId: event.pointerId,
       startX: event.clientX,
@@ -70,16 +104,30 @@ export default function DragScroller({ children, label, className }: DragScrolle
     }
     event.preventDefault();
     event.currentTarget.scrollLeft = drag.scrollLeft - distance;
+
+    const now = event.timeStamp;
+    const last = lastPointRef.current;
+    if (last) {
+      const dt = now - last.time;
+      if (dt > 0) velocityRef.current = (event.clientX - last.x) / dt;
+    }
+    lastPointRef.current = { x: event.clientX, time: now };
   };
 
   const endDrag = () => {
-    if (dragRef.current?.moved) {
+    const viewport = viewportRef.current;
+    if (dragRef.current?.moved && viewport) {
       suppressClickRef.current = true;
       window.setTimeout(() => {
         suppressClickRef.current = false;
       });
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        startMomentum(viewport, velocityRef.current);
+      }
     }
     dragRef.current = null;
+    lastPointRef.current = null;
+    velocityRef.current = 0;
     setDragging(false);
   };
 

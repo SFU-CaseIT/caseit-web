@@ -3,7 +3,7 @@ import PageHero from "@/components/layout/PageHero";
 import { sectionGap } from "@/components/ui/spacing";
 import FieldGuide from "@/components/event/FieldGuide";
 import Schedule, { type ScheduleDay } from "@/components/event/Schedule";
-import SponsorTiers from "@/components/event/SponsorTiers";
+// import SponsorTiers from "@/components/event/SponsorTiers";
 import WelcomeSection from "@/components/event/WelcomeSection";
 import PinnedHero from "@/components/layout/PinnedHero";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -35,7 +35,7 @@ export default function Event() {
 
       <WelcomeSection />
 
-      <section aria-labelledby="schedule-title" className="mt-16 scroll-mt-24 md:mt-[7.3125rem]" data-header-theme="light" id="schedule">
+      <section aria-labelledby="schedule-title" className={`scroll-mt-24 ${sectionGap}`} data-header-theme="light" id="schedule">
         <SectionHeading className="site-container max-w-[68.25rem] text-ink" id="schedule-title">
           Schedule
         </SectionHeading>
@@ -46,7 +46,7 @@ export default function Event() {
 
       <section
         aria-labelledby="spirit-title"
-        className="mt-20 min-h-[20rem] bg-pink-100 py-12 md:mt-[16.1875rem] md:min-h-[37.75rem] md:py-16"
+        className={`${sectionGap} min-h-[20rem] bg-pink-100 py-12 md:min-h-[37.75rem] md:py-16`}
         data-header-theme="light"
       >
         <div className="site-container max-w-[68.25rem]">
@@ -69,13 +69,16 @@ export default function Event() {
         </div>
       </section>
 
-      <div className={sectionGap.large}>
+      <div className={`${sectionGap} pb-48 md:pb-[24rem]`}>
         <FieldGuide />
       </div>
 
+      {/* Sponsor section is temporarily disabled while we wait for sponsors. */}
+      {/*
       <div className="mt-24 pb-[clamp(12rem,69.2vw,55.375rem)] md:mt-[30rem]">
         <SponsorTiers />
       </div>
+      */}
     </main>
   );
 }

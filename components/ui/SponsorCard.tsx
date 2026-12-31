@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import Image from "next/image";
 import type { ReactNode } from "react";
+import ExternalLinkIcon from "./ExternalLinkIcon";
 
 /*
  * Figma: components / "Sponsor card" (497:590)
@@ -32,13 +33,10 @@ export default function SponsorCard({ logoSrc, logoAlt, logo, href, color = "def
 
   const inner = (
     <>
-      <Image
-        alt=""
-        aria-hidden="true"
-        className="absolute right-[6.09%] top-[14.15%] h-auto w-[4.7%] min-w-[9px] opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0,0,0.2,1)] group-hover:opacity-100 group-focus-visible:opacity-100"
-        height={11}
-        src={inverse ? "/imgs/ui/sponsor-arrow-white.svg" : "/imgs/ui/sponsor-arrow-grey.svg"}
-        width={11}
+      <ExternalLinkIcon
+        className={`absolute right-[6.09%] top-[14.15%] h-auto w-[4.7%] min-w-[9px] opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0,0,0.2,1)] group-hover:opacity-100 group-focus-visible:opacity-100 ${
+          inverse ? "text-white" : "text-grey-300"
+        }`}
       />
       <span className="relative block aspect-[166/42] w-[72%]">
         {logo ?? (logoSrc ? <Image alt={logoAlt} className="object-contain" fill sizes="(min-width: 768px) 12rem, 40vw" src={logoSrc} /> : <span className="sr-only">{logoAlt}</span>)}

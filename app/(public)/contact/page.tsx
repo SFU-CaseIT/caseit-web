@@ -4,6 +4,7 @@ import PageHero from "@/components/layout/PageHero";
 import ContactFAQ from "@/components/contact/ContactFAQ";
 import ContactForm from "@/components/contact/ContactForm";
 import QuickInfoCard from "@/components/contact/QuickInfoCard";
+import { sectionGap } from "@/components/ui/spacing";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -36,7 +37,7 @@ export default function Contact() {
       </div>
 
       {/* FAQ — Figma 442:2622 / 505:4005 */}
-      <div className="site-container mt-24 max-w-[68.25rem] md:mt-[9.75rem]">
+      <div className={`site-container max-w-[68.25rem] ${sectionGap}`}>
         <ContactFAQ />
       </div>
     </main>

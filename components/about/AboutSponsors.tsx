@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import PageLink from "@/components/ui/PageLink";
+import ExternalLinkIcon from "@/components/ui/ExternalLinkIcon";
 
 type Sponsor = { name: string; logo: string; href?: string };
 
@@ -13,23 +14,10 @@ const sponsors: Sponsor[] = Array.from({ length: 12 }, () => ({
   logo: "/imgs/about/sponsor-placeholder-microsoft.webp",
 }));
 
-function CornerArrow() {
-  return (
-    <svg
-      aria-hidden="true"
-      className="absolute right-[6.09%] top-[14.15%] h-[0.625rem] w-[0.625rem] opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0,0,0.2,1)] group-hover:opacity-100 group-focus-visible:opacity-100"
-      fill="none"
-      viewBox="0 0 10 10"
-    >
-      <path d="M0 10L10 0M10 10V0H0" stroke="#D9D9D9" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function SponsorCard({ sponsor }: { sponsor: Sponsor }) {
   const card = (
     <span className="group relative flex h-full items-center justify-center rounded-xl border border-transparent bg-card-inverse p-6 transition-colors duration-200 ease-[cubic-bezier(0,0,0.2,1)] hover:border-grey-100 md:p-8">
-      <CornerArrow />
+      <ExternalLinkIcon className="absolute right-[6.09%] top-[14.15%] h-[0.625rem] w-[0.625rem] text-grey-100 opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0,0,0.2,1)] group-hover:opacity-100 group-focus-visible:opacity-100" />
       <Image
         alt={sponsor.name}
         className="h-auto w-full max-w-[10.375rem]"

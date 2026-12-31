@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
 
 const places = [
@@ -34,6 +37,12 @@ const MAP_EMBED =
 
 /** Figma "Vancouver Field Guide" (438:2117 → 499:3563) with the map 499:941. */
 export default function FieldGuide() {
+  const [selected, setSelected] = useState<number | null>(null);
+  const selectedPlace = selected === null ? null : places[selected];
+  const mapSrc = selectedPlace
+    ? `https://maps.google.com/maps?q=${encodeURIComponent(selectedPlace.query)}&output=embed`
+    : MAP_EMBED;
+
   return (
     <section
       aria-labelledby="field-guide-title"
@@ -51,29 +60,34 @@ export default function FieldGuide() {
           className="mt-7 flex max-h-[28.125rem] flex-col gap-4 overflow-y-auto pr-2"
           aria-label="Places"
         >
-          {places.map((place) => (
-            <li key={place.name}>
-              <a
-                className="flex min-h-11 items-start gap-4 rounded border border-grey-100 bg-white px-3 py-4 hover:border-redDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-redDark"
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.query)}`}
-                rel="noreferrer"
-                target="_blank"
-              >
-                <span className="relative block aspect-[86/81] w-[5.375rem] shrink-0 overflow-hidden rounded bg-pink-100">
-                  {place.image ? (
-                    <Image alt="" className="object-cover" fill sizes="86px" src={place.image} />
-                  ) : (
-                    <span aria-hidden="true" className="flex h-full items-center justify-center font-din text-3xl text-redDark">●</span>
-                  )}
-                </span>
-                <span className="flex min-w-0 flex-col gap-2">
-                  <span className="font-din text-2xl font-medium leading-none text-ink">{place.name}</span>
-                  <span className="font-dinText text-base leading-[1.3] text-ink">{place.description}</span>
-                  <span className="font-dinText text-sm underline underline-offset-2">Open in Google Maps</span>
-                </span>
-              </a>
-            </li>
-          ))}
+          {places.map((place, index) => {
+            const active = selected === index;
+            return (
+              <li key={place.name}>
+                <button
+                  aria-pressed={active}
+                  className={`flex min-h-11 w-full items-start gap-4 rounded border px-3 py-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-redDark ${
+                    active ? "border-redDark bg-pink-100" : "border-grey-100 bg-white hover:border-redDark"
+                  }`}
+                  onClick={() => setSelected(active ? null : index)}
+                  type="button"
+                >
+                  <span className="relative block aspect-[86/81] w-[5.375rem] shrink-0 overflow-hidden rounded bg-pink-100">
+                    {place.image ? (
+                      <Image alt="" className="object-cover" fill sizes="86px" src={place.image} />
+                    ) : (
+                      <span aria-hidden="true" className="flex h-full items-center justify-center font-din text-3xl text-redDark">●</span>
+                    )}
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-2">
+                    <span className="font-din text-2xl font-medium leading-none text-ink">{place.name}</span>
+                    <span className="font-dinText text-base leading-[1.3] text-ink">{place.description}</span>
+                    <span className="font-dinText text-sm underline underline-offset-2">View on map</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </div>
 
@@ -82,7 +96,7 @@ export default function FieldGuide() {
           <iframe
             className="absolute inset-0 size-full border-0"
             loading="lazy"
-            src={MAP_EMBED}
+            src={mapSrc}
             title="CaseIT Vancouver guide map"
           />
         </div>

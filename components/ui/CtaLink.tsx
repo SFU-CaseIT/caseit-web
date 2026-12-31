@@ -40,6 +40,8 @@ export type CtaLinkProps = {
   /** Built-in icon, or any node (rendered in the icon slot). */
   icon?: CtaIcon | ReactNode;
   className?: string;
+  /** Override the default gap between the icon and label. */
+  gapClassName?: string;
   /** Open in a new tab (external URLs). mailto: links never open a new tab. */
   external?: boolean;
 };
@@ -50,6 +52,7 @@ export default function CtaLink({
   color = "default",
   icon = "network",
   className,
+  gapClassName = "gap-[0.625rem]",
   external,
 }: CtaLinkProps) {
   const content = (
@@ -66,7 +69,8 @@ export default function CtaLink({
   );
 
   const classes = clsx(
-    "inline-flex items-center gap-[0.9375rem] border px-5 py-4 text-left font-dinText text-xl leading-[1.3] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
+    "inline-flex items-center border px-5 py-4 text-left font-dinText text-xl leading-[1.3] transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2",
+    gapClassName,
     COLORS[color],
     className,
   );

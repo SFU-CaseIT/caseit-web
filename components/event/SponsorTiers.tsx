@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Text, textStyles } from "@/components/ui/typography";
 import SectionHeading from "@/components/ui/SectionHeading";
+import ExternalLinkIcon from "@/components/ui/ExternalLinkIcon";
 
 /** `href` (sponsor website) makes the card a link that opens in a new tab. */
 type Sponsor = { name: string; logo: string; href?: string };
@@ -62,14 +63,7 @@ function LogoCard({ sponsor, small = false }: { sponsor: Sponsor; small?: boolea
   }`;
   const content = (
     <>
-      <Image
-        alt=""
-        aria-hidden="true"
-        className="absolute right-[6.09%] top-[14.15%] h-auto w-[0.6875rem] opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0,0,0.2,1)] group-hover:opacity-100 group-focus-visible:opacity-100"
-        height={11}
-        src="/imgs/ui/sponsor-arrow-grey.svg"
-        width={11}
-      />
+      <ExternalLinkIcon className="absolute right-[6.09%] top-[14.15%] h-[0.6875rem] w-[0.6875rem] text-grey-300 opacity-0 transition-opacity duration-200 ease-[cubic-bezier(0,0,0.2,1)] group-hover:opacity-100 group-focus-visible:opacity-100" />
       <Image
         alt={sponsor.name}
         className={`object-cover ${small ? "h-[1.75rem] w-[7.5rem]" : "h-[2.5rem] w-[11.5rem]"}`}

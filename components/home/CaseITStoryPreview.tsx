@@ -85,7 +85,7 @@ export default function CaseITStoryPreview() {
         </div>
         <ScatteredImages className="pb-12" images={imagesAfter} />
       </div>
-      <div aria-hidden="true" className="relative h-[20rem] md:h-[32.25rem]">
+      <div aria-hidden="true" className="relative h-[24rem] md:h-[40rem]">
         <span
           className="absolute inset-x-0 bottom-0 h-[16.25rem]"
           data-header-theme="dark"

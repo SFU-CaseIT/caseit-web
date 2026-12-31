@@ -82,7 +82,9 @@ export default function ScrollGradient({
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "bottom bottom",
+          // Finish the colour scrub earlier in the scroll so each scroll moves
+          // further down the gradient (was "bottom bottom").
+          end: "75% bottom",
           scrub: true,
           onUpdate: (self) => {
             const swapped = self.progress >= 0.1;

@@ -30,13 +30,13 @@ export default function Compete() {
       <div>
         <CompetingInvolves />
       </div>
-      <div className={sectionGap.default}>
+      <div className={sectionGap}>
         <ProcessSteps />
       </div>
-      <div className={`bg-ink py-12 md:py-16 ${sectionGap.large}`} data-header-theme="dark">
+      <div className={`bg-ink py-12 md:py-16 ${sectionGap}`} data-header-theme="dark">
         <CompetitorSpotlights />
       </div>
-      <div className={sectionGap.large}>
+      <div className={sectionGap}>
         <BringYourUniversity />
       </div>
     </main>

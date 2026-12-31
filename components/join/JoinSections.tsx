@@ -8,6 +8,7 @@ import {
   applyCopy,
   eligibility,
   instagramUrl,
+  linkedinUrl,
   portfolios,
   positions,
   testimonials,
@@ -149,9 +150,14 @@ export function ApplySection() {
           {applyCopy.headline}
         </SectionHeading>
         <Text className="w-full max-w-[24rem] text-center leading-[1.3]">{applyCopy.body}</Text>
-        <CtaLink color="inverse" external href={instagramUrl} icon={svgIcons.instagram}>
-          Follow CaseIT
-        </CtaLink>
+        <div className="flex flex-wrap items-center justify-center gap-4">
+          <CtaLink color="inverse" external gapClassName="gap-1.5" href={instagramUrl} icon={svgIcons.instagram}>
+            Follow on Instagram
+          </CtaLink>
+          <CtaLink color="inverse" external gapClassName="gap-1.5" href={linkedinUrl} icon={svgIcons.linkedin}>
+            Follow on LinkedIn
+          </CtaLink>
+        </div>
       </div>
     </section>
   );

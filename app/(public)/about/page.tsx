@@ -4,7 +4,7 @@ import NetworkDecoration from "@/components/ui/NetworkDecoration";
 import FadeIn from "@/components/ui/FadeIn";
 import SectionHeading from "@/components/ui/SectionHeading";
 import AboutIntro, { MissionVision } from "@/components/about/AboutIntro";
-import AboutSponsors from "@/components/about/AboutSponsors";
+// import AboutSponsors from "@/components/about/AboutSponsors";
 import AboutTimeline from "@/components/about/AboutTimeline";
 import CaseitGlobe from "@/components/about/CaseitGlobe";
 import { GlobalCommunityProvider } from "@/components/about/GlobalCommunityContext";
@@ -13,6 +13,7 @@ import PinnedHero from "@/components/layout/PinnedHero";
 import HireOurTeam from "@/components/about/HireOurTeam";
 import MediaGallery from "@/components/about/MediaGallery";
 import OrganizingCommittee from "@/components/about/OrganizingCommittee";
+import { sectionGap } from "@/components/ui/spacing";
 
 export const metadata: Metadata = {
   title: "About",
@@ -46,7 +47,7 @@ const winners: { year: number; name: string; description: string; photo?: string
 export default function About() {
   return (
     <main className="relative -mt-20 overflow-clip pb-[22rem] md:-mt-24 md:pb-[51.625rem]">
-      <PinnedHero>
+      <PinnedHero sceneHeightClass="min-h-[170vh]">
         <AboutIntro />
       </PinnedHero>
       <MissionVision />
@@ -73,7 +74,7 @@ export default function About() {
 
       <section
         aria-labelledby="timeline-title"
-        className="relative z-10 mx-auto mt-32 w-[calc(100%-3rem)] max-w-[81.9rem] text-black md:mt-[21rem]"
+        className={`relative z-10 mx-auto ${sectionGap} w-[calc(100%-3rem)] max-w-[81.9rem] text-black`}
         data-header-theme="light"
       >
         <SectionHeading className="md:pl-1.5" id="timeline-title">
@@ -84,7 +85,7 @@ export default function About() {
 
       <section
         aria-labelledby="past-winners-title"
-        className={`relative z-10 mt-20 text-black md:mt-[12.5rem] ${column}`}
+        className={`relative z-10 text-black ${sectionGap} ${column}`}
         data-header-theme="light"
       >
         <SectionHeading id="past-winners-title">Past Winners</SectionHeading>
@@ -109,7 +110,7 @@ export default function About() {
 
       <section
         aria-labelledby="global-community-title"
-        className="relative z-10 mt-20 bg-ink text-white md:mt-[13rem]"
+        className={`relative z-10 bg-ink text-white ${sectionGap}`}
         data-header-theme="dark"
       >
         <GlobalCommunityProvider>
@@ -142,7 +143,7 @@ export default function About() {
 
       <section
         aria-labelledby="media-gallery-title"
-        className="relative z-10 mx-auto mt-20 w-[calc(100%-3rem)] max-w-[65rem] text-black md:mt-[15rem]"
+        className={`relative z-10 mx-auto ${sectionGap} w-[calc(100%-3rem)] max-w-[65rem] text-black`}
         data-header-theme="light"
       >
         <SectionHeading center id="media-gallery-title">
@@ -153,7 +154,7 @@ export default function About() {
 
       <section
         aria-labelledby="committee-title"
-        className="relative z-10 mx-auto mt-24 w-[calc(100%-3rem)] max-w-[65.34375rem] text-black md:mt-[17.8rem]"
+        className={`relative z-10 mx-auto ${sectionGap} w-[calc(100%-3rem)] max-w-[65.34375rem] text-black`}
         data-header-theme="light"
       >
         <SectionHeading center id="committee-title">
@@ -164,7 +165,7 @@ export default function About() {
 
       <section
         aria-labelledby="hire-title"
-        className="relative z-10 mx-auto mt-24 w-[calc(100%-3rem)] max-w-[55.75rem] text-black md:mt-[17.5rem]"
+        className={`relative z-10 mx-auto ${sectionGap} w-[calc(100%-3rem)] max-w-[55.75rem] text-black`}
         data-header-theme="light"
       >
         <SectionHeading center id="hire-title">
@@ -172,9 +173,11 @@ export default function About() {
         </SectionHeading>
         <HireOurTeam />
       </section>
+      {/* Sponsor section is temporarily disabled while we wait for sponsors. */}
+      {/*
       <section
         aria-labelledby="sponsors-title"
-        className="relative z-10 mx-auto mt-24 w-[calc(100%-3rem)] max-w-[64.0625rem] text-black md:mt-[23rem]"
+        className={`relative z-10 mx-auto ${sectionGap} w-[calc(100%-3rem)] max-w-[64.0625rem] text-black`}
         data-header-theme="light"
       >
         <SectionHeading center id="sponsors-title">
@@ -182,6 +185,7 @@ export default function About() {
         </SectionHeading>
         <AboutSponsors />
       </section>
+      */}
 
 
 
