@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
-import { headingGap } from "@/components/ui/spacing";
+import { contentGapLg, headingGap } from "@/components/ui/spacing";
 import { textStyles } from "@/components/ui/typography";
 
 const EASE_OUT = [0, 0, 0.2, 1] as const;
@@ -148,7 +148,7 @@ function CommitteeImage({
 
 export default function OrganizingCommittee() {
   return (
-    <div className={`${headingGap} flex flex-col gap-12`}>
+    <div className={`${headingGap} flex flex-col ${contentGapLg}`}>
       <CommitteeImage
         label="Organizing Committee"
         photos={[committeePhoto, ...teams.map((team) => team.photo)]}

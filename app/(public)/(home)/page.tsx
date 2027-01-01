@@ -4,6 +4,7 @@ import StatisticsReveal from "@/components/home/StatisticsReveal";
 import Typerwriter from "@/components/home/Typerwriter";
 import FadeIn from "@/components/ui/FadeIn";
 import { textStyles } from "@/components/ui/typography";
+import { headingGap, sectionGap } from "@/components/ui/spacing";
 import WordFadeIn from "@/components/home/WordFadeIn";
 import NetworkDecoration from "@/components/ui/NetworkDecoration";
 import GlobalMap from "@/components/home/GlobalMap";
@@ -79,7 +80,7 @@ export default function Home() {
         content={
           <section
             aria-label="CaseIT at a glance"
-            className="mt-48 w-full text-black md:mt-64"
+            className={`${sectionGap} w-full text-black`}
             data-header-theme="light"
             style={{
               minHeight: "calc(100svh + 10rem)",
@@ -98,10 +99,10 @@ export default function Home() {
               </FadeIn>
               <StatisticsReveal stats={stats} />
             </div>
-            <p className={`site-container mt-64 text-center md:mt-72 ${textStyles["h1"]}`}>
+            <p className={`site-container ${sectionGap} text-center ${textStyles["h1"]}`}>
               <WordFadeIn inView text="CaseIT 2027 will take place February 14 to 19, 2027." />
             </p>
-            <GlobalMap className="mx-auto mt-12 h-auto w-full max-w-[82vw] md:mt-16 md:max-w-[60vw]" />
+            <GlobalMap className={`mx-auto ${headingGap} h-auto w-full max-w-[82vw] md:max-w-[60vw]`} />
             {/* Sponsor section is temporarily disabled while we wait for sponsors. */}
             {/* <SponsorPreview /> */}
             <CaseITStoryPreview />

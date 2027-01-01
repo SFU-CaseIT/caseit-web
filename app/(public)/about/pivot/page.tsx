@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import NetworkDecoration from "@/components/ui/NetworkDecoration";
 import AboutIntro from "@/components/about/AboutIntro";
 import PinnedHero from "@/components/layout/PinnedHero";
+import { pageBottomGap } from "@/components/ui/spacing";
 
 export const metadata: Metadata = {
   title: "About PIVOT",
@@ -38,7 +39,7 @@ const pivotGradients = `
 
 export default function AboutPivot() {
   return (
-    <main className="pivot-page relative -mt-20 overflow-clip pb-[24rem] md:-mt-24 md:pb-[56.125rem]">
+    <main className={`pivot-page relative -mt-20 overflow-clip md:-mt-24 ${pageBottomGap}`}>
       <style>{pivotGradients}</style>
       <PinnedHero>
         <AboutIntro variant="pivot" />

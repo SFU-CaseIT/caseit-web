@@ -2,7 +2,7 @@
 
 import { useId, type FormEvent } from "react";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { headingGap } from "@/components/ui/spacing";
+import { contentGap, headingGap } from "@/components/ui/spacing";
 
 const CONTACT_EMAIL = "caseit@sfu.ca";
 
@@ -39,7 +39,7 @@ export default function ContactForm() {
       </SectionHeading>
 
       <form className={`${headingGap} flex flex-1 flex-col`} onSubmit={handleSubmit}>
-        <div className="grid gap-5 sm:grid-cols-2 sm:gap-x-[0.625rem]">
+        <div className={`grid ${contentGap} sm:grid-cols-2 sm:gap-x-[0.625rem]`}>
           <div className="flex flex-col gap-2">
             <label className={labelClass} htmlFor={`${id}-name`}>
               Name

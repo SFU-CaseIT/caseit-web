@@ -13,7 +13,7 @@ import PinnedHero from "@/components/layout/PinnedHero";
 import HireOurTeam from "@/components/about/HireOurTeam";
 import MediaGallery from "@/components/about/MediaGallery";
 import OrganizingCommittee from "@/components/about/OrganizingCommittee";
-import { headingGap, heroGap, pageBottomGap, sectionGap } from "@/components/ui/spacing";
+import { contentGap, headingGap, heroGap, pageBottomGap, sectionGap } from "@/components/ui/spacing";
 
 export const metadata: Metadata = {
   title: "About",
@@ -47,7 +47,7 @@ const winners: { year: number; name: string; description: string; photo?: string
 export default function About() {
   return (
     <main className={`relative -mt-20 overflow-clip md:-mt-24 ${pageBottomGap}`}>
-      <PinnedHero sceneHeightClass="min-h-[250vh]">
+      <PinnedHero sceneHeightClass="min-h-[150vh]">
         <AboutIntro />
       </PinnedHero>
       <MissionVision />
@@ -90,7 +90,7 @@ export default function About() {
       >
         <SectionHeading id="past-winners-title">Past Winners</SectionHeading>
 
-        <ul className={`${headingGap} grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-9`}>
+        <ul className={`${headingGap} grid ${contentGap} sm:grid-cols-2 lg:grid-cols-3 lg:gap-9`}>
           {winners.map((winner) => (
             <li className="rounded-lg border border-black p-6" key={winner.year}>
               <span className="font-din text-2xl font-medium text-redDark">{winner.year}</span>

@@ -28,9 +28,9 @@ export default function StickyGradientBackground({
   children,
   gradient = "var(--caseit-gradient)",
   start = "top top",
-  // Finish the colour scrub earlier in the scroll so each scroll moves further
-  // down the gradient (was "bottom bottom").
-  end = "75% bottom",
+  // Tuned for the shorter PinnedHero scene so the colour scrub still spans most
+  // of the hero scroll before the content arrives.
+  end = "bottom center",
   className = "",
   extendedStaticGradient = false,
 }: StickyGradientBackgroundProps) {

@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, useState } from "react";
 import Countdown from "@/components/home/Countdown";
+import { headingGap } from "@/components/ui/spacing";
 
 type Statistic = {
   label: string;
@@ -61,7 +62,7 @@ export default function StatisticsReveal({ stats }: { stats: Statistic[] }) {
   }, []);
 
   return (
-    <div ref={ref} className="mt-16 grid w-full grid-cols-2 items-center justify-items-center gap-x-4 gap-y-10 md:flex md:flex-row md:justify-center md:gap-4">
+    <div ref={ref} className={`${headingGap} grid w-full grid-cols-2 items-center justify-items-center gap-x-4 gap-y-10 md:flex md:flex-row md:justify-center md:gap-4`}>
       <Connector progress={progress} edge />
       {stats.map((stat, index) => (
         <div className="flex items-center gap-4 md:gap-4" key={stat.label}>

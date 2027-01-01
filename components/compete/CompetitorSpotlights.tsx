@@ -1,6 +1,6 @@
 import { Text, textStyles } from "@/components/ui/typography";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { headingGap } from "@/components/ui/spacing";
+import { contentGap, headingGap } from "@/components/ui/spacing";
 
 type Spotlight = {
   quote: string;
@@ -23,7 +23,7 @@ export default function CompetitorSpotlights() {
         Competitor Spotlights
       </SectionHeading>
 
-      <ul className={`${headingGap} grid gap-5 lg:grid-cols-3`}>
+      <ul className={`${headingGap} grid ${contentGap} lg:grid-cols-3`}>
         {cards.map((spotlight, index) => (
           <li key={spotlight ? `${spotlight.university}-${spotlight.result}` : index}>
             <figure className="flex h-full flex-col gap-[1.375rem] rounded-lg bg-white p-5 text-ink">

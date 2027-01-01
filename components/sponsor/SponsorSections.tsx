@@ -4,7 +4,7 @@ import NetworkDecoration from "@/components/ui/NetworkDecoration";
 import CtaLink from "@/components/ui/CtaLink";
 import { textStyles } from "@/components/ui/typography";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { headingGap } from "@/components/ui/spacing";
+import { contentGapLg, headingGap } from "@/components/ui/spacing";
 
 const sectionTitle = textStyles["display-lg"];
 
@@ -111,7 +111,7 @@ export function SponsorContact() {
       <SectionHeading id="sponsor-contact-title">
         Let’s talk about your benefits
       </SectionHeading>
-      <div className={`${headingGap} flex flex-col gap-8 sm:flex-row sm:items-start sm:gap-14`}>
+      <div className={`${headingGap} flex flex-col ${contentGapLg} sm:flex-row sm:items-start sm:gap-14`}>
         <Image
           alt="Jessie Lin, Vice Chair of Operations"
           className="h-[8.9375rem] w-[8.9375rem] shrink-0 rounded-full object-cover"

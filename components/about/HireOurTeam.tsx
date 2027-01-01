@@ -4,7 +4,7 @@ import type { PointerEvent } from "react";
 import { useState } from "react";
 import ProfileCard from "@/components/ui/ProfileCard";
 import CursorCapsule from "@/components/ui/CursorCapsule";
-import { headingGap } from "@/components/ui/spacing";
+import { contentGap, headingGap } from "@/components/ui/spacing";
 
 // Placeholder until real resume URLs are available.
 const RESUME_HREF = "about:blank";
@@ -34,7 +34,7 @@ export default function HireOurTeam() {
       onPointerLeave={() => setPointer(null)}
       onPointerMove={onMove}
     >
-      <ul className={`${headingGap} grid gap-6 sm:grid-cols-2 lg:grid-cols-3`}>
+      <ul className={`${headingGap} grid ${contentGap} sm:grid-cols-2 lg:grid-cols-3`}>
         {members.map(({ name, role, photo }) => (
           <li
             key={name}
