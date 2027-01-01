@@ -1,67 +1,53 @@
 # CaseIT component catalog
 
-This is an inventory of the reusable React components currently defined under
-`components/`. Update it when adding, removing, or renaming a component.
+Components used by one page live in that page's folder. Components shared across
+pages live in `ui/`, and the site shell lives in `layout/`. Update this list when
+adding, removing, or renaming a component.
 
-## Shared components
+## `ui/` (shared)
 
-| File | Components | Purpose |
-| --- | --- | --- |
-| [`Carousel.tsx`](./Carousel.tsx) | `Carousel` | Draggable, automatically scrolling carousel for child elements. |
-| [`CaseItCountdown.tsx`](./CaseItCountdown.tsx) | `CaseItCountdown` | Countdown to a CaseIT event in a selected time zone. |
-| [`ClarityAnalytics.tsx`](./ClarityAnalytics.tsx) | `ClarityAnalytics` | Consent UI and opt-in Microsoft Clarity analytics. |
-| [`LoadingSpinner.tsx`](./LoadingSpinner.tsx) | `LoadingSpinner` | Accessible, reusable loading indicator with a status label. |
-| [`GetInvolvedCard.tsx`](./GetInvolvedCard.tsx) | `GetInvolvedCard` | Quote/profile card for an executive or participant. |
-| [`HeroSection.tsx`](./HeroSection.tsx) | `HeroSection` | Animated home-page hero image layout. |
-| [`HistoryCard.tsx`](./HistoryCard.tsx) | `CompetitionCard` | Competition history card with winner information. |
-| [`ImgButton.tsx`](./ImgButton.tsx) | `ImgButton` | Image card linked to a page, with an overlaid label. |
-| [`buttons.tsx`](./buttons.tsx) | `ActionButton`, `ImgButton`, `RoundedButton`, `SquareButton`, `PivotButton`, `ArrowButton` | Native action button, link button styles, and a scroll-to-top control. |
-| [`faq.tsx`](./faq.tsx) | `DesktopFAQ`, `MobileFAQ` | Expandable desktop FAQ and static mobile FAQ presentation. |
-| [`footer.tsx`](./footer.tsx) | `Footer` | Site footer, navigation links, social links, and acknowledgements. |
-| [`img.tsx`](./img.tsx) | `BgImgCenter`, `BgImgLeft`, `ImgLeft`, `ImgRight`, `IconImg` | Background image sections, paired image layouts, and icon/text layout. |
-| [`imgRibbons.tsx`](./imgRibbons.tsx) | `ImgRibbonLeft`, `ImgRibbonRight` | Responsive image-and-content ribbons with optional hover images. |
-| [`stats.tsx`](./stats.tsx) | `StatCard` | Large numeric statistic with a label. |
-| [`subpageBanner.tsx`](./subpageBanner.tsx) | `SubpageBanner`, `DiscoverITBanner` | Active subpage link and DiscoverIT section navigation. |
-| [`TextBox.tsx`](./TextBox.tsx) | `TextBox` | Labeled, reusable native text input. |
-| [`text.tsx`](./text.tsx) | `TextDot`, `OCText`, `RecapText`, `WinnersText`, `BoldedText`, `NewLineText` | Reusable text treatments for profiles, recaps, winners, and formatted content. |
-| [`TawkTo.tsx`](./TawkTo.tsx) | `TawkTo` | Lazy-loaded Tawk.to chat integration. |
+| File | Purpose |
+| --- | --- |
+| [`CtaLink.tsx`](./ui/CtaLink.tsx) | Outline CTA button: `default`, `inverse` or `accent` colours, with a network, email or custom icon. |
+| [`FadeIn.tsx`](./ui/FadeIn.tsx) | Animated entrance wrapper. `inView` delegates to `ScrubFadeIn`. |
+| [`ScrubFadeIn.tsx`](./ui/ScrubFadeIn.tsx) | Scroll-scrubbed fade/slide-in (GSAP ScrollTrigger), so fast scrolls can't outrun it. |
+| [`SectionHeading.tsx`](./ui/SectionHeading.tsx) | Standard `h2` on the type scale with the scroll-linked reveal. |
+| [`ExternalLinkIcon.tsx`](./ui/ExternalLinkIcon.tsx) | Shared diagonal up-right arrow (external links, sponsor hovers, cursor capsule). |
+| [`spacing.ts`](./ui/spacing.ts) | Shared vertical-rhythm tokens (`sectionGap`). |
+| [`LoadingSpinner.tsx`](./ui/LoadingSpinner.tsx) | Accessible loading indicator with a status label. |
+| [`NetworkDecoration.tsx`](./ui/NetworkDecoration.tsx) | Decorative network artwork. |
+| [`RevealImage.tsx`](./ui/RevealImage.tsx) | Image (or grey placeholder) whose gradient cover slides away on first view, with optional parallax. |
+| [`DragScroller.tsx`](./ui/DragScroller.tsx) | Draggable, keyboard-scrollable row with edge fades. |
+| [`PageLink.tsx`](./ui/PageLink.tsx) | Text link to another page. |
+| [`ProfileCard.tsx`](./ui/ProfileCard.tsx) | Person card; with a resume link it shows the "Open resume" cursor. |
+| [`CursorCapsule.tsx`](./ui/CursorCapsule.tsx) | Labelled capsule that follows the pointer in place of the cursor. |
+| [`ScheduleDay.tsx`](./ui/ScheduleDay.tsx) | 2:3 day card listing each event. |
+| [`SponsorCard.tsx`](./ui/SponsorCard.tsx) | Sponsor logo card. |
+| [`OcImageCarousel.tsx`](./ui/OcImageCarousel.tsx) | Organizing committee image carousel (components preview). |
+| [`cards.tsx`](./ui/cards.tsx), [`sections.tsx`](./ui/sections.tsx), [`typography.tsx`](./ui/typography.tsx) | Card, section and text building blocks. |
+| [`useDismissOnOutsideClick.ts`](./ui/useDismissOnOutsideClick.ts) | Closes menus on outside click. |
+| [`tokens.ts`](./ui/tokens.ts) | Design tokens. |
 
-## Navigation
+## `layout/` (site shell)
 
-| File | Components | Purpose |
-| --- | --- | --- |
-| [`navigation/nav.tsx`](./navigation/nav.tsx) | `NavBar` | Responsive site header and main navigation. |
-| [`navigation/NavList.tsx`](./navigation/NavList.tsx) | `NavList` | Desktop navigation list with hover submenus. |
-| [`navigation/NavListMobile.tsx`](./navigation/NavListMobile.tsx) | `NavListMobile` | Mobile navigation list with tap-to-open submenus. |
+| File | Purpose |
+| --- | --- |
+| [`Header.tsx`](./layout/Header.tsx), [`Dropdown.tsx`](./layout/Dropdown.tsx) | Site header and navigation dropdowns. |
+| [`MobileMenu.tsx`](./layout/MobileMenu.tsx) | Small-screen menu, including cookie settings. |
+| [`Footer.tsx`](./layout/Footer.tsx) | Site footer. |
+| [`PinnedHero.tsx`](./layout/PinnedHero.tsx), [`StickyGradientBackground.tsx`](./layout/StickyGradientBackground.tsx) | Subpage hero over the long gradient. |
+| [`PageHero.tsx`](./layout/PageHero.tsx) | Shared subpage hero: title + description using `page-hero-title` / `page-hero-description`. |
+| [`ClarityAnalytics.tsx`](./layout/ClarityAnalytics.tsx) | Cookie consent and opt-in Microsoft Clarity. Needs `NEXT_PUBLIC_CLARITY_PROJECT_ID` to track. |
 
-## Page-focused components
+## Page folders
 
-| File | Components | Purpose |
-| --- | --- | --- |
-| [`pages/DisivionTable.tsx`](./pages/DisivionTable.tsx) | `DivisionTable` (default export) | Competition division draw or winner table. |
-| [`pages/discoverITItems.tsx`](./pages/discoverITItems.tsx) | `Bento`, `BentoText`, `TourBento`, `CaptureITBanner`, `CaptureITCard`, `CaptureITPosts`, `OverviewMap` | DiscoverIT content cards, banners, posts, and map embed. |
-| [`pages/mediaItems.tsx`](./pages/mediaItems.tsx) | `GalleryCards` | Linked media gallery card. |
-| [`pages/recapItems.tsx`](./pages/recapItems.tsx) | `RecapCards` | Image card for event recap content. |
-| [`pages/sponsorItems.tsx`](./pages/sponsorItems.tsx) | `SponsorTiles`, `SponsorShowcaseRibbons`, `DiamondSponsor`, `SilverSponsor`, `TechSponsor`, `MobileButtons`, `SponsorBanner`, `SponsorOverviewRibbonText`, `SponsorOpCards` | Sponsor logos, showcase layouts, sponsor navigation, and opportunity cards. |
-
-## 2025 components
-
-| File | Components | Purpose |
-| --- | --- | --- |
-| [`2025components/CaseItEvent.tsx`](./2025components/CaseItEvent.tsx) | `CaseItEvent` | Event schedule/timeline from the 2025 content data. |
-| [`2025components/results.tsx`](./2025components/results.tsx) | `Results` | Responsive competition result images. |
-| [`2025components/Stats.tsx`](./2025components/Stats.tsx) | `Stats` | “2x” statistic with a title. |
-
-## Admin components
-
-| File | Components | Purpose |
-| --- | --- | --- |
-| [`admin/SignInSubmitButton.tsx`](./admin/SignInSubmitButton.tsx) | `SignInSubmitButton` | Login submit button that switches to a pending spinner during form submission. |
-| [`admin/AdminWorkbookEditor.tsx`](./admin/AdminWorkbookEditor.tsx) | `AdminWorkbookEditor` (default export) | Admin workbook import, editing, and export interface. |
-
-## Replicants and consolidation notes
-
-- **Confirmed duplicate:** `ImgButton` is defined in both [`ImgButton.tsx`](./ImgButton.tsx) and [`buttons.tsx`](./buttons.tsx). They serve the same image-link-card role but have different sizing/layout behavior and accepted image types. Prefer one canonical implementation and migrate its call sites before deleting either.
-- **Related navigation variants:** `NavList` and `NavListMobile` render the same link data for desktop and mobile, but their hover/tap interaction differs. They are parallel implementations rather than exact duplicates; consider sharing their data/types and link rendering if the navigation is next to be refactored.
-- **Related statistics:** `StatCard` and `Stats` both present statistics, but `Stats` is fixed to “2x” while `StatCard` accepts a number and label. They are related, not currently interchangeable duplicates.
-- **Related image cards:** `CompetitionCard`, `GetInvolvedCard`, `GalleryCards`, and `RecapCards` all combine imagery with supporting text, but have distinct content and layouts. No direct duplication established from the current implementations.
+| Folder | Contents |
+| --- | --- |
+| [`home/`](./home) | Headline, statistics, scroll gradient, world map, sponsor preview, story preview. |
+| [`about/`](./about) | Intro, timeline, globe, organizing committee, hire our team, media gallery, sponsors. |
+| [`compete/`](./compete) | What competing involves, process, spotlights, bring your university. |
+| [`event/`](./event) | Welcome, schedule, field guide, sponsor tiers. |
+| [`join/`](./join) | Join page sections and data. |
+| [`sponsor/`](./sponsor) | Sponsor page sections, tiers and cards. |
+| [`contact/`](./contact) | Form, FAQ, quick info cards. |
+| [`admin/`](./admin) | Workbook editor, notifications, sign-in controls, text input. |

@@ -1,0 +1,47 @@
+.decoration {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.graphic {
+  position: absolute;
+  left: var(--left);
+  top: var(--top);
+  width: calc(var(--width) * var(--frame-width));
+  aspect-ratio: var(--frame-aspect);
+  overflow: hidden;
+}
+
+.source {
+  position: absolute;
+  width: var(--width);
+  left: calc(var(--width) * var(--source-left) * -1);
+  top: calc(var(--width) * var(--source-top) * -1);
+  aspect-ratio: 1592 / 913;
+  transform: rotate(var(--rotation));
+  transform-origin: top left;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  transform-origin: center;
+}
+
+@media (min-width: 48rem) {
+  .graphic {
+    left: var(--desktop-left);
+    top: var(--desktop-top);
+    width: calc(var(--desktop-width) * var(--desktop-frame-width));
+    aspect-ratio: var(--desktop-frame-aspect);
+  }
+
+  .source {
+    width: var(--desktop-width);
+    left: calc(var(--desktop-width) * var(--desktop-source-left) * -1);
+    top: calc(var(--desktop-width) * var(--desktop-source-top) * -1);
+    transform: rotate(var(--desktop-rotation));
+  }
+}

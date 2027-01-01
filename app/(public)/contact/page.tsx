@@ -1,72 +1,48 @@
-import { Metadata } from "next";
-import Link from "next/link";
-import { DesktopFAQ, MobileFAQ } from "@/components/faq";
-import { contactText } from "@/content/contact_content";
-import { BgImgCenter } from "@/components/img";
+import type { Metadata } from "next";
+import PinnedHero from "@/components/layout/PinnedHero";
+import PageHero from "@/components/layout/PageHero";
+import ContactFAQ from "@/components/contact/ContactFAQ";
+import ContactForm from "@/components/contact/ContactForm";
+import QuickInfoCard from "@/components/contact/QuickInfoCard";
+import { heroGap, pageBottomGap } from "@/components/ui/spacing";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Learn more about our company and team.",
+  description:
+    "Contact the CaseIT team with questions about the competition, participation, or sponsorship.",
 };
 
 export default function Contact() {
   return (
-    <div className="pb-[10vh]">
-      {/* ---MAIN BANNER---  */}
-      <section>
-        <BgImgCenter>
-          <div className="text-header1">{contactText.header1}</div>
-          {/* Question box */}
-          <div className="py-[3vh]">
-            <div className="bg-white text-center max-w-[80vw] md:max-w-[45vw] border rounded-xl pt-4 border-redDark">
-              <div className="text-header2 text-red">
-                {contactText.header3Red}
-              </div>
-              <p className="pb-[2vh] px-[5vw]">{contactText.paragraph}</p>
-              <hr className="border-redDark" />
-              <div className="py-4 font-bold text-paragraph md:text-[18px]">
-                <Link href="mailto:caseit@sfu.ca">{contactText.email}</Link>
-              </div>
-            </div>
-          </div>
-        </BgImgCenter>
-      </section>
+    <main className={`relative -mt-20 md:-mt-24 ${pageBottomGap}`}>
+      {/* Hero — Figma 442:2456 / 442:2457 */}
+      <PinnedHero>
+        <PageHero
+          description={
+            <>
+              Have questions about competing, sponsoring, or attending CaseIT?
+              <br />
+              Send us a message and the team will get back to you within 48 hours.
+            </>
+          }
+          descriptionClassName="max-w-[46.5rem]"
+          title="Get in Touch with Our Team"
+        />
+      </PinnedHero>
 
-      {/* DESKTOP  */}
-      <section className="hidden md:flex items-center justify-start flex-col ">
-        <div className=" min-w-[80vw]">
-          <div className="text-header2 justify-start ">
-            {" "}
-            {contactText.header2}
-          </div>
+      {/* Quick Info + Send a Message — Figma 442:2610 / 442:2597 */}
+      <div className="site-container grid max-w-[68.25rem] gap-6 lg:grid-cols-[452fr_637fr] lg:gap-[2.5625rem]">
+        <QuickInfoCard />
+        <ContactForm />
+      </div>
 
-          {contactText.faqs.map((faq, index) => (
-            <DesktopFAQ
-              key={index}
-              question={faq.question}
-              answer={faq.answer}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* MOBILE  */}
-      <section className=" flex md:hidden items-center justify-start flex-col ">
-        <div className=" max-w-[80vw]">
-          <div className="text-header3 justify-start mb-5">
-            {" "}
-            {contactText.header2}
-          </div>
-
-          {contactText.faqs.map((faq, index) => (
-            <MobileFAQ
-              key={index}
-              question={faq.question}
-              answer={faq.answer}
-            />
-          ))}
-        </div>
-      </section>
-    </div>
+      {/* FAQ — Figma 442:2622 / 505:4005 */}
+      <div className={`site-container max-w-[68.25rem] ${heroGap}`}>
+        <ContactFAQ />
+      </div>
+    </main>
   );
 }
+
+// Revalidate the statically generated page once a day (ISR).
+export const revalidate = 86400;

@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import FadeIn from "@/components/FadeIn";
+import FadeIn from "@/components/ui/FadeIn";
+import WorkbookSheetDropdown from "@/components/admin/WorkbookSheetDropdown";
 import { useWorkbookList } from "@/components/admin/WorkbookListContext";
+import { useDismissOnOutsideClick } from "@/components/ui/useDismissOnOutsideClick";
 
 function decodeVapidPublicKey(key: string): ArrayBuffer {
   const padding = "=".repeat((4 - (key.length % 4)) % 4);
@@ -25,6 +27,14 @@ async function requestPreferences(body: object, signal?: AbortSignal): Promise<u
   return result;
 }
 
+type SheetSelectionMap = Record<string, string[]>;
+
+function isSheetSelectionMap(value: unknown): value is SheetSelectionMap {
+  return typeof value === "object" && value !== null && !Array.isArray(value)
+    && Object.values(value).every((sheetIds) =>
+      Array.isArray(sheetIds) && sheetIds.every((id: unknown) => typeof id === "string"));
+}
+
 export default function AdminPushNotifications() {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -32,9 +42,16 @@ export default function AdminPushNotifications() {
   const [loading, setLoading] = useState(true);
   const [savedSelected, setSavedSelected] = useState<string[]>([]);
   const [selected, setSelected] = useState<string[]>([]);
+  const [savedSheetSelections, setSavedSheetSelections] = useState<SheetSelectionMap>({});
+  const [sheetSelections, setSheetSelections] = useState<SheetSelectionMap>({});
   const [message, setMessage] = useState("");
   const registration = useRef<ServiceWorkerRegistration | null>(null);
-  const { workbooks, error: workbookError } = useWorkbookList();
+  const preferencesContainer = useRef<HTMLDivElement>(null);
+  const { liveWorkbooks: workbooks, error: workbookError } = useWorkbookList();
+
+  function getSelectedSheetIds(workbookId: string): string[] {
+    return sheetSelections[workbookId] ?? [];
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -60,6 +77,7 @@ export default function AdminPushNotifications() {
       registration.current = current;
       const subscription = await current.pushManager.getSubscription();
       let ids: string[] = [];
+      let sheets: SheetSelectionMap = {};
       if (subscription) {
         const result = await requestPreferences({ action: "read-selections", endpoint: subscription.endpoint }, signal);
         if (!result || typeof result !== "object" || !("selected" in result)
@@ -67,10 +85,16 @@ export default function AdminPushNotifications() {
           throw new Error("The notification preferences response is invalid.");
         }
         ids = result.selected;
+        if (!("sheetSelections" in result) || !isSheetSelectionMap(result.sheetSelections)) {
+          throw new Error("The sheet notification preferences response is invalid.");
+        }
+        sheets = result.sheetSelections;
       }
       if (signal?.aborted) return;
       setSavedSelected(ids);
       setSelected(ids);
+      setSavedSheetSelections(sheets);
+      setSheetSelections(sheets);
       setLoaded(true);
     } catch (error) {
       if (signal?.aborted) return;
@@ -85,19 +109,29 @@ export default function AdminPushNotifications() {
     setOpen(true);
     if (loaded) {
       setSelected(savedSelected);
+      setSheetSelections(savedSheetSelections);
       setMessage("");
     } else if (!loading) {
       void loadPreferences();
     }
   }
 
+  function closePreferences() {
+    setOpen(false);
+  }
+
+  useDismissOnOutsideClick(preferencesContainer, open && !busy, closePreferences);
+
   async function confirm() {
     setBusy(true);
     setMessage("");
     try {
       if (!registration.current) throw new Error("Notifications are not ready. Reopen the menu and try again.");
-      if (!workbooks) throw new Error("The workbook list is not available. Re-fetch and try again.");
+      if (!workbooks) throw new Error("The workbook list is not available. Sync and try again.");
       const currentSelection = selected.filter((id) => workbooks.some((workbook) => workbook.id === id));
+      const currentSheetSelections = Object.fromEntries(currentSelection.map((workbookId) => [
+        workbookId, getSelectedSheetIds(workbookId),
+      ]));
       if (currentSelection.length && Notification.permission !== "granted") {
         const permission = await Notification.requestPermission();
         if (permission !== "granted") throw new Error(permission === "denied"
@@ -112,10 +146,20 @@ export default function AdminPushNotifications() {
         });
       }
       if (subscription) {
-        await requestPreferences({ action: "save", subscription: subscription.toJSON(), workbooks: currentSelection });
+        await requestPreferences({
+          action: "save",
+          subscription: subscription.toJSON(),
+          workbooks: currentSelection,
+          sheetPreferences: currentSelection.map((workbookId) => ({
+            workbookId,
+            sheetIds: currentSheetSelections[workbookId],
+          })),
+        });
       }
       setSavedSelected(currentSelection);
       setSelected(currentSelection);
+      setSavedSheetSelections(currentSheetSelections);
+      setSheetSelections(currentSheetSelections);
       setOpen(false);
     } catch (error) {
       console.error("Could not save notification preferences.", error);
@@ -126,40 +170,45 @@ export default function AdminPushNotifications() {
   }
 
   return (
-    <div className="relative" onKeyDown={(event) => { if (event.key === "Escape" && !busy) setOpen(false); }}>
+    <div ref={preferencesContainer} className="relative" onKeyDown={(event) => { if (event.key === "Escape" && !busy) closePreferences(); }}>
       <button
         aria-expanded={open} aria-controls="notification-preferences"
-        className="inline-flex min-h-11 items-center justify-center rounded-md border border-black/20 bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:border-black/40 hover:bg-black/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
-        onClick={() => { if (open) setOpen(false); else void openPreferences(); }}
+        className="admin-button inline-flex min-h-11 items-center justify-center rounded-md px-4 py-2 text-sm font-semibold"
+        onClick={() => { if (open) closePreferences(); else void openPreferences(); }}
         disabled={busy}
         type="button"
       >Notifications</button>
       {open && (
-        <FadeIn className="absolute left-0 z-30 mt-2 w-56 max-w-[calc(100vw-2rem)] sm:left-auto sm:right-0">
-        <div id="notification-preferences" className="rounded-xl border border-black/10 bg-white p-3 text-center shadow-lg">
-          <p className="text-sm font-semibold text-black">Notify this device about</p>
-          {(loading || busy || (!workbooks && !workbookError)) && <p className="mt-3 text-sm text-black/60" role="status">{busy ? "Saving..." : "Loading..."}</p>}
-          {message && <p className="mt-3 text-sm text-redDark" role="alert">{message}</p>}
-          {workbookError && <p className="mt-3 text-sm text-redDark" role="alert">{workbookError}</p>}
-          {loaded && workbooks && !workbookError && (
-            <>
-              <div className="mt-1 flex max-h-60 flex-col overflow-y-auto">
-                {workbooks.length === 0 && <p className="py-2 text-sm text-black/60">No workbooks available.</p>}
-                {workbooks.map((workbook) => (
-                  <label key={workbook.id} className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border px-2 py-1 text-sm transition-colors ${selected.includes(workbook.id) ? "border-redDark/20 bg-redDark/10 text-redDark" : "border-transparent text-black/70 hover:bg-black/[0.04]"}`}>
-                    <input className="size-5 shrink-0 accent-redDark" type="checkbox" checked={selected.includes(workbook.id)} disabled={busy}
-                      onChange={(event) => setSelected((ids) => event.target.checked
-                        ? [...ids, workbook.id] : ids.filter((id) => id !== workbook.id))} />
-                    <span className="break-words">{workbook.name}</span>
-                  </label>
-                ))}
+        <div className="absolute left-0 z-30 mt-2">
+          <FadeIn className="w-56 max-w-[calc(100vw-2rem)]">
+            {!loaded || (!workbooks && !workbookError) ? (
+              <div className="rounded-xl border border-white/20 bg-neutral-900 p-3 text-sm text-white shadow-lg" role="status">
+                Loading...
               </div>
-              <button className="mt-2 min-h-11 w-full rounded-md bg-redDark px-3 py-1 text-sm font-semibold text-white transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-redDark disabled:opacity-50"
-                disabled={busy} onClick={() => void confirm()} type="button">Confirm</button>
-            </>
-          )}
+            ) : (
+              <WorkbookSheetDropdown
+                busy={busy}
+                error={workbookError}
+                id="notification-preferences"
+                message={message}
+                onConfirm={() => void confirm()}
+                onSheetSelectionChange={(workbookId, sheetIds) => setSheetSelections((selections) => {
+                  const next = { ...selections };
+                  if (sheetIds === undefined) delete next[workbookId];
+                  else next[workbookId] = sheetIds;
+                  return next;
+                })}
+                onWorkbookChange={(workbookId, selected) => setSelected((ids) => selected
+                  ? ids.includes(workbookId) ? ids : [...ids, workbookId]
+                  : ids.filter((id) => id !== workbookId))}
+                selectedWorkbookIds={selected}
+                sheetSelections={sheetSelections}
+                title="Notify this device about"
+                workbooks={workbooks ?? []}
+              />
+            )}
+          </FadeIn>
         </div>
-        </FadeIn>
       )}
     </div>
   );

@@ -2,18 +2,24 @@
 
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { LoadingSpinner } from "@/components/LoadingSpinner";
+import { LoadingSpinner } from "@/components/ui/LoadingSpinner";
 
 const AdminWorkbookEditor = dynamic(() => import("./AdminWorkbookEditor"), {
   ssr: false,
   loading: () => (
     <div className="p-6">
-      <LoadingSpinner label="Preparing workbook editor..." />
+      <LoadingSpinner label="Preparing workbook editor..." light />
     </div>
   ),
 });
 
-export default function AdminWorkbookEditorLoader() {
+export default function AdminWorkbookEditorLoader({
+  userId,
+  viewOnly,
+}: {
+  userId: string;
+  viewOnly: boolean;
+}) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -25,14 +31,14 @@ export default function AdminWorkbookEditorLoader() {
     return (
       <section
         aria-label="CaseIT workbook editor"
-        className="mt-8 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm"
+        className="mt-8 overflow-hidden rounded-2xl border border-white/20 bg-black/20"
       >
         <div className="p-6">
-          <LoadingSpinner label="Preparing workbook editor..." />
+          <LoadingSpinner label="Preparing workbook editor..." light />
         </div>
       </section>
     );
   }
 
-  return <AdminWorkbookEditor />;
+  return <AdminWorkbookEditor userId={userId} viewOnly={viewOnly} />;
 }

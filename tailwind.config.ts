@@ -4,7 +4,6 @@ const config: Config = {
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./content/**/*.{js,ts,jsx,tsx,mdx}",
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "/styles/global.css",
   ],
@@ -13,8 +12,9 @@ const config: Config = {
       animation: { /* ... unchanged ... */ },
       keyframes: { /* ... unchanged ... */ },
       fontFamily: {
-        sans: ["Switzer", "sans-serif"],
-        acid: ["acid", "sans-serif"],
+        sans: ["var(--font-din)", "sans-serif"],
+        din: ["var(--font-din)", "sans-serif"],
+        dinText: ["var(--font-din-text)", "sans-serif"],
       },
       fontSize: { /* ... unchanged ... */ },
 
@@ -41,6 +41,18 @@ const config: Config = {
         Discord: "#7289DA",
         Instagram: "#DD2A7B",
         LinkedIn: "#0077B5",
+
+        // Figma design tokens
+        ink: "#111111",
+        "ink-soft": "#333333",
+        "card-inverse": "#3A3A3A",
+        "pink-100": "#F3F0F0",
+        "pink-200": "#E0D8D8",
+        "grey-100": "#D9D9D9",
+        "grey-300": "#8A8A8A",
+        "grey-400": "#5F5F5F",
+        "caseit-red": "#BE3B35",
+        "caseit-rose": "#D8C7C7",
       },
     },
   },
