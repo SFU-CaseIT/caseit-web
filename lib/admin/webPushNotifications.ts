@@ -11,11 +11,15 @@ export async function readWorkbookNotificationTargets(workbookId: string): Promi
     .select("endpoint").eq("workbook_id", workbookId);
   if (error) throw new Error(`Could not load workbook notification subscriptions: ${error.message}`);
   if (!data.length) return [];
-  const { data: subscriptions, error: subscriptionError } = await client.from("admin_push_subscriptions")
-    .select("endpoint, p256dh, auth").in("endpoint", data.map((row) => row.endpoint));
+  const endpoints = data.map((row) => row.endpoint);
+  const [subscriptionsResult, sheetPreferencesResult] = await Promise.all([
+    client.from("admin_push_subscriptions").select("endpoint, p256dh, auth").in("endpoint", endpoints),
+    client.from("admin_push_workbook_sheets")
+      .select("endpoint, sheet_id").eq("workbook_id", workbookId).in("endpoint", endpoints),
+  ]);
+  const { data: subscriptions, error: subscriptionError } = subscriptionsResult;
   if (subscriptionError) throw new Error(`Could not load push subscriptions: ${subscriptionError.message}`);
-  const { data: sheetPreferences, error: sheetPreferencesError } = await client.from("admin_push_workbook_sheets")
-    .select("endpoint, sheet_id").eq("workbook_id", workbookId).in("endpoint", data.map((row) => row.endpoint));
+  const { data: sheetPreferences, error: sheetPreferencesError } = sheetPreferencesResult;
   if (sheetPreferencesError) throw new Error(`Could not load sheet notification preferences: ${sheetPreferencesError.message}`);
   return subscriptions.map((subscription) => ({
     ...subscription,

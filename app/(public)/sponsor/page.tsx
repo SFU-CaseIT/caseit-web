@@ -1,11 +1,15 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import NetworkDecoration from "@/components/ui/NetworkDecoration";
 import FadeIn from "@/components/ui/FadeIn";
 import PinnedHero from "@/components/layout/PinnedHero";
 import CtaLink from "@/components/ui/CtaLink";
-import SponsorshipTiers from "@/components/sponsor/SponsorshipTiers";
 import { SponsorBenefits, SponsorContact, WhySponsor } from "@/components/sponsor/SponsorSections";
 import { heroGap, pageBottomGap, sectionGap } from "@/components/ui/spacing";
+
+const SponsorshipTiers = dynamic(() => import("@/components/sponsor/SponsorshipTiers"), {
+  loading: () => <div className="min-h-[40rem]" />,
+});
 
 export const metadata: Metadata = {
   title: "Sponsor",
@@ -85,3 +89,6 @@ export default function SponsorPage() {
     </main>
   );
 }
+
+// Revalidate the statically generated page once a day (ISR).
+export const revalidate = 86400;

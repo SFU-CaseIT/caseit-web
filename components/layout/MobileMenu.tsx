@@ -17,7 +17,7 @@ type MobileMenuProps = {
 };
 
 const row =
-  "flex min-h-12 w-full items-center justify-between gap-4 rounded-lg px-3 text-left transition-colors hover:bg-current/10 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current";
+  "flex min-h-12 w-full cursor-pointer items-center justify-between gap-4 rounded-lg px-3 text-left transition-colors hover:bg-current/10 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-current";
 
 export default function MobileMenu({ entries, open, onOpenChange, light }: MobileMenuProps) {
   const containerRef = useRef<HTMLDivElement>(null);

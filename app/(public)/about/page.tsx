@@ -10,9 +10,17 @@ import CaseitGlobe from "@/components/about/CaseitGlobe";
 import { GlobalCommunityProvider } from "@/components/about/GlobalCommunityContext";
 import GlobalCommunityFilter from "@/components/about/GlobalCommunityFilter";
 import PinnedHero from "@/components/layout/PinnedHero";
-import HireOurTeam from "@/components/about/HireOurTeam";
-import MediaGallery from "@/components/about/MediaGallery";
-import OrganizingCommittee from "@/components/about/OrganizingCommittee";
+import dynamic from "next/dynamic";
+
+const HireOurTeam = dynamic(() => import("@/components/about/HireOurTeam"), {
+  loading: () => <div className="min-h-[24rem]" />,
+});
+const MediaGallery = dynamic(() => import("@/components/about/MediaGallery"), {
+  loading: () => <div className="min-h-[16rem]" />,
+});
+const OrganizingCommittee = dynamic(() => import("@/components/about/OrganizingCommittee"), {
+  loading: () => <div className="min-h-[24rem]" />,
+});
 import { contentGap, headingGap, heroGap, pageBottomGap, sectionGap } from "@/components/ui/spacing";
 
 export const metadata: Metadata = {
@@ -192,3 +200,6 @@ export default function About() {
     </main>
   );
 }
+
+// Revalidate the statically generated page once a day (ISR).
+export const revalidate = 86400;

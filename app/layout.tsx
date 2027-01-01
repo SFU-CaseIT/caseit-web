@@ -60,6 +60,8 @@ export default function RootLayout({
     <html data-scroll-behavior="smooth" lang="en">
       <head>
         <link rel="icon" href="/imgs/favicon-32x32.png" sizes="32x32" />
+        <link href="https://maps.google.com" rel="preconnect" />
+        <link href="https://maps.google.com" rel="dns-prefetch" />
         <Script id="capture-install-prompt" strategy="beforeInteractive">
           {`window.addEventListener("beforeinstallprompt", function (event) {
             event.preventDefault();

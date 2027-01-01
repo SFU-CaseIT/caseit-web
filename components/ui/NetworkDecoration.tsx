@@ -115,6 +115,7 @@ export default function NetworkDecoration({ graphics }: { graphics: Graphic[] })
                 className={styles.image}
                 height={913}
                 loading={graphic.loading}
+                priority={graphic.loading === "eager"}
                 sizes={`(min-width: 48rem) ${graphic.width}, ${mobile.width}`}
                 src="/imgs/network-graph.webp"
                 style={{

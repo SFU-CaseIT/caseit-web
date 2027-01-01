@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import PageHero from "@/components/layout/PageHero";
 import { headingGap, heroGap, pageBottomGap, sectionGap } from "@/components/ui/spacing";
-import FieldGuide from "@/components/event/FieldGuide";
-import Schedule, { type ScheduleDay } from "@/components/event/Schedule";
+import type { ScheduleDay } from "@/components/event/Schedule";
 // import SponsorTiers from "@/components/event/SponsorTiers";
 import WelcomeSection from "@/components/event/WelcomeSection";
 import PinnedHero from "@/components/layout/PinnedHero";
 import SectionHeading from "@/components/ui/SectionHeading";
+
+const Schedule = dynamic(() => import("@/components/event/Schedule"), {
+  loading: () => <div className="min-h-[20rem]" />,
+});
+const FieldGuide = dynamic(() => import("@/components/event/FieldGuide"), {
+  loading: () => <div className="min-h-[24rem] md:min-h-[40rem]" />,
+});
 
 export const metadata: Metadata = {
   title: "Event",
@@ -82,3 +89,6 @@ export default function Event() {
     </main>
   );
 }
+
+// Revalidate the statically generated page once a day (ISR).
+export const revalidate = 86400;

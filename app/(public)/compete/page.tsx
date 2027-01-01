@@ -42,3 +42,6 @@ export default function Compete() {
     </main>
   );
 }
+
+// Revalidate the statically generated page once a day (ISR).
+export const revalidate = 86400;

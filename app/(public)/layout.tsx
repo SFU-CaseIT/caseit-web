@@ -1,6 +1,7 @@
 import { ClarityAnalytics } from "@/components/layout/ClarityAnalytics";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import ServiceWorkerRegistration from "@/components/layout/ServiceWorkerRegistration";
 
 export default function PublicLayout({
   children,
@@ -9,6 +10,7 @@ export default function PublicLayout({
 }>) {
   return (
     <>
+      <ServiceWorkerRegistration />
       <ClarityAnalytics />
       <Header />
       <div

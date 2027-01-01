@@ -154,7 +154,7 @@ export function ClarityAnalytics() {
             {settingsOpen && choice !== "unset" && (
               <button
                 aria-label="Close cookie settings"
-                className="rounded-sm px-2 py-1 text-sm font-semibold underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-redDark"
+                className="cursor-pointer rounded-sm px-2 py-1 text-sm font-semibold underline underline-offset-4 transition-colors hover:bg-black/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-redDark"
                 onClick={() => setSettingsOpen(false)}
                 type="button"
               >
@@ -180,14 +180,14 @@ export function ClarityAnalytics() {
 
           <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <button
-              className="min-h-11 border-2 border-redDark bg-redDark px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-buttonRedDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+              className="min-h-11 cursor-pointer border-2 border-redDark bg-redDark px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-buttonRedDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
               onClick={() => saveChoice("accepted")}
               type="button"
             >
               Accept analytics
             </button>
             <button
-              className="min-h-11 border-2 border-black bg-white px-4 py-2.5 text-sm font-bold text-black transition-colors hover:bg-greyDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-redDark"
+              className="min-h-11 cursor-pointer border-2 border-black bg-white px-4 py-2.5 text-sm font-bold text-black transition-colors hover:bg-greyDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-redDark"
               onClick={() => saveChoice("rejected")}
               type="button"
             >
@@ -198,7 +198,7 @@ export function ClarityAnalytics() {
       ) : (
         <button
           // Below lg the same control lives in the mobile menu.
-          className="fixed bottom-4 right-4 z-[90] hidden min-h-11 border border-black/20 bg-white px-3 py-2 text-xs font-semibold text-black shadow-md transition-colors hover:bg-greyDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-redDark lg:block"
+          className="fixed bottom-4 right-4 z-[90] hidden min-h-11 cursor-pointer border border-black/20 bg-white px-3 py-2 text-xs font-semibold text-black shadow-md transition-colors hover:bg-greyDark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-redDark lg:block"
           onClick={openSettings}
           ref={settingsButtonRef}
           type="button"
